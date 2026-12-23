@@ -1,0 +1,160 @@
+import { RotateCcw } from 'lucide-react';
+import { FootballLayout } from '@/components/FootballLayout';
+import type { FootballHold } from '@/data/footballMovements';
+import type { World } from '@/data/worlds';
+
+export type HoldStage = 'intro' | 'prepare' | 'active' | 'rest';
+
+interface FootballHoldScreenProps {
+  exerciseId: string;
+  exerciseName: string;
+  summary: string;
+  hold: FootballHold;
+  world: World;
+  stage: HoldStage;
+  /** "Perna direita", or undefined when the exercise has no sides. */
+  sideLabel?: string;
+  /** The side to show: the one running, or the one coming up. */
+  sideIndex: number;
+  /** Left on whichever countdown is running; the full hold on the intro. */
+  secondsRemaining: number;
+  /** Holds finished so far, out of all sets and sides. */
+  holdsDone: number;
+  totalHolds: number;
+  isRunning: boolean;
+  /** Something covers the screen. */
+  covered: boolean;
+  onWorldShown: (exerciseId: string, worldId: string) => void;
+  onHome: () => void;
+  onInstructions: () => void;
+  onStart: () => void;
+  onToggle: () => void;
+  onRestart: () => void;
+  onSkipRest: () => void;
+}
+
+/** A timed exercise: one screen for the countdown, the hold and the rest. */
+export function FootballHoldScreen({
+  exerciseId,
+  exerciseName,
+  summary,
+  hold,
+  world,
+  stage,
+  sideLabel,
+  sideIndex,
+  secondsRemaining,
+  holdsDone,
+  totalHolds,
+  isRunning,
+  covered,
+  onWorldShown,
+  onHome,
+  onInstructions,
+  onStart,
+  onToggle,
+  onRestart,
+  onSkipRest,
+}: FootballHoldScreenProps) {
+  const reached = stage === 'active' && secondsRemaining <= 0;
+  const userPaused = stage === 'active' && !isRunning && !reached;
+  // The timer hands over fractions of a second.
+  const seconds = Math.max(0, Math.ceil(secondsRemaining));
+  const scored = holdsDone + (reached ? 1 : 0);
+  const finished = scored >= totalHolds;
+
+  const [cue, detail] = {
+    intro: ['Vamos!', summary],
+    prepare: ['Prepara', sideLabel ?? hold.detail],
+    active: reached
+      ? ['Golo!', finished ? 'Muito bem, terminaste!' : 'Muito bem!']
+      : [sideLabel ?? hold.cue, hold.detail],
+    rest: ['Descansa', 'Respira com calma'],
+  }[stage];
+
+  return (
+    <FootballLayout
+      exerciseId={exerciseId}
+      exerciseName={exerciseName}
+      world={world}
+      markup={hold.markup}
+      mirrored={sideIndex === 1}
+      running={!covered && !userPaused}
+      started={stage !== 'intro'}
+      runKey={exerciseId}
+      count={
+        <p
+          className="fb-count"
+          role={stage === 'intro' ? undefined : 'timer'}
+          aria-label={
+            stage === 'intro' ? undefined : `${seconds} segundos`
+          }
+          aria-hidden={stage === 'intro' || undefined}
+        >
+          {seconds}
+          <small>s</small>
+        </p>
+      }
+      cue={cue}
+      detail={detail}
+      status={reached ? detail : stage === 'intro' ? '' : `${cue}. ${detail}`}
+      goals={{ total: totalHolds, scored }}
+      celebrating={reached && finished}
+      buttons={
+        <>
+          {stage === 'active' && (
+            <button
+              type="button"
+              className="fb-button fb-button--icon"
+              aria-label="Reiniciar exercício"
+              onClick={onRestart}
+            >
+              <RotateCcw aria-hidden="true" />
+            </button>
+          )}
+          {(stage === 'intro' || stage === 'active') && (
+            <button
+              type="button"
+              className="fb-button"
+              onClick={onInstructions}
+            >
+              Instruções
+            </button>
+          )}
+          {stage === 'intro' && (
+            <button
+              type="button"
+              className="fb-button fb-button--primary"
+              onClick={onStart}
+            >
+              Começar
+            </button>
+          )}
+          {stage === 'active' && (
+            <button
+              type="button"
+              className="fb-button fb-button--primary"
+              aria-disabled={reached}
+              onClick={() => {
+                if (!reached) onToggle();
+              }}
+            >
+              {userPaused ? 'Continuar' : 'Pausar'}
+            </button>
+          )}
+          {stage === 'rest' && (
+            <button
+              type="button"
+              className="fb-button fb-button--primary"
+              onClick={onSkipRest}
+            >
+              Saltar descanso
+            </button>
+          )}
+        </>
+      }
+      onWorldShown={onWorldShown}
+      onHome={onHome}
+    />
+  );
+}

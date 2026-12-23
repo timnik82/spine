@@ -1,4 +1,5 @@
 import {
+  legsPerSet,
   phaseLabels,
   programme,
   SIDE_SWAP_HINT,
@@ -30,7 +31,8 @@ import { renderProbe } from '@/lib/renderProbe';
 import { useRestSettings } from '@/hooks/useRestSettings';
 import { useVisualMode } from '@/hooks/useVisualMode';
 import { useSessionWorlds } from '@/hooks/useSessionWorlds';
-import { footballMovements } from '@/data/footballMovements';
+import { footballHolds, footballMovements } from '@/data/footballMovements';
+import { FootballHoldScreen } from '@/screens/FootballHoldScreen';
 import { FootballScreen } from '@/screens/FootballScreen';
 import { usePwaUpdate } from '@/hooks/usePwaUpdate';
 import { UpdateBanner } from '@/components/UpdateBanner';
@@ -112,11 +114,15 @@ export function App() {
     state.screen === 'rest';
   useCountdownCue(cueRemaining, cueActive);
 
-  // Only repetition exercises have a football screen so far: the player's own
-  // movement is what counts there, while timed holds still need the stopwatch.
+  // The player's own movement counts repetitions; a hold is counted by the
+  // timer. Exercises without a drawn player keep their classic screens.
   const movement =
     visualMode === 'futebol' && exercise.mode === 'repetitions'
       ? footballMovements[exercise.id]
+      : undefined;
+  const hold =
+    visualMode === 'futebol' && exercise.mode === 'timer'
+      ? footballHolds[exercise.id]
       : undefined;
 
   // Hold the audio session open through prepare, the timed hold, and rest,
@@ -232,6 +238,47 @@ export function App() {
         onStart={start}
         onFinish={() => dispatch({ type: 'COMPLETE_EXERCISE' })}
       />
+    ) : hold && state.screen !== 'final' ? (
+      <FootballHoldScreen
+        key={exercise.id}
+        exerciseId={exercise.id}
+        exerciseName={activeExerciseName}
+        summary={exercise.summary}
+        hold={hold}
+        world={sessionWorlds[exercise.id]}
+        stage={state.screen}
+        sideLabel={currentSideLabel}
+        // A rest leads into the first side of the next set.
+        sideIndex={state.screen === 'rest' ? 0 : state.sideIndex}
+        secondsRemaining={
+          state.screen === 'intro'
+            ? exerciseSeconds
+            : state.screen === 'active'
+              ? timer.secondsRemaining
+              : state.countdownSecondsRemaining
+        }
+        holdsDone={
+          state.screen === 'rest'
+            ? state.currentSet * legsPerSet(exercise)
+            : (state.currentSet - 1) * legsPerSet(exercise) + state.sideIndex
+        }
+        totalHolds={exercise.sets * legsPerSet(exercise)}
+        isRunning={timer.isRunning}
+        covered={state.instructionsOpen}
+        onWorldShown={markSeen}
+        onHome={() => dispatch({ type: 'RESET' })}
+        onInstructions={() => dispatch({ type: 'OPEN_INSTRUCTIONS' })}
+        onStart={start}
+        onToggle={() => {
+          unlockStopwatchSounds();
+          timer.toggle();
+        }}
+        onRestart={timer.restart}
+        onSkipRest={() => {
+          unlockStopwatchSounds();
+          dispatch({ type: 'SKIP_REST' });
+        }}
+      />
     ) : null;
 
   let content: ReactNode;
@@ -267,27 +314,27 @@ export function App() {
     case 'active':
       content = (
         <>
-          {exercise.mode === 'timer' ? (
-            <ActiveScreen
-              exerciseName={activeExerciseName}
-              media={activeMedia}
-              sideLabel={currentSideLabel}
-              secondsRemaining={timer.secondsRemaining}
-              totalSeconds={exerciseSeconds}
-              isRunning={timer.isRunning}
-              currentSet={state.currentSet}
-              totalSets={exercise.sets}
-              onToggle={() => {
-                unlockStopwatchSounds();
-                timer.toggle();
-              }}
-              onReset={timer.restart}
-              onInstructions={() => dispatch({ type: 'OPEN_INSTRUCTIONS' })}
-              onHome={() => dispatch({ type: 'RESET' })}
-              frameSink={stopwatchSweepRef}
-            />
-          ) : (
-            (footballScreen ?? (
+          {footballScreen ??
+            (exercise.mode === 'timer' ? (
+              <ActiveScreen
+                exerciseName={activeExerciseName}
+                media={activeMedia}
+                sideLabel={currentSideLabel}
+                secondsRemaining={timer.secondsRemaining}
+                totalSeconds={exerciseSeconds}
+                isRunning={timer.isRunning}
+                currentSet={state.currentSet}
+                totalSets={exercise.sets}
+                onToggle={() => {
+                  unlockStopwatchSounds();
+                  timer.toggle();
+                }}
+                onReset={timer.restart}
+                onInstructions={() => dispatch({ type: 'OPEN_INSTRUCTIONS' })}
+                onHome={() => dispatch({ type: 'RESET' })}
+                frameSink={stopwatchSweepRef}
+              />
+            ) : (
               <ExerciseOverview
                 exerciseName={activeExerciseName}
                 phaseLabel={phaseLabels[exercise.phase]}
@@ -302,8 +349,7 @@ export function App() {
                 onInstructions={() => dispatch({ type: 'OPEN_INSTRUCTIONS' })}
                 onPrimaryAction={() => dispatch({ type: 'COMPLETE_EXERCISE' })}
               />
-            ))
-          )}
+            ))}
           <InstructionsOverlay
             exercise={exercise}
             open={state.instructionsOpen}
@@ -318,25 +364,33 @@ export function App() {
 
     case 'prepare':
       content = (
-        <PrepareScreen
-          secondsRemaining={state.countdownSecondsRemaining}
-          sideLabel={currentSideLabel}
-          onHome={() => dispatch({ type: 'RESET' })}
-        />
+        <>
+          {footballScreen ?? (
+            <PrepareScreen
+              secondsRemaining={state.countdownSecondsRemaining}
+              sideLabel={currentSideLabel}
+              onHome={() => dispatch({ type: 'RESET' })}
+            />
+          )}
+        </>
       );
       break;
 
     case 'rest':
       content = (
-        <RestScreen
-          secondsRemaining={state.countdownSecondsRemaining}
-          totalSeconds={restSeconds}
-          onSkip={() => {
-            unlockStopwatchSounds();
-            dispatch({ type: 'SKIP_REST' });
-          }}
-          onHome={() => dispatch({ type: 'RESET' })}
-        />
+        <>
+          {footballScreen ?? (
+            <RestScreen
+              secondsRemaining={state.countdownSecondsRemaining}
+              totalSeconds={restSeconds}
+              onSkip={() => {
+                unlockStopwatchSounds();
+                dispatch({ type: 'SKIP_REST' });
+              }}
+              onHome={() => dispatch({ type: 'RESET' })}
+            />
+          )}
+        </>
       );
       break;
 

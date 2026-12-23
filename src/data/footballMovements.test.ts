@@ -1,12 +1,43 @@
 import { describe, expect, it } from 'vitest';
-import { footballMovements } from './footballMovements';
+import {
+  footballExerciseIds,
+  footballHolds,
+  footballMovements,
+} from './footballMovements';
 import { programme } from './programme';
 
 const movements = Object.entries(footballMovements).map(
   ([id, movement]) => [id, movement!] as const
 );
 
+const holds = Object.entries(footballHolds).map(
+  ([id, hold]) => [id, hold!] as const
+);
+const drawings = [...movements, ...holds].map(
+  ([id, { markup }]) => [id, markup] as const
+);
+
+function loopDurations(markup: string) {
+  const style = /<style>([\s\S]*?)<\/style>/.exec(markup)?.[1] ?? '';
+  return [...style.matchAll(/animation(?:-duration)?:([^;}]*)/g)]
+    .flatMap(([, value]) => [...value.matchAll(/(?<![\w.-])(\d*\.?\d+)(m?s)\b/g)])
+    .map(([, amount, unit]) => Number(amount) * (unit === 's' ? 1_000 : 1));
+}
+
 describe('football movements', () => {
+  it('lists the drawn exercises in programme order', () => {
+    const order = programme.map(({ id }) => id);
+    expect(footballExerciseIds).toHaveLength(movements.length + holds.length);
+    expect(footballExerciseIds).toEqual(
+      order.filter((id) => footballExerciseIds.includes(id))
+    );
+  });
+
+  it.each(holds)('%s is a timed exercise on a single loop', (id, { markup }) => {
+    expect(programme.find((exercise) => exercise.id === id)?.mode).toBe('timer');
+    expect(new Set(loopDurations(markup)).size).toBe(1);
+  });
+
   it.each(movements)('%s belongs to an exercise of the programme', (id) => {
     expect(programme.some((exercise) => exercise.id === id)).toBe(true);
   });
@@ -14,10 +45,7 @@ describe('football movements', () => {
   // The app takes its clock from whichever animation comes first, so one with
   // another duration would throw off both the counter and the movement.
   it.each(movements)('%s runs every animation on its loop', (_, movement) => {
-    const style = /<style>([\s\S]*?)<\/style>/.exec(movement.markup)?.[1] ?? '';
-    const durations = [...style.matchAll(/animation(?:-duration)?:([^;}]*)/g)]
-      .flatMap(([, value]) => [...value.matchAll(/(?<![\w.-])(\d*\.?\d+)(m?s)\b/g)])
-      .map(([, amount, unit]) => Number(amount) * (unit === 's' ? 1_000 : 1));
+    const durations = loopDurations(movement.markup);
 
     expect(durations.length).toBeGreaterThan(0);
     expect(new Set(durations)).toEqual(new Set([movement.loopMs]));
@@ -25,7 +53,7 @@ describe('football movements', () => {
 
   // The markup is injected into the page, where a plain class or keyframe name
   // could restyle something else.
-  it.each(movements)('%s keeps its names to itself', (_, { markup }) => {
+  it.each(drawings)('%s keeps its names to itself', (_, markup) => {
     const classes = [...markup.matchAll(/class="([^"]*)"/g)].flatMap(([, names]) =>
       names.split(/\s+/)
     );

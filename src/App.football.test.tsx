@@ -4,7 +4,7 @@ import { footballMovements } from '@/data/footballMovements';
 import { programme } from '@/data/programme';
 import { SEEN_WORLDS_STORAGE_KEY } from '@/hooks/useSessionWorlds';
 import { VISUAL_MODE_STORAGE_KEY } from '@/hooks/useVisualMode';
-import { App } from './App';
+import { App, TARGET_REACHED_HOLD_MS } from './App';
 
 const SUPER_HOMEM_INDEX = programme.findIndex(({ id }) => id === 'cao-de-caca');
 const LOOP_MS = footballMovements['cao-de-caca']!.loopMs;
@@ -227,5 +227,65 @@ describe('football mode', () => {
     } finally {
       window.history.replaceState(null, '', '/');
     }
+  });
+
+  it('keeps one world through the countdown, both legs and the rest', () => {
+    window.localStorage.setItem(VISUAL_MODE_STORAGE_KEY, 'futebol');
+    render(<App />);
+    selectExercise(
+      programme.findIndex(({ id }) => id === 'equilibrio-numa-perna')
+    );
+    const scenery = document.querySelector('[data-world]');
+    const scored = () => document.querySelectorAll('.fb-ball--scored').length;
+    const mirrored = () =>
+      document.querySelector('.fb-stage--mirrored') !== null;
+    expect(scenery).not.toBeNull();
+
+    click(/começar/i);
+    expect(screen.getByText('Prepara')).toBeTruthy();
+    advance(3_000);
+    expect(screen.getByText('Perna direita')).toBeTruthy();
+    expect(mirrored()).toBe(false);
+    expect(document.querySelectorAll('.fb-balls > svg')).toHaveLength(6);
+
+    advance(20_100);
+    expect(screen.getByText('Golo!')).toBeTruthy();
+    expect(scored()).toBe(1);
+
+    advance(TARGET_REACHED_HOLD_MS);
+    advance(3_000);
+    expect(screen.getByText('Perna esquerda')).toBeTruthy();
+    expect(mirrored()).toBe(true);
+
+    advance(20_100);
+    advance(TARGET_REACHED_HOLD_MS);
+    expect(screen.getByText('Descansa')).toBeTruthy();
+    expect(scored()).toBe(2);
+    expect(mirrored()).toBe(false);
+
+    click(/saltar descanso/i);
+    expect(screen.getByText('Prepara')).toBeTruthy();
+    expect(document.querySelector('[data-world]')).toBe(scenery);
+  });
+
+  it('pauses a hold and resumes it where it was', () => {
+    window.localStorage.setItem(VISUAL_MODE_STORAGE_KEY, 'futebol');
+    render(<App />);
+    selectExercise(
+      programme.findIndex(({ id }) => id === 'equilibrio-numa-perna')
+    );
+    click(/começar/i);
+    advance(3_000);
+    advance(5_100);
+    const left = () => screen.getByRole('timer').getAttribute('aria-label');
+    expect(left()).toBe('15 segundos');
+
+    click(/pausar/i);
+    advance(10_000);
+    expect(left()).toBe('15 segundos');
+
+    click(/continuar/i);
+    advance(2_000);
+    expect(left()).toBe('13 segundos');
   });
 });

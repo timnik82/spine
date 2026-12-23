@@ -9,7 +9,7 @@ poses and scenes do not start from zero. Nothing here is part of the build.
 | `comic-src/`, `comic/` | The player: Python that draws him, and three finished poses |
 | `anim/rig.py` | Cuts the super-homem pose into jointed limbs and animates both sides |
 | `export_player.py` | Namespaces that animation for the app |
-| `anim/respiracao-profunda.py`, `anim/gato-assanhado.py`, `anim/ponte.py` | One exercise each; they write the app's SVG directly |
+| `anim/respiracao-profunda.py`, `anim/gato-assanhado.py`, `anim/ponte.py`, `anim/equilibrio-numa-perna.py` | One exercise each; they write the app's SVG directly |
 | `anim/sheet.cjs` | Contact sheet of any player at chosen seconds (needs Playwright) |
 | `mock/` | The full-screen prototype: page, crowds, visiting animals, photo scenes |
 | `bg/` | One file per prototype scene; `raman_3d.py` renders the laboratory in Blender |
@@ -26,7 +26,9 @@ Run the Python from this folder: `python3 comic-src/build.py`,
 2. Give every animation in the SVG the same loop length: the first one is the
    app's clock.
 3. Add the exercise to `src/data/footballMovements.ts`. Its cue function has to
-   match the keyframe percentages.
+   match the keyframe percentages. A timed hold goes into `footballHolds` there;
+   for the second side the app mirrors the picture, and whatever must stay
+   readable carries the class `fb-unmirror`.
 
 ## Adding a world
 

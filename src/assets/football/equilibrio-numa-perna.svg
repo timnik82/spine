@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="104 34 826 948" stroke-linejoin="round" stroke-linecap="round"><style>.fb-eq-sway,.fb-eq-chest,.fb-eq-head,.fb-eq-al,.fb-eq-ar{animation:6s cubic-bezier(.45,0,.55,1) infinite;transform-origin:0 0}
+.fb-eq-sway{animation-name:fb-eq-sway}.fb-eq-chest{animation-name:fb-eq-chest}.fb-eq-head{animation-name:fb-eq-head}.fb-eq-al{animation-name:fb-eq-al}.fb-eq-ar{animation-name:fb-eq-ar}
+.fb-unmirror{transform-origin:517px 0}
+@keyframes fb-eq-sway{0%,100%{transform:rotate(-0.9deg)}22%{transform:rotate(1.1deg)}38%{transform:rotate(0.2deg)}55%{transform:rotate(1.5deg)}78%{transform:rotate(-1.4deg)}}
+@keyframes fb-eq-chest{0%,100%{transform:rotate(0.8deg) scale(1)}22%{transform:rotate(-1.1deg) scale(1.006,1.012)}38%{transform:rotate(0deg) scale(1.008,1.016)}55%{transform:rotate(-1.7deg) scale(1)}78%{transform:rotate(1.6deg) scale(1.006,1.012)}}
+@keyframes fb-eq-head{0%,100%{transform:rotate(0.6deg)}22%{transform:rotate(-0.8deg)}55%{transform:rotate(-1.6deg)}78%{transform:rotate(1.6deg)}}
+@keyframes fb-eq-al{0%,100%{transform:rotate(-3deg)}22%{transform:rotate(4deg)}38%{transform:rotate(1deg)}55%{transform:rotate(9deg)}78%{transform:rotate(-7deg)}}
+@keyframes fb-eq-ar{0%,100%{transform:rotate(-3deg)}22%{transform:rotate(3deg)}38%{transform:rotate(0deg)}55%{transform:rotate(7deg)}78%{transform:rotate(-9deg)}}</style><defs>
+<pattern id="equilibrio-numa-perna-dots" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="4.5" cy="4.5" r="2.5" fill="#1c0a3a"/></pattern>
+<path id="equilibrio-numa-perna-mat" d="M207,880 H827 Q843,880 853,889 L915,952 Q921,962 909,962 H125 Q113,962 119,952 L181,889 Q191,880 207,880Z"/>
+<clipPath id="equilibrio-numa-perna-mat-clip"><use href="#equilibrio-numa-perna-mat"/></clipPath>
+<path id="equilibrio-numa-perna-leg-stand" d="M460,670 C461,705 464,722 465,742 C461,778 474,830 481,876 C480,892 464,904 458,918 C453,930 459,938 468,935 C472,942 481,943 486,938 C490,945 499,946 504,940 C510,948 531,948 534,932 C536,912 523,892 517,872 C519,830 523,790 519,750 C516,730 518,705 518,670 Z"/>
+<clipPath id="equilibrio-numa-perna-leg-stand-clip"><use href="#equilibrio-numa-perna-leg-stand"/></clipPath>
+<path id="equilibrio-numa-perna-leg-up" d="M650,592 C684,588 706,604 710,626 C713,645 699,659 680,670 C646,690 606,712 574,738 C565,746 559,757 557,771 C555,793 554,808 550,824 C549,833 543,835 540,830 C537,837 531,837 529,831 C524,834 519,829 519,822 C518,800 520,776 517,755 C515,739 524,728 538,721 C570,703 604,682 628,651 Z"/>
+<clipPath id="equilibrio-numa-perna-leg-up-clip"><use href="#equilibrio-numa-perna-leg-up"/></clipPath>
+<path id="equilibrio-numa-perna-shorts-shape" d="M442,540 C438,600 441,650 446,690 C470,701 504,701 527,691 C528,668 531,645 538,628 C572,640 610,650 644,660 C663,644 676,622 682,600 C650,590 620,570 598,535 Z"/>
+<clipPath id="equilibrio-numa-perna-shorts-shape-clip"><use href="#equilibrio-numa-perna-shorts-shape"/></clipPath>
+<path id="equilibrio-numa-perna-neck" d="M492,230 L491,284 C486,300 474,308 464,314 Q490,346 517,350 Q544,346 570,314 C560,308 548,300 543,284 L542,230Z"/>
+<clipPath id="equilibrio-numa-perna-neck-clip"><use href="#equilibrio-numa-perna-neck"/></clipPath>
+<path id="equilibrio-numa-perna-arm" d="M636,400 C642,440 650,455 664,467 C686,482 712,492 740,500 L732,526 C694,522 656,512 630,497 C610,482 598,455 590,415 Z"/>
+<clipPath id="equilibrio-numa-perna-arm-clip"><use href="#equilibrio-numa-perna-arm"/></clipPath>
+<path id="equilibrio-numa-perna-torso" d="M486,303 C468,313 446,318 428,328 L444,412 C450,460 448,510 438,566 C490,584 548,582 600,558 C588,510 586,460 591,412 L606,328 C588,318 566,313 548,303 L517,346 Z"/>
+<clipPath id="equilibrio-numa-perna-torso-clip"><use href="#equilibrio-numa-perna-torso"/></clipPath>
+<path id="equilibrio-numa-perna-sleeve" d="M588,319 C620,324 632,350 650,412 C632,428 608,438 586,438 C582,410 576,385 576,360 Z"/>
+<clipPath id="equilibrio-numa-perna-sleeve-clip"><use href="#equilibrio-numa-perna-sleeve"/></clipPath>
+<path id="equilibrio-numa-perna-hair-back" d="M-62,62 C-72,66 -84,66 -96,60 C-86,56 -82,50 -80,42 C-92,42 -104,34 -110,24 C-100,24 -94,20 -91,14 C-106,2 -112,-14 -124,-22 C-110,-26 -104,-32 -100,-40 C-106,-56 -104,-72 -112,-86 C-98,-82 -88,-86 -80,-92 C-78,-108 -66,-120 -64,-136 C-54,-122 -46,-116 -34,-116 C-22,-130 -4,-138 18,-152 C14,-138 16,-128 22,-120 C32,-126 44,-130 58,-128 C50,-122 50,-114 54,-108 C72,-116 92,-114 112,-124 C104,-108 100,-98 98,-86 C110,-82 120,-76 134,-78 C122,-66 112,-58 108,-46 C116,-36 122,-26 132,-20 C118,-16 108,-10 100,2 C104,16 106,28 114,38 C102,38 94,36 86,34 C86,46 88,56 92,66 C80,66 70,64 62,58 L40,20 L-40,20 Z"/>
+<clipPath id="equilibrio-numa-perna-hair-back-clip"><use href="#equilibrio-numa-perna-hair-back"/></clipPath>
+<path id="equilibrio-numa-perna-ear" d="M-66,2 C-84,-8 -96,6 -92,24 C-90,40 -80,50 -66,44 Z"/>
+<clipPath id="equilibrio-numa-perna-ear-clip"><use href="#equilibrio-numa-perna-ear"/></clipPath>
+<path id="equilibrio-numa-perna-face" d="M-68,-82 C-74,0 -72,30 -62,50 C-50,72 -20,94 0,94 C20,94 50,72 62,50 C72,30 74,0 68,-82 Z"/>
+<clipPath id="equilibrio-numa-perna-face-clip"><use href="#equilibrio-numa-perna-face"/></clipPath>
+<clipPath id="equilibrio-numa-perna-fringe-clip"><path d="M90,-24 C90,-4 86,14 78,30 C74,14 73,-14 70,-44 C65,-46 60,-49 56,-54 C54,-50 48,-47 40,-46 C42,-54 40,-60 35,-68 C30,-44 20,-26 4,-12 C6,-28 2,-44 -8,-60 C-14,-50 -26,-45 -42,-43 C-39,-50 -39,-56 -41,-63 C-48,-53 -58,-46 -70,-42 C-72,-4 -74,16 -82,32 C-90,14 -92,-4 -90,-24 C-96,-70 -60,-106 0,-108 C60,-106 96,-70 88,-20Z"/></clipPath></defs><g aria-hidden="true"><use href="#equilibrio-numa-perna-mat" transform="translate(2 3)" fill="#17121c" stroke="#17121c" stroke-width="6.0"/>
+<use href="#equilibrio-numa-perna-mat" style="fill:#8b8f98"/>
+<g clip-path="url(#equilibrio-numa-perna-mat-clip)"><path d="M0,880 H680 L610,962 H0Z" fill="#fff" fill-opacity="0.16"/><path d="M0,953 H1024 V967 H0Z" fill="#1c0a3a" fill-opacity="0.35"/></g>
+<use href="#equilibrio-numa-perna-mat" fill="none" stroke="#17121c" stroke-width="4.5"/><path d="M436,936 C466,923 552,923 592,934 C562,949 466,951 436,936Z" fill="#1c0a3a" fill-opacity=".3"/><g transform="translate(494 930)"><g class="fb-eq-sway"><g transform="translate(-494 -930)"><use href="#equilibrio-numa-perna-leg-stand" transform="translate(2 3)" fill="#17121c" stroke="#17121c" stroke-width="6.0"/>
+<use href="#equilibrio-numa-perna-leg-stand" style="fill:var(--skin,#eeb48c)"/>
+<g clip-path="url(#equilibrio-numa-perna-leg-stand-clip)"><path d="M440,660 H540 V708 L500,703 L446,708Z" fill="#1c0a3a" fill-opacity="0.3"/><path d="M530,700 C512,760 514,820 501,870 C508,890 516,910 512,944 L545,944 V700Z" fill="#1c0a3a" fill-opacity="0.26"/><path d="M470,762 C470,800 479,830 485,854 C474,830 466,790 470,762Z" fill="#fff" fill-opacity="0.4"/></g>
+<use href="#equilibrio-numa-perna-leg-stand" fill="none" stroke="#17121c" stroke-width="4.5"/>
+<path d="M476,728 Q485,737 499,733 M468,934 Q469,926 474,920 M486,937 Q485,928 489,920 M504,939 Q502,928 505,918 M514,938 Q513,930 519,930 Q526,930 526,937" fill="none" stroke="#17121c" stroke-width="3"/>
+<use href="#equilibrio-numa-perna-leg-up" transform="translate(2 3)" fill="#17121c" stroke="#17121c" stroke-width="6.0"/>
+<use href="#equilibrio-numa-perna-leg-up" style="fill:var(--skin,#eeb48c)"/>
+<g clip-path="url(#equilibrio-numa-perna-leg-up-clip)"><path d="M640,570 L684,580 L664,660 L600,692 L610,640Z" fill="#1c0a3a" fill-opacity="0.28"/><path d="M722,638 C690,662 632,684 590,716 C566,734 548,752 545,790 L541,840 L600,840 L740,690Z" fill="#1c0a3a" fill-opacity="0.24"/><path d="M690,606 C703,613 706,626 702,634 C697,621 694,613 690,606Z" fill="#fff" fill-opacity="0.5"/></g>
+<use href="#equilibrio-numa-perna-leg-up" fill="none" stroke="#17121c" stroke-width="4.5"/>
+<path d="M529,830 Q528,823 530,817 M540,829 Q539,822 542,816 M549,741 Q557,744 559,752 M678,656 Q687,649 687,640" fill="none" stroke="#17121c" stroke-width="2.8"/>
+<use href="#equilibrio-numa-perna-shorts-shape" transform="translate(2 3)" fill="#17121c" stroke="#17121c" stroke-width="6.0"/>
+<use href="#equilibrio-numa-perna-shorts-shape" style="fill:var(--shorts,#1d2a5b)"/>
+<g clip-path="url(#equilibrio-numa-perna-shorts-shape-clip)"><path d="M446,690 C470,701 504,701 527,691 M644,660 C663,644 676,622 682,600" style="fill:none;stroke:var(--shirt2,#ffffff)" stroke-width="15" stroke-linecap="butt"/><path d="M430,560 H610 L620,590 L540,592 L500,584 L440,592Z" fill="#1c0a3a" fill-opacity="0.32"/><path d="M538,626 L518,640 L509,708 L538,708Z M538,626 L600,628 L662,640 L644,672Z" fill="#1c0a3a" fill-opacity="0.3"/><path d="M451,600 C448,630 450,655 453,670 L462,670 C458,650 458,620 461,598Z M610,574 L668,596 L664,606 L618,588Z" fill="#fff" fill-opacity="0.22"/></g>
+<use href="#equilibrio-numa-perna-shorts-shape" fill="none" stroke="#17121c" stroke-width="4.5"/>
+<path d="M538,628 Q534,610 523,600 M544,620 Q564,616 578,604" fill="none" stroke="#17121c" stroke-width="3.4"/><g transform="translate(517 560)"><g class="fb-eq-chest"><g transform="translate(-517 -560)"><g transform="translate(517 300)"><g class="fb-eq-head"><g transform="translate(-517 -300)"><g id="equilibrio-numa-perna-head-back" transform="translate(517 192) scale(.89)">
+<use href="#equilibrio-numa-perna-hair-back" transform="translate(0 0)" fill="#17121c" stroke="#17121c" stroke-width="6.5" stroke-linejoin="miter" stroke-miterlimit="9"/>
+<use href="#equilibrio-numa-perna-hair-back" style="fill:var(--hair,#2e2430)"/>
+<g clip-path="url(#equilibrio-numa-perna-hair-back-clip)"><path d="M-130,10 L-60,-10 L-60,80 L-130,80Z M130,-10 L60,-20 L50,80 L130,80Z" fill="#1c0a3a" fill-opacity="0.45"/></g>
+<use href="#equilibrio-numa-perna-hair-back" fill="none" stroke="#17121c" stroke-width="5" stroke-linejoin="miter" stroke-miterlimit="9"/>
+</g></g></g></g><use href="#equilibrio-numa-perna-neck" transform="translate(2 3)" fill="#17121c" stroke="#17121c" stroke-width="6.0"/>
+<use href="#equilibrio-numa-perna-neck" style="fill:var(--skin,#eeb48c)"/>
+<g clip-path="url(#equilibrio-numa-perna-neck-clip)"><path d="M480,240 H560 V322 L540,310 Q514,312 488,290Z" fill="#1c0a3a" fill-opacity="0.32"/></g>
+<use href="#equilibrio-numa-perna-neck" fill="none" stroke="#17121c" stroke-width="4.5"/><g transform="translate(436 356)"><g class="fb-eq-al"><g transform="translate(-436 -356)"><g id="equilibrio-numa-perna-arm-l" transform="translate(1034 0) scale(-1 1)">
+<g transform="translate(736 512) rotate(12)">
+<g fill="none" stroke="#17121c"><path d="M-8,-13 C8,-15 20,-22 34,-16 C48,-8 52,6 46,18 C36,28 14,22 -8,13Z" fill="#17121c" stroke-width="9"/><path d="M40,8 L78,2 L88,3" stroke-width="18.5"/><path d="M40,14 L76,17 L84,20" stroke-width="18.5"/><path d="M34,18 L62,29 L70,32" stroke-width="18.0"/><path d="M20,-10 Q28,-28 42,-36 L54,-36" stroke-width="19.5"/><path d="M42,-4 Q62,-6 66,-20 Q66,-30 56,-35" stroke-width="18.5"/></g><g style="fill:none;stroke:var(--skin,#eeb48c)"><path d="M-8,-13 C8,-15 20,-22 34,-16 C48,-8 52,6 46,18 C36,28 14,22 -8,13Z" style="fill:var(--skin,#eeb48c);stroke:none"/><path d="M40,8 L78,2 L88,3" stroke-width="10"/><path d="M40,14 L76,17 L84,20" stroke-width="10"/><path d="M34,18 L62,29 L70,32" stroke-width="9.5"/><path d="M20,-10 Q28,-28 42,-36 L54,-36" stroke-width="11"/><path d="M42,-4 Q62,-6 66,-20 Q66,-30 56,-35" stroke-width="10"/></g><path d="M44,3 L56,1 M44,12 L58,14 M22,2 Q34,2 38,12" fill="none" stroke="#17121c" stroke-width="2.6"/><path d="M-6,4 C14,14 30,24 46,17 C36,28 14,22 -8,13Z" fill="#1c0a3a" fill-opacity="0.25"/>
+</g>
+<use href="#equilibrio-numa-perna-arm" transform="translate(2 3)" fill="#17121c" stroke="#17121c" stroke-width="6.0"/>
+<use href="#equilibrio-numa-perna-arm" style="fill:var(--skin,#eeb48c)"/>
+<g clip-path="url(#equilibrio-numa-perna-arm-clip)"><path d="M580,400 H650 L648,446 L600,450Z" fill="#1c0a3a" fill-opacity="0.28"/><path d="M590,440 C620,490 680,508 750,514 L740,540 L600,530Z" fill="#1c0a3a" fill-opacity="0.22"/><path d="M656,452 C672,472 694,480 712,486 C690,484 666,474 656,452Z" fill="#fff" fill-opacity="0.4"/></g>
+<use href="#equilibrio-numa-perna-arm" fill="none" stroke="#17121c" stroke-width="4.5"/>
+<path d="M738.500,504 L735,514" style="fill:none;stroke:var(--skin,#eeb48c)" stroke-width="13" stroke-linecap="butt"/>
+</g>
+</g></g></g><g transform="translate(598 356)"><g class="fb-eq-ar"><g transform="translate(-598 -356)"><g id="equilibrio-numa-perna-arm-r">
+<g transform="translate(736 512) rotate(12)">
+<g fill="none" stroke="#17121c"><path d="M-8,-13 C8,-15 20,-22 34,-16 C48,-8 52,6 46,18 C36,28 14,22 -8,13Z" fill="#17121c" stroke-width="9"/><path d="M40,8 L78,2 L88,3" stroke-width="18.5"/><path d="M40,14 L76,17 L84,20" stroke-width="18.5"/><path d="M34,18 L62,29 L70,32" stroke-width="18.0"/><path d="M20,-10 Q28,-28 42,-36 L54,-36" stroke-width="19.5"/><path d="M42,-4 Q62,-6 66,-20 Q66,-30 56,-35" stroke-width="18.5"/></g><g style="fill:none;stroke:var(--skin,#eeb48c)"><path d="M-8,-13 C8,-15 20,-22 34,-16 C48,-8 52,6 46,18 C36,28 14,22 -8,13Z" style="fill:var(--skin,#eeb48c);stroke:none"/><path d="M40,8 L78,2 L88,3" stroke-width="10"/><path d="M40,14 L76,17 L84,20" stroke-width="10"/><path d="M34,18 L62,29 L70,32" stroke-width="9.5"/><path d="M20,-10 Q28,-28 42,-36 L54,-36" stroke-width="11"/><path d="M42,-4 Q62,-6 66,-20 Q66,-30 56,-35" stroke-width="10"/></g><path d="M44,3 L56,1 M44,12 L58,14 M22,2 Q34,2 38,12" fill="none" stroke="#17121c" stroke-width="2.6"/><path d="M-6,4 C14,14 30,24 46,17 C36,28 14,22 -8,13Z" fill="#1c0a3a" fill-opacity="0.25"/>
+</g>
+<use href="#equilibrio-numa-perna-arm" transform="translate(2 3)" fill="#17121c" stroke="#17121c" stroke-width="6.0"/>
+<use href="#equilibrio-numa-perna-arm" style="fill:var(--skin,#eeb48c)"/>
+<g clip-path="url(#equilibrio-numa-perna-arm-clip)"><path d="M580,400 H650 L648,446 L600,450Z" fill="#1c0a3a" fill-opacity="0.28"/><path d="M590,440 C620,490 680,508 750,514 L740,540 L600,530Z" fill="#1c0a3a" fill-opacity="0.22"/><path d="M656,452 C672,472 694,480 712,486 C690,484 666,474 656,452Z" fill="#fff" fill-opacity="0.4"/></g>
+<use href="#equilibrio-numa-perna-arm" fill="none" stroke="#17121c" stroke-width="4.5"/>
+<path d="M738.500,504 L735,514" style="fill:none;stroke:var(--skin,#eeb48c)" stroke-width="13" stroke-linecap="butt"/>
+</g></g></g></g><use href="#equilibrio-numa-perna-torso" transform="translate(2 3)" fill="#17121c" stroke="#17121c" stroke-width="6.0"/>
+<use href="#equilibrio-numa-perna-torso" style="fill:var(--shirt,#d7263d)"/>
+<g clip-path="url(#equilibrio-numa-perna-torso-clip)"><path d="M440,400 C452,460 450,520 440,580 M594,400 C586,460 590,520 602,575" style="fill:none;stroke:var(--shirt2,#ffffff)" stroke-width="17" stroke-linecap="butt"/><path d="M610,320 L566,330 C582,400 560,470 572,590 L620,590Z" fill="#1c0a3a" fill-opacity="0.26"/><path d="M438,420 C470,440 480,430 500,452 C476,448 466,450 450,446Z M440,556 C470,540 500,548 530,536 C510,556 480,562 450,578Z" fill="#1c0a3a" fill-opacity="0.22"/><path d="M566,330 C582,400 560,470 572,590 L552,590 C552,500 526,430 562,360Z" fill="url(#equilibrio-numa-perna-dots)" fill-opacity="0.28"/><path d="M462,322 C456,350 462,380 466,400 C454,380 446,350 446,326Z" fill="#fff" fill-opacity="0.35"/></g>
+<use href="#equilibrio-numa-perna-torso" fill="none" stroke="#17121c" stroke-width="4.5"/>
+<path d="M590,540 Q574,520 580,498 M446,540 Q462,528 474,530" fill="none" stroke="#17121c" stroke-width="3"/>
+<path d="M485,304 L517,348 L549,304" fill="none" stroke="#17121c" stroke-width="17"/><path d="M485,304 L517,348 L549,304" style="fill:none;stroke:var(--shirt2,#ffffff)" stroke-width="9"/><g transform="translate(436 356)"><g class="fb-eq-al"><g transform="translate(-436 -356)"><g id="equilibrio-numa-perna-sleeve-l" transform="translate(1034 0) scale(-1 1)">
+<use href="#equilibrio-numa-perna-sleeve" transform="translate(2 3)" fill="#17121c" stroke="#17121c" stroke-width="6.0"/>
+<use href="#equilibrio-numa-perna-sleeve" style="fill:var(--shirt,#d7263d)"/>
+<g clip-path="url(#equilibrio-numa-perna-sleeve-clip)"><path d="M651,408 C632,424 608,433 584,433" style="fill:none;stroke:var(--shirt2,#ffffff)" stroke-width="17" stroke-linecap="butt"/><path d="M570,340 L596,360 L612,450 L570,450Z" fill="#1c0a3a" fill-opacity="0.25"/><path d="M610,332 C624,346 632,366 638,386 C624,370 614,352 610,332Z" fill="#fff" fill-opacity="0.35"/></g>
+<use href="#equilibrio-numa-perna-sleeve" fill="none" stroke="#17121c" stroke-width="4.5"/>
+</g>
+</g></g></g><g transform="translate(598 356)"><g class="fb-eq-ar"><g transform="translate(-598 -356)"><g id="equilibrio-numa-perna-sleeve-r">
+<use href="#equilibrio-numa-perna-sleeve" transform="translate(2 3)" fill="#17121c" stroke="#17121c" stroke-width="6.0"/>
+<use href="#equilibrio-numa-perna-sleeve" style="fill:var(--shirt,#d7263d)"/>
+<g clip-path="url(#equilibrio-numa-perna-sleeve-clip)"><path d="M651,408 C632,424 608,433 584,433" style="fill:none;stroke:var(--shirt2,#ffffff)" stroke-width="17" stroke-linecap="butt"/><path d="M570,340 L596,360 L612,450 L570,450Z" fill="#1c0a3a" fill-opacity="0.25"/><path d="M610,332 C624,346 632,366 638,386 C624,370 614,352 610,332Z" fill="#fff" fill-opacity="0.35"/></g>
+<use href="#equilibrio-numa-perna-sleeve" fill="none" stroke="#17121c" stroke-width="4.5"/>
+</g></g></g></g><g class="fb-unmirror"><text x="517" y="384" font-size="19" stroke-width="5" stroke="#17121c" fill="#fff" text-anchor="middle" style="font-family:'Arial Black',Arial,sans-serif;font-weight:900;paint-order:stroke">CRAQUE</text>
+<text class="kit-number" x="517" y="472" font-size="86" stroke-width="11" stroke="#17121c" fill="#fff" text-anchor="middle" style="font-family:'Arial Black',Arial,sans-serif;font-weight:900;paint-order:stroke">10</text></g><g transform="translate(517 300)"><g class="fb-eq-head"><g transform="translate(-517 -300)"><g id="equilibrio-numa-perna-head" transform="translate(517 192) scale(.89)">
+<g>
+<use href="#equilibrio-numa-perna-ear" transform="translate(2 3)" fill="#17121c" stroke="#17121c" stroke-width="6.0"/>
+<use href="#equilibrio-numa-perna-ear" style="fill:var(--skin,#eeb48c)"/>
+<g clip-path="url(#equilibrio-numa-perna-ear-clip)"><path d="M-62,-4 L-78,8 L-74,50 L-60,50Z" fill="#1c0a3a" fill-opacity="0.27"/></g>
+<use href="#equilibrio-numa-perna-ear" fill="none" stroke="#17121c" stroke-width="4.5"/>
+<path d="M-84,12 Q-76,14 -78,32" fill="none" stroke="#17121c" stroke-width="3"/>
+</g>
+<g transform="scale(-1 1)">
+<use href="#equilibrio-numa-perna-ear" transform="translate(2 3)" fill="#17121c" stroke="#17121c" stroke-width="6.0"/>
+<use href="#equilibrio-numa-perna-ear" style="fill:var(--skin,#eeb48c)"/>
+<g clip-path="url(#equilibrio-numa-perna-ear-clip)"><path d="M-62,-4 L-78,8 L-74,50 L-60,50Z" fill="#1c0a3a" fill-opacity="0.27"/></g>
+<use href="#equilibrio-numa-perna-ear" fill="none" stroke="#17121c" stroke-width="4.5"/>
+<path d="M-84,12 Q-76,14 -78,32" fill="none" stroke="#17121c" stroke-width="3"/>
+</g>
+<use href="#equilibrio-numa-perna-face" transform="translate(2 3)" fill="#17121c" stroke="#17121c" stroke-width="6.0"/>
+<use href="#equilibrio-numa-perna-face" style="fill:var(--skin,#eeb48c)"/>
+<g clip-path="url(#equilibrio-numa-perna-face-clip)"><path d="M-80,-90 H80 V-4 L64,-26 L42,-24 L36,-46 L22,-22 L4,0 L-4,-22 L-10,-46 L-24,-30 L-46,-24 L-66,-20 L-80,0Z" fill="#1c0a3a" fill-opacity="0.24"/><path d="M80,-20 L62,10 C62,40 46,62 10,88 L10,100 L80,100Z" fill="#1c0a3a" fill-opacity="0.2"/><path d="M-52,56 l7,-9 M-43,59 l7,-9 M37,59 l7,-9 M46,56 l7,-9" fill="none" stroke="#c2412d" stroke-opacity=".55" stroke-width="3"/></g>
+<use href="#equilibrio-numa-perna-face" fill="none" stroke="#17121c" stroke-width="4.5"/>
+<circle cx="-36" cy="13" r="33" fill="#e4f4ff" fill-opacity=".2"/>
+<path d="M-62,32 L-32,-15 L-23,-18 L-56,37Z M-49,42 L-16,-15 L-13,-13 L-45,43Z" fill="#fff" fill-opacity=".42"/>
+<circle cx="36" cy="13" r="33" fill="#e4f4ff" fill-opacity=".2"/>
+<path d="M10,32 L40,-15 L49,-18 L16,37Z M23,42 L56,-15 L59,-13 L27,43Z" fill="#fff" fill-opacity=".42"/>
+<g transform="translate(-36 13) scale(1 1)">
+<path d="M-21,-8 C-10,-17 10,-14 19,-1 C18,10 10,16 -2,16 C-13,16 -19,7 -21,-8Z" fill="#fff"/>
+<ellipse cx="3" cy="1" rx="10.500" ry="13.500" fill="#6b3a1c"/><path d="M-6,4 Q3,17 12,4 Q10,13 3,13 Q-4,13 -6,4Z" fill="#c8803c"/><ellipse cx="3" cy="0" rx="5" ry="7" fill="#17121c"/>
+<path d="M-20,-8 Q0,-19 20,0 L20,4 Q0,-9 -20,-2Z" fill="#1c0a3a" fill-opacity=".3"/>
+<path d="M-28,-11 C-14,-23 10,-20 23,1 C9,-11 -8,-14 -20,-8 L-23,-4Z" fill="#17121c"/><path d="M-9,16 Q0,18 9,15" fill="none" stroke="#17121c" stroke-width="2.6"/>
+<circle cx="-1" cy="-5" r="4.2" fill="#fff"/><circle cx="7" cy="7" r="1.9" fill="#fff"/>
+</g>
+<g transform="translate(36 13) scale(-1 1)">
+<path d="M-21,-8 C-10,-17 10,-14 19,-1 C18,10 10,16 -2,16 C-13,16 -19,7 -21,-8Z" fill="#fff"/>
+<ellipse cx="3" cy="1" rx="10.500" ry="13.500" fill="#6b3a1c"/><path d="M-6,4 Q3,17 12,4 Q10,13 3,13 Q-4,13 -6,4Z" fill="#c8803c"/><ellipse cx="3" cy="0" rx="5" ry="7" fill="#17121c"/>
+<path d="M-20,-8 Q0,-19 20,0 L20,4 Q0,-9 -20,-2Z" fill="#1c0a3a" fill-opacity=".3"/>
+<path d="M-28,-11 C-14,-23 10,-20 23,1 C9,-11 -8,-14 -20,-8 L-23,-4Z" fill="#17121c"/><path d="M-9,16 Q0,18 9,15" fill="none" stroke="#17121c" stroke-width="2.6"/>
+<circle cx="7" cy="-5" r="4.2" fill="#fff"/><circle cx="-1" cy="7" r="1.9" fill="#fff"/>
+</g>
+<path d="M2,28 L13,47 L0,51Z" fill="#1c0a3a" fill-opacity="0.3"/><path d="M3,34 L11,46 Q6,51 -1,49" fill="none" stroke="#17121c" stroke-width="3.4"/>
+<path d="M-22,65 C-6,73 12,72 27,60" fill="none" stroke="#17121c" stroke-width="4.2"/><path d="M24,57 Q30,57 31,62" fill="none" stroke="#17121c" stroke-width="3.4"/><path d="M-5,79 Q3,81 10,78" fill="none" stroke="#17121c" stroke-width="2.6"/>
+<g fill="none"><path d="M-72,6 L-90,0 M72,6 L90,0" stroke="#17121c" stroke-width="7"/>
+<circle cx="-36" cy="13" r="33" stroke="#120e14" stroke-width="7.5"/>
+<path d="M-60,-10 A33,33 0 0 1 -43,-19" stroke="#8d8796" stroke-width="2.4"/>
+<circle cx="36" cy="13" r="33" stroke="#120e14" stroke-width="7.5"/>
+<path d="M12,-10 A33,33 0 0 1 29,-19" stroke="#8d8796" stroke-width="2.4"/>
+<path d="M-6,9 Q0,2 6,9" stroke="#120e14" stroke-width="7.5"/></g>
+<path d="M90,-24 C90,-4 86,14 78,30 C74,14 73,-14 70,-44 C65,-46 60,-49 56,-54 C54,-50 48,-47 40,-46 C42,-54 40,-60 35,-68 C30,-44 20,-26 4,-12 C6,-28 2,-44 -8,-60 C-14,-50 -26,-45 -42,-43 C-39,-50 -39,-56 -41,-63 C-48,-53 -58,-46 -70,-42 C-72,-4 -74,16 -82,32 C-90,14 -92,-4 -90,-24 C-96,-70 -60,-106 0,-108 C60,-106 96,-70 88,-20Z" style="fill:var(--hair,#2e2430)"/>
+<g clip-path="url(#equilibrio-numa-perna-fringe-clip)"><path d="M96,-20 L78,34 L68,-54 L54,-64 L40,-44 L42,-60 L34,-82 C26,-46 16,-28 2,-8 L-2,-36 L-9,-72 C-16,-58 -30,-54 -46,-42 L-40,-76 L-66,-52 L-82,36 L-98,-20 L-82,-4 L-76,-52 L-42,-84 L-32,-62 L-8,-88 L8,-58 L32,-90 L46,-66 L60,-70 L80,-10Z" fill="#1c0a3a" fill-opacity="0.4"/></g>
+<path d="M90,-24 C90,-4 86,14 78,30 C74,14 73,-14 70,-44 C65,-46 60,-49 56,-54 C54,-50 48,-47 40,-46 C42,-54 40,-60 35,-68 C30,-44 20,-26 4,-12 C6,-28 2,-44 -8,-60 C-14,-50 -26,-45 -42,-43 C-39,-50 -39,-56 -41,-63 C-48,-53 -58,-46 -70,-42 C-72,-4 -74,16 -82,32 C-90,14 -92,-4 -90,-24" fill="none" stroke="#17121c" stroke-width="4" stroke-linejoin="miter" stroke-miterlimit="9"/>
+<path d="M-64,-31 C-52,-43 -32,-41 -10,-27 L-12,-20 C-30,-30 -48,-34 -64,-31Z M64,-31 C52,-43 32,-41 10,-27 L12,-20 C30,-30 48,-34 64,-31Z" fill="#17121c"/>
+<g transform="translate(0 -15)"><path d="M-88,-52 Q-76,-74 -58,-82 L-62,-66 L-52,-72 L-58,-50 L-66,-60 L-72,-42 L-76,-56Z M-42,-88 Q-20,-98 2,-96 L-6,-82 L6,-86 L-2,-62 L-14,-78 L-24,-60 L-28,-78 L-40,-66Z M18,-95 Q40,-92 56,-80 L46,-76 L56,-66 L46,-58 L36,-74 L30,-62Z" fill="#fff" fill-opacity="0.3"/></g>
+<path d="M-6,-110 Q-26,-84 -20,-64 M12,-108 Q34,-96 36,-70 M-50,-98 Q-68,-80 -70,-58 M58,-94 Q74,-78 74,-56" fill="none" stroke="#17121c" stroke-width="3"/>
+</g></g></g></g></g></g></g></g></g></g></g></svg>
