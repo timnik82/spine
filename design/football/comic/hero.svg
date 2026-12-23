@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Rapaz futebolista com a bola" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<pattern id="comic-hero-dots" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="4.5" cy="4.5" r="2.5" fill="#1c0a3a"/></pattern>
+<path id="comic-hero-hair-back" d="M-62,62 C-72,66 -84,66 -96,60 C-86,56 -82,50 -80,42 C-92,42 -104,34 -110,24 C-100,24 -94,20 -91,14 C-106,2 -112,-14 -124,-22 C-110,-26 -104,-32 -100,-40 C-106,-56 -104,-72 -112,-86 C-98,-82 -88,-86 -80,-92 C-78,-108 -66,-120 -64,-136 C-54,-122 -46,-116 -34,-116 C-22,-130 -4,-138 18,-152 C14,-138 16,-128 22,-120 C32,-126 44,-130 58,-128 C50,-122 50,-114 54,-108 C72,-116 92,-114 112,-124 C104,-108 100,-98 98,-86 C110,-82 120,-76 134,-78 C122,-66 112,-58 108,-46 C116,-36 122,-26 132,-20 C118,-16 108,-10 100,2 C104,16 106,28 114,38 C102,38 94,36 86,34 C86,46 88,56 92,66 C80,66 70,64 62,58 L40,20 L-40,20 Z"/>
+<clipPath id="comic-hero-hair-back-clip"><use href="#comic-hero-hair-back"/></clipPath>
+<path id="comic-hero-ball-shape" d="M60,0 A60,60 0 1 1 -60,0 A60,60 0 1 1 60,0Z"/>
+<clipPath id="comic-hero-ball-shape-clip"><use href="#comic-hero-ball-shape"/></clipPath>
+<path id="comic-hero-knee-l" d="M424,670 C424,705 420,725 420,752 L502,752 C506,720 508,700 508,670 Z"/>
+<clipPath id="comic-hero-knee-l-clip"><use href="#comic-hero-knee-l"/></clipPath>
+<path id="comic-hero-sock-l" d="M418,738 C408,780 416,830 420,882 L472,886 C488,832 508,790 504,740 C476,752 448,750 418,738 Z"/>
+<clipPath id="comic-hero-sock-l-clip"><use href="#comic-hero-sock-l"/></clipPath>
+<path id="comic-hero-boot-l" d="M418,868 C412,892 386,904 370,922 C362,940 380,948 408,948 C440,950 470,948 478,936 C484,912 480,890 474,868 C456,878 436,878 418,868 Z"/>
+<clipPath id="comic-hero-boot-l-clip"><use href="#comic-hero-boot-l"/></clipPath>
+<path id="comic-hero-knee-r" d="M574,670 C572,705 578,722 582,742 L664,736 C674,715 676,695 672,660 Z"/>
+<clipPath id="comic-hero-knee-r-clip"><use href="#comic-hero-knee-r"/></clipPath>
+<path id="comic-hero-sock-r" d="M580,730 C574,760 588,788 596,812 L648,812 C658,782 674,752 666,722 C638,736 608,738 580,730 Z"/>
+<clipPath id="comic-hero-sock-r-clip"><use href="#comic-hero-sock-r"/></clipPath>
+<path id="comic-hero-boot-r" d="M594,796 C592,812 578,826 580,842 C592,856 656,858 670,842 C674,824 654,812 650,794 C632,804 612,804 594,796 Z"/>
+<clipPath id="comic-hero-boot-r-clip"><use href="#comic-hero-boot-r"/></clipPath>
+<path id="comic-hero-shorts-shape" d="M442,540 C434,600 420,650 412,692 C444,708 490,710 516,698 C518,672 522,648 532,630 C544,652 556,676 566,706 C600,718 652,708 682,686 C674,630 636,580 598,535 Z"/>
+<clipPath id="comic-hero-shorts-shape-clip"><use href="#comic-hero-shorts-shape"/></clipPath>
+<path id="comic-hero-neck" d="M492,230 L491,284 C486,300 474,308 464,314 Q490,346 517,350 Q544,346 570,314 C560,308 548,300 543,284 L542,230Z"/>
+<clipPath id="comic-hero-neck-clip"><use href="#comic-hero-neck"/></clipPath>
+<path id="comic-hero-arm-r" d="M652,368 C668,386 680,392 690,392 C688,368 692,346 698,322 L732,324 C742,356 748,395 740,428 C734,452 712,462 690,453 C660,442 636,428 612,412 Z"/>
+<clipPath id="comic-hero-arm-r-clip"><use href="#comic-hero-arm-r"/></clipPath>
+<path id="comic-hero-arm-l" d="M376,392 C356,420 336,438 330,460 C328,478 346,494 370,510 C388,522 404,532 420,544 L438,516 C414,500 398,484 390,466 C404,454 418,442 428,424 Z"/>
+<clipPath id="comic-hero-arm-l-clip"><use href="#comic-hero-arm-l"/></clipPath>
+<path id="comic-hero-torso" d="M486,303 C468,313 446,318 428,328 L444,412 C450,460 448,510 438,566 C490,584 548,582 600,558 C588,510 586,460 591,412 L606,328 C588,318 566,313 548,303 L517,346 Z"/>
+<clipPath id="comic-hero-torso-clip"><use href="#comic-hero-torso"/></clipPath>
+<path id="comic-hero-sleeve-l" d="M450,319 C416,322 388,352 358,398 C374,420 400,438 426,444 C440,422 454,400 458,366Z"/>
+<clipPath id="comic-hero-sleeve-l-clip"><use href="#comic-hero-sleeve-l"/></clipPath>
+<path id="comic-hero-sleeve-r" d="M586,319 C620,320 644,340 676,384 C660,410 634,428 606,438 C594,412 580,390 576,360Z"/>
+<clipPath id="comic-hero-sleeve-r-clip"><use href="#comic-hero-sleeve-r"/></clipPath>
+<path id="comic-hero-ear" d="M-66,2 C-84,-8 -96,6 -92,24 C-90,40 -80,50 -66,44 Z"/>
+<clipPath id="comic-hero-ear-clip"><use href="#comic-hero-ear"/></clipPath>
+<path id="comic-hero-face" d="M-68,-82 C-74,0 -72,30 -62,50 C-50,72 -20,94 0,94 C20,94 50,72 62,50 C72,30 74,0 68,-82 Z"/>
+<clipPath id="comic-hero-face-clip"><use href="#comic-hero-face"/></clipPath>
+<clipPath id="comic-hero-fringe-clip"><path d="M90,-24 C90,-4 86,14 78,30 C74,14 73,-14 70,-44 C65,-46 60,-49 56,-54 C54,-50 48,-47 40,-46 C42,-54 40,-60 35,-68 C30,-44 20,-26 4,-12 C6,-28 2,-44 -8,-60 C-14,-50 -26,-45 -42,-43 C-39,-50 -39,-56 -41,-63 C-48,-53 -58,-46 -70,-42 C-72,-4 -74,16 -82,32 C-90,14 -92,-4 -90,-24 C-96,-70 -60,-106 0,-108 C60,-106 96,-70 88,-20Z"/></clipPath>
+</defs>
+<path d="M330,950 C400,928 660,928 730,948 C680,972 390,974 330,950Z" fill="#1c0a3a" fill-opacity=".22"/>
+<g id="comic-hero-head-back" transform="translate(517 192) rotate(-3) scale(.89)">
+<use href="#comic-hero-hair-back" transform="translate(0 0)" fill="#17121c" stroke="#17121c" stroke-width="6.5" stroke-linejoin="miter" stroke-miterlimit="9"/>
+<use href="#comic-hero-hair-back" style="fill:var(--hair,#2e2430)"/>
+<g clip-path="url(#comic-hero-hair-back-clip)"><path d="M-130,10 L-60,-10 L-60,80 L-130,80Z M130,-10 L60,-20 L50,80 L130,80Z" fill="#1c0a3a" fill-opacity="0.45"/></g>
+<use href="#comic-hero-hair-back" fill="none" stroke="#17121c" stroke-width="5" stroke-linejoin="miter" stroke-miterlimit="9"/>
+</g>
+<g id="comic-hero-ball" transform="translate(634 894) rotate(-14) scale(0.9666666666666667)">
+<use href="#comic-hero-ball-shape" transform="translate(2 3)" fill="#17121c" stroke="#17121c" stroke-width="6.0"/>
+<use href="#comic-hero-ball-shape" style="fill:#ffffff"/>
+<g clip-path="url(#comic-hero-ball-shape-clip)"><path d="M0,-22 L21,-7 L13,18 L-13,18 L-21,-7Z M-14,-62 L14,-62 L10,-46 L-10,-46Z M60,-34 L64,4 L44,-12 L46,-30Z M-60,-34 L-64,4 L-44,-12 L-46,-30Z M46,42 L18,64 L24,42 L38,34Z M-46,42 L-18,64 L-24,42 L-38,34Z" fill="#17121c"/><path d="M0,-22 V-46 M21,-7 L44,-12 M-21,-7 L-44,-12 M13,18 L24,42 M-13,18 L-24,42 M10,-46 L46,-30 M-10,-46 L-46,-30 M44,-12 L38,34 M-44,-12 L-38,34 M24,42 H-24" fill="none" stroke="#17121c" stroke-width="3"/><path d="M34,-60 C50,-10 30,34 -34,50 L-20,80 H80 V-60Z" fill="#1c0a3a" fill-opacity="0.26"/></g>
+<use href="#comic-hero-ball-shape" fill="none" stroke="#17121c" stroke-width="4.5"/>
+</g>
+<g id="comic-hero-legs">
+<use href="#comic-hero-knee-l" transform="translate(2 3)" fill="#17121c" stroke="#17121c" stroke-width="6.0"/>
+<use href="#comic-hero-knee-l" style="fill:var(--skin,#eeb48c)"/>
+<g clip-path="url(#comic-hero-knee-l-clip)"><path d="M410,660 H520 V716 L470,708 L416,716Z" fill="#1c0a3a" fill-opacity="0.3"/><path d="M520,700 L484,720 L480,760 H520Z" fill="#1c0a3a" fill-opacity="0.24"/></g>
+<use href="#comic-hero-knee-l" fill="none" stroke="#17121c" stroke-width="4.5"/>
+<path d="M440,732 Q452,742 468,737" fill="none" stroke="#17121c" stroke-width="3"/>
+<use href="#comic-hero-sock-l" transform="translate(2 3)" fill="#17121c" stroke="#17121c" stroke-width="6.0"/>
+<use href="#comic-hero-sock-l" style="fill:var(--socks,#d7263d)"/>
+<g clip-path="url(#comic-hero-sock-l-clip)"><path d="M414,752 C448,766 476,767 508,754" style="fill:none;stroke:var(--shirt2,#ffffff)" stroke-width="10" stroke-linecap="butt"/><path d="M510,740 L478,760 C484,810 460,850 456,890 H500Z" fill="#1c0a3a" fill-opacity="0.27"/><path d="M428,770 C422,800 426,830 430,856 L437,856 C432,826 432,800 437,772Z" fill="#fff" fill-opacity="0.3"/></g>
+<use href="#comic-hero-sock-l" fill="none" stroke="#17121c" stroke-width="4.5"/>
+<use href="#comic-hero-boot-l" transform="translate(2 3)" fill="#17121c" stroke="#17121c" stroke-width="6.0"/>
+<use href="#comic-hero-boot-l" style="fill:var(--boots,#ffd23f)"/>
+<g clip-path="url(#comic-hero-boot-l-clip)"><path d="M360,936 H490 V956 H360Z" fill="#1c0a3a" fill-opacity="0.45"/><path d="M490,860 L458,880 C466,900 462,920 440,940 L490,945Z" fill="#1c0a3a" fill-opacity="0.25"/><path d="M394,912 Q406,900 418,896 L422,902 Q408,908 400,918Z" fill="#fff" fill-opacity="0.7"/></g>
+<use href="#comic-hero-boot-l" fill="none" stroke="#17121c" stroke-width="4.5"/>
+<path d="M418,896 L434,906 M426,886 L442,896 M408,906 L424,916" fill="none" stroke="#17121c" stroke-width="4"/><path d="M384,948 h12 l-2,9 h-8Z M412,950 h12 l-2,9 h-8Z M446,949 h12 l-2,9 h-8Z" fill="#17121c"/>
+<use href="#comic-hero-knee-r" transform="translate(2 3)" fill="#17121c" stroke="#17121c" stroke-width="6.0"/>
+<use href="#comic-hero-knee-r" style="fill:var(--skin,#eeb48c)"/>
+<g clip-path="url(#comic-hero-knee-r-clip)"><path d="M560,660 H690 V704 L640,712 L570,722Z" fill="#1c0a3a" fill-opacity="0.3"/><path d="M690,690 L650,712 L646,750 H690Z" fill="#1c0a3a" fill-opacity="0.24"/></g>
+<use href="#comic-hero-knee-r" fill="none" stroke="#17121c" stroke-width="4.5"/>
+<path d="M606,724 Q620,732 636,724" fill="none" stroke="#17121c" stroke-width="3"/>
+<use href="#comic-hero-sock-r" transform="translate(2 3)" fill="#17121c" stroke="#17121c" stroke-width="6.0"/>
+<use href="#comic-hero-sock-r" style="fill:var(--socks,#d7263d)"/>
+<g clip-path="url(#comic-hero-sock-r-clip)"><path d="M576,744 C608,753 640,750 672,737" style="fill:none;stroke:var(--shirt2,#ffffff)" stroke-width="10" stroke-linecap="butt"/><path d="M680,720 L642,745 C648,775 636,795 634,820 H690Z" fill="#1c0a3a" fill-opacity="0.27"/><path d="M592,762 C592,780 600,794 604,804 L611,802 C604,788 600,776 601,762Z" fill="#fff" fill-opacity="0.3"/></g>
+<use href="#comic-hero-sock-r" fill="none" stroke="#17121c" stroke-width="4.5"/>
+<use href="#comic-hero-boot-r" transform="translate(2 3)" fill="#17121c" stroke="#17121c" stroke-width="6.0"/>
+<use href="#comic-hero-boot-r" style="fill:var(--boots,#ffd23f)"/>
+<g clip-path="url(#comic-hero-boot-r-clip)"><path d="M570,843 H680 V862 H570Z" fill="#1c0a3a" fill-opacity="0.45"/><path d="M680,790 L636,802 C646,820 644,836 630,850 H680Z" fill="#1c0a3a" fill-opacity="0.25"/><path d="M590,828 Q598,816 606,814 L608,822 Q600,826 597,834Z" fill="#fff" fill-opacity="0.7"/></g>
+<use href="#comic-hero-boot-r" fill="none" stroke="#17121c" stroke-width="4.5"/>
+<path d="M610,814 L636,814 M606,824 L640,824" fill="none" stroke="#17121c" stroke-width="4"/>
+</g>
+<g id="comic-hero-shorts">
+<use href="#comic-hero-shorts-shape" transform="translate(2 3)" fill="#17121c" stroke="#17121c" stroke-width="6.0"/>
+<use href="#comic-hero-shorts-shape" style="fill:var(--shorts,#1d2a5b)"/>
+<g clip-path="url(#comic-hero-shorts-shape-clip)"><path d="M412,692 C444,708 490,710 516,698 M566,706 C600,718 652,708 682,686" style="fill:none;stroke:var(--shirt2,#ffffff)" stroke-width="16" stroke-linecap="butt"/><path d="M430,560 H610 L624,596 L540,592 L500,584 L436,596Z" fill="#1c0a3a" fill-opacity="0.32"/><path d="M532,628 L506,650 L494,715 L522,715Z M532,628 L560,640 L590,722 L560,722Z M690,690 L650,720 C654,680 640,630 612,590Z" fill="#1c0a3a" fill-opacity="0.28"/><path d="M444,600 C436,630 430,655 428,674 L440,676 C442,650 448,620 454,598Z" fill="#fff" fill-opacity="0.22"/></g>
+<use href="#comic-hero-shorts-shape" fill="none" stroke="#17121c" stroke-width="4.5"/>
+<path d="M532,630 Q530,612 520,600 M540,622 Q560,616 570,602" fill="none" stroke="#17121c" stroke-width="3.4"/>
+</g>
+<use href="#comic-hero-neck" transform="translate(2 3)" fill="#17121c" stroke="#17121c" stroke-width="6.0"/>
+<use href="#comic-hero-neck" style="fill:var(--skin,#eeb48c)"/>
+<g clip-path="url(#comic-hero-neck-clip)"><path d="M480,240 H560 V322 L540,310 Q514,312 488,290Z" fill="#1c0a3a" fill-opacity="0.32"/></g>
+<use href="#comic-hero-neck" fill="none" stroke="#17121c" stroke-width="4.5"/>
+<g id="comic-hero-arm-raised">
+<use href="#comic-hero-arm-r" transform="translate(2 3)" fill="#17121c" stroke="#17121c" stroke-width="6.0"/>
+<use href="#comic-hero-arm-r" style="fill:var(--skin,#eeb48c)"/>
+<g clip-path="url(#comic-hero-arm-r-clip)"><path d="M640,360 L672,390 L640,440 L600,420Z" fill="#1c0a3a" fill-opacity="0.28"/><path d="M750,330 L722,340 C728,390 716,430 660,432 L700,470 L760,440Z" fill="#1c0a3a" fill-opacity="0.24"/><path d="M702,340 C698,360 698,376 700,390 C708,372 706,356 702,340Z" fill="#fff" fill-opacity="0.35"/></g>
+<use href="#comic-hero-arm-r" fill="none" stroke="#17121c" stroke-width="4.5"/>
+<path d="M690,392 Q700,398 704,410" fill="none" stroke="#17121c" stroke-width="3.4"/>
+<g fill="none" stroke="#17121c"><path d="M694,328 C682,310 682,286 692,272 C706,260 734,262 746,276 C752,294 748,316 736,330Z" fill="#17121c" stroke-width="9"/><path d="M692,276 V296" stroke-width="21.5"/><path d="M707,269 V294" stroke-width="22.0"/><path d="M722,269 V294" stroke-width="22.0"/><path d="M737,276 V296" stroke-width="21.0"/><path d="M690,308 Q704,318 724,308" stroke-width="21.5"/></g><g style="fill:none;stroke:var(--skin,#eeb48c)"><path d="M694,328 C682,310 682,286 692,272 C706,260 734,262 746,276 C752,294 748,316 736,330Z" style="fill:var(--skin,#eeb48c);stroke:none"/><path d="M692,276 V296" stroke-width="13"/><path d="M707,269 V294" stroke-width="13.5"/><path d="M722,269 V294" stroke-width="13.5"/><path d="M737,276 V296" stroke-width="12.5"/><path d="M690,308 Q704,318 724,308" stroke-width="13"/></g><path d="M699.500,274 V298 M714.500,270 V298 M730,272 V298 M688,300 Q704,300 716,301 Q730,300 744,300" fill="none" stroke="#17121c" stroke-width="3"/><path d="M750,290 C752,310 746,324 736,330 L706,329 Q738,320 738,302Z" fill="#1c0a3a" fill-opacity="0.24"/><path d="M694,317 Q708,322 726,315" fill="none" stroke="#17121c" stroke-width="2.6"/>
+<path d="M701,326 L720,326.600" style="fill:none;stroke:var(--skin,#eeb48c)" stroke-width="13" stroke-linecap="butt"/>
+</g>
+<g id="comic-hero-arm-hip">
+<use href="#comic-hero-arm-l" transform="translate(2 3)" fill="#17121c" stroke="#17121c" stroke-width="6.0"/>
+<use href="#comic-hero-arm-l" style="fill:var(--skin,#eeb48c)"/>
+<g clip-path="url(#comic-hero-arm-l-clip)"><path d="M366,390 L440,420 L416,450 L374,424Z" fill="#1c0a3a" fill-opacity="0.28"/><path d="M330,470 C360,490 390,506 430,536 L410,550 L330,500Z" fill="#1c0a3a" fill-opacity="0.22"/><path d="M346,440 C338,452 338,464 344,472 C346,460 346,450 346,440Z" fill="#fff" fill-opacity="0.45"/></g>
+<use href="#comic-hero-arm-l" fill="none" stroke="#17121c" stroke-width="4.5"/>
+</g>
+<use href="#comic-hero-torso" transform="translate(2 3)" fill="#17121c" stroke="#17121c" stroke-width="6.0"/>
+<use href="#comic-hero-torso" style="fill:var(--shirt,#d7263d)"/>
+<g clip-path="url(#comic-hero-torso-clip)"><path d="M440,400 C452,460 450,520 440,580 M594,400 C586,460 590,520 602,575" style="fill:none;stroke:var(--shirt2,#ffffff)" stroke-width="17" stroke-linecap="butt"/><path d="M610,320 L566,330 C582,400 560,470 572,590 L620,590Z" fill="#1c0a3a" fill-opacity="0.26"/><path d="M438,420 C470,440 480,430 500,452 C476,448 466,450 450,446Z M440,556 C470,540 500,548 530,536 C510,556 480,562 450,578Z" fill="#1c0a3a" fill-opacity="0.22"/><path d="M566,330 C582,400 560,470 572,590 L552,590 C552,500 526,430 562,360Z" fill="url(#comic-hero-dots)" fill-opacity="0.28"/><path d="M462,322 C456,350 462,380 466,400 C454,380 446,350 446,326Z" fill="#fff" fill-opacity="0.35"/></g>
+<use href="#comic-hero-torso" fill="none" stroke="#17121c" stroke-width="4.5"/>
+<path d="M590,540 Q574,520 580,498 M446,540 Q462,528 474,530" fill="none" stroke="#17121c" stroke-width="3"/>
+<path d="M485,304 L517,348 L549,304" fill="none" stroke="#17121c" stroke-width="17"/><path d="M485,304 L517,348 L549,304" style="fill:none;stroke:var(--shirt2,#ffffff)" stroke-width="9"/>
+<use href="#comic-hero-sleeve-l" transform="translate(2 3)" fill="#17121c" stroke="#17121c" stroke-width="6.0"/>
+<use href="#comic-hero-sleeve-l" style="fill:var(--shirt,#d7263d)"/>
+<g clip-path="url(#comic-hero-sleeve-l-clip)"><path d="M360,393 C376,414 404,432 430,438" style="fill:none;stroke:var(--shirt2,#ffffff)" stroke-width="17" stroke-linecap="butt"/><path d="M462,350 L436,372 L406,450 L450,440Z" fill="#1c0a3a" fill-opacity="0.25"/><path d="M412,336 C396,350 384,368 374,384 C394,370 406,354 412,336Z" fill="#fff" fill-opacity="0.35"/></g>
+<use href="#comic-hero-sleeve-l" fill="none" stroke="#17121c" stroke-width="4.5"/>
+<use href="#comic-hero-sleeve-r" transform="translate(2 3)" fill="#17121c" stroke="#17121c" stroke-width="6.0"/>
+<use href="#comic-hero-sleeve-r" style="fill:var(--shirt,#d7263d)"/>
+<g clip-path="url(#comic-hero-sleeve-r-clip)"><path d="M674,379 C656,404 632,424 602,433" style="fill:none;stroke:var(--shirt2,#ffffff)" stroke-width="17" stroke-linecap="butt"/><path d="M570,340 L604,370 L640,430 L600,450Z" fill="#1c0a3a" fill-opacity="0.25"/><path d="M620,334 C636,344 648,358 656,372 C638,360 626,348 620,334Z" fill="#fff" fill-opacity="0.35"/></g>
+<use href="#comic-hero-sleeve-r" fill="none" stroke="#17121c" stroke-width="4.5"/>
+<g fill="none" stroke="#17121c"><path d="M414,512 C430,508 444,516 452,526 C456,542 448,556 432,556 C420,552 410,544 406,534Z" fill="#17121c" stroke-width="9"/><path d="M440,524 L470,526" stroke-width="20.0"/><path d="M440,535 L474,538" stroke-width="20.0"/><path d="M436,546 L470,549" stroke-width="19.5"/><path d="M432,554 L460,558" stroke-width="18.0"/></g><g style="fill:none;stroke:var(--skin,#eeb48c)"><path d="M414,512 C430,508 444,516 452,526 C456,542 448,556 432,556 C420,552 410,544 406,534Z" style="fill:var(--skin,#eeb48c);stroke:none"/><path d="M440,524 L470,526" stroke-width="11.5"/><path d="M440,535 L474,538" stroke-width="11.5"/><path d="M436,546 L470,549" stroke-width="11"/><path d="M432,554 L460,558" stroke-width="9.5"/></g><path d="M446,530 L468,532 M446,541 L470,544 M440,551 L462,554" fill="none" stroke="#17121c" stroke-width="2.8"/><path d="M408,536 Q428,558 462,560 L432,562 L410,548Z" fill="#1c0a3a" fill-opacity="0.24"/>
+<path d="M408.500,527 L413,515" style="fill:none;stroke:var(--skin,#eeb48c)" stroke-width="13" stroke-linecap="butt"/>
+<text class="kit-name" x="517" y="384" font-size="19" stroke-width="5" stroke="#17121c" fill="#fff" text-anchor="middle" style="font-family:'Arial Black',Arial,sans-serif;font-weight:900;paint-order:stroke">CRAQUE</text>
+<text class="kit-number" x="517" y="472" font-size="86" stroke-width="11" stroke="#17121c" fill="#fff" text-anchor="middle" style="font-family:'Arial Black',Arial,sans-serif;font-weight:900;paint-order:stroke">10</text>
+<g id="comic-hero-head" transform="translate(517 192) rotate(-3) scale(.89)">
+<g>
+<use href="#comic-hero-ear" transform="translate(2 3)" fill="#17121c" stroke="#17121c" stroke-width="6.0"/>
+<use href="#comic-hero-ear" style="fill:var(--skin,#eeb48c)"/>
+<g clip-path="url(#comic-hero-ear-clip)"><path d="M-62,-4 L-78,8 L-74,50 L-60,50Z" fill="#1c0a3a" fill-opacity="0.27"/></g>
+<use href="#comic-hero-ear" fill="none" stroke="#17121c" stroke-width="4.5"/>
+<path d="M-84,12 Q-76,14 -78,32" fill="none" stroke="#17121c" stroke-width="3"/>
+</g>
+<g transform="scale(-1 1)">
+<use href="#comic-hero-ear" transform="translate(2 3)" fill="#17121c" stroke="#17121c" stroke-width="6.0"/>
+<use href="#comic-hero-ear" style="fill:var(--skin,#eeb48c)"/>
+<g clip-path="url(#comic-hero-ear-clip)"><path d="M-62,-4 L-78,8 L-74,50 L-60,50Z" fill="#1c0a3a" fill-opacity="0.27"/></g>
+<use href="#comic-hero-ear" fill="none" stroke="#17121c" stroke-width="4.5"/>
+<path d="M-84,12 Q-76,14 -78,32" fill="none" stroke="#17121c" stroke-width="3"/>
+</g>
+<use href="#comic-hero-face" transform="translate(2 3)" fill="#17121c" stroke="#17121c" stroke-width="6.0"/>
+<use href="#comic-hero-face" style="fill:var(--skin,#eeb48c)"/>
+<g clip-path="url(#comic-hero-face-clip)"><path d="M-80,-90 H80 V-4 L64,-26 L42,-24 L36,-46 L22,-22 L4,0 L-4,-22 L-10,-46 L-24,-30 L-46,-24 L-66,-20 L-80,0Z" fill="#1c0a3a" fill-opacity="0.24"/><path d="M80,-20 L62,10 C62,40 46,62 10,88 L10,100 L80,100Z" fill="#1c0a3a" fill-opacity="0.2"/><path d="M-52,56 l7,-9 M-43,59 l7,-9 M37,59 l7,-9 M46,56 l7,-9" fill="none" stroke="#c2412d" stroke-opacity=".55" stroke-width="3"/></g>
+<use href="#comic-hero-face" fill="none" stroke="#17121c" stroke-width="4.5"/>
+<circle cx="-36" cy="13" r="33" fill="#e4f4ff" fill-opacity=".2"/>
+<path d="M-62,32 L-32,-15 L-23,-18 L-56,37Z M-49,42 L-16,-15 L-13,-13 L-45,43Z" fill="#fff" fill-opacity=".42"/>
+<circle cx="36" cy="13" r="33" fill="#e4f4ff" fill-opacity=".2"/>
+<path d="M10,32 L40,-15 L49,-18 L16,37Z M23,42 L56,-15 L59,-13 L27,43Z" fill="#fff" fill-opacity=".42"/>
+<g transform="translate(-36 13) scale(1 1)">
+<path d="M-21,-8 C-10,-17 10,-14 19,-1 C18,10 10,16 -2,16 C-13,16 -19,7 -21,-8Z" fill="#fff"/>
+<ellipse cx="3" cy="1" rx="10.500" ry="13.500" fill="#6b3a1c"/><path d="M-6,4 Q3,17 12,4 Q10,13 3,13 Q-4,13 -6,4Z" fill="#c8803c"/><ellipse cx="3" cy="0" rx="5" ry="7" fill="#17121c"/>
+<path d="M-20,-8 Q0,-19 20,0 L20,4 Q0,-9 -20,-2Z" fill="#1c0a3a" fill-opacity=".3"/>
+<path d="M-28,-11 C-14,-23 10,-20 23,1 C9,-11 -8,-14 -20,-8 L-23,-4Z" fill="#17121c"/><path d="M-9,16 Q0,18 9,15" fill="none" stroke="#17121c" stroke-width="2.6"/>
+<circle cx="-1" cy="-5" r="4.2" fill="#fff"/><circle cx="7" cy="7" r="1.9" fill="#fff"/>
+</g>
+<g transform="translate(36 13) scale(-1 1)">
+<path d="M-21,-8 C-10,-17 10,-14 19,-1 C18,10 10,16 -2,16 C-13,16 -19,7 -21,-8Z" fill="#fff"/>
+<ellipse cx="3" cy="1" rx="10.500" ry="13.500" fill="#6b3a1c"/><path d="M-6,4 Q3,17 12,4 Q10,13 3,13 Q-4,13 -6,4Z" fill="#c8803c"/><ellipse cx="3" cy="0" rx="5" ry="7" fill="#17121c"/>
+<path d="M-20,-8 Q0,-19 20,0 L20,4 Q0,-9 -20,-2Z" fill="#1c0a3a" fill-opacity=".3"/>
+<path d="M-28,-11 C-14,-23 10,-20 23,1 C9,-11 -8,-14 -20,-8 L-23,-4Z" fill="#17121c"/><path d="M-9,16 Q0,18 9,15" fill="none" stroke="#17121c" stroke-width="2.6"/>
+<circle cx="7" cy="-5" r="4.2" fill="#fff"/><circle cx="-1" cy="7" r="1.9" fill="#fff"/>
+</g>
+<path d="M2,28 L13,47 L0,51Z" fill="#1c0a3a" fill-opacity="0.3"/><path d="M3,34 L11,46 Q6,51 -1,49" fill="none" stroke="#17121c" stroke-width="3.4"/>
+<path d="M-27,62 C-8,68 16,66 34,54 C32,74 18,83 4,83 C-10,83 -22,75 -27,62Z" fill="#6d1524" stroke="#17121c" stroke-width="3.6"/>
+<path d="M-24,64 C-8,69 16,67 32,57 C30,64 27,68 24,71 C8,76 -10,75 -20,71Z" fill="#fff"/><path d="M-31,59 Q-28,60 -26,64 M31,51 Q37,51 38,57" fill="none" stroke="#17121c" stroke-width="3.6"/>
+<g fill="none"><path d="M-72,6 L-90,0 M72,6 L90,0" stroke="#17121c" stroke-width="7"/>
+<circle cx="-36" cy="13" r="33" stroke="#120e14" stroke-width="7.5"/>
+<path d="M-60,-10 A33,33 0 0 1 -43,-19" stroke="#8d8796" stroke-width="2.4"/>
+<circle cx="36" cy="13" r="33" stroke="#120e14" stroke-width="7.5"/>
+<path d="M12,-10 A33,33 0 0 1 29,-19" stroke="#8d8796" stroke-width="2.4"/>
+<path d="M-6,9 Q0,2 6,9" stroke="#120e14" stroke-width="7.5"/></g>
+<path d="M90,-24 C90,-4 86,14 78,30 C74,14 73,-14 70,-44 C65,-46 60,-49 56,-54 C54,-50 48,-47 40,-46 C42,-54 40,-60 35,-68 C30,-44 20,-26 4,-12 C6,-28 2,-44 -8,-60 C-14,-50 -26,-45 -42,-43 C-39,-50 -39,-56 -41,-63 C-48,-53 -58,-46 -70,-42 C-72,-4 -74,16 -82,32 C-90,14 -92,-4 -90,-24 C-96,-70 -60,-106 0,-108 C60,-106 96,-70 88,-20Z" style="fill:var(--hair,#2e2430)"/>
+<g clip-path="url(#comic-hero-fringe-clip)"><path d="M96,-20 L78,34 L68,-54 L54,-64 L40,-44 L42,-60 L34,-82 C26,-46 16,-28 2,-8 L-2,-36 L-9,-72 C-16,-58 -30,-54 -46,-42 L-40,-76 L-66,-52 L-82,36 L-98,-20 L-82,-4 L-76,-52 L-42,-84 L-32,-62 L-8,-88 L8,-58 L32,-90 L46,-66 L60,-70 L80,-10Z" fill="#1c0a3a" fill-opacity="0.4"/></g>
+<path d="M90,-24 C90,-4 86,14 78,30 C74,14 73,-14 70,-44 C65,-46 60,-49 56,-54 C54,-50 48,-47 40,-46 C42,-54 40,-60 35,-68 C30,-44 20,-26 4,-12 C6,-28 2,-44 -8,-60 C-14,-50 -26,-45 -42,-43 C-39,-50 -39,-56 -41,-63 C-48,-53 -58,-46 -70,-42 C-72,-4 -74,16 -82,32 C-90,14 -92,-4 -90,-24" fill="none" stroke="#17121c" stroke-width="4" stroke-linejoin="miter" stroke-miterlimit="9"/>
+<path d="M-64,-26 C-52,-42 -32,-40 -10,-25 L-12,-18 C-30,-28 -48,-31 -64,-26Z M65,-33 C54,-48 32,-45 10,-27 L12,-20 C30,-34 48,-38 65,-33Z" fill="#17121c"/>
+<g transform="translate(0 -15)"><path d="M-88,-52 Q-76,-74 -58,-82 L-62,-66 L-52,-72 L-58,-50 L-66,-60 L-72,-42 L-76,-56Z M-42,-88 Q-20,-98 2,-96 L-6,-82 L6,-86 L-2,-62 L-14,-78 L-24,-60 L-28,-78 L-40,-66Z M18,-95 Q40,-92 56,-80 L46,-76 L56,-66 L46,-58 L36,-74 L30,-62Z" fill="#fff" fill-opacity="0.3"/></g>
+<path d="M-6,-110 Q-26,-84 -20,-64 M12,-108 Q34,-96 36,-70 M-50,-98 Q-68,-80 -70,-58 M58,-94 Q74,-78 74,-56" fill="none" stroke="#17121c" stroke-width="3"/>
+</g>
+</svg>

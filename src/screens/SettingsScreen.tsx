@@ -6,11 +6,32 @@ import {
   REST_SECONDS_STEP,
   restAdjustableExercises,
 } from '@/hooks/useRestSettings';
+import type { VisualMode } from '@/hooks/useVisualMode';
+
+const visualModes: readonly {
+  id: VisualMode;
+  label: string;
+  description: string;
+}[] = [
+  {
+    id: 'classico',
+    label: 'Clássico',
+    description: 'As imagens de sempre e o cronómetro.',
+  },
+  {
+    id: 'futebol',
+    label: 'Futebol',
+    description:
+      'O jogador em ecrã inteiro, num mundo diferente de cada vez. Por agora, só no super-homem.',
+  },
+];
 
 interface SettingsScreenProps {
   restSecondsFor: (exerciseId: string) => number;
   onChangeRestSeconds: (exerciseId: string, seconds: number) => void;
   onReset: () => void;
+  visualMode: VisualMode;
+  onChangeVisualMode: (mode: VisualMode) => void;
   onClose: () => void;
 }
 
@@ -18,6 +39,8 @@ export function SettingsScreen({
   restSecondsFor,
   onChangeRestSeconds,
   onReset,
+  visualMode,
+  onChangeVisualMode,
   onClose,
 }: SettingsScreenProps) {
   return (
@@ -32,7 +55,7 @@ export function SettingsScreen({
               className="mb-1 text-xs font-bold uppercase tracking-[0.18em]"
               style={{ color: 'var(--ex-warm)' }}
             >
-              Pausas da sessão
+              O teu treino
             </p>
             <h1
               className="font-medium tracking-wide"
@@ -57,6 +80,56 @@ export function SettingsScreen({
             Concluído
           </Button>
         </header>
+
+        <fieldset
+          className="mb-5 rounded-3xl border bg-white/80 p-4 shadow-sm backdrop-blur-sm sm:p-6"
+          style={{ borderColor: 'var(--ex-border)' }}
+        >
+          <legend
+            // Floated so the heading sits inside the card like the one below,
+            // instead of straddling the fieldset's border.
+            className="float-left mb-4 w-full text-xl font-bold sm:text-2xl"
+            style={{ fontFamily: 'var(--font-kids)' }}
+          >
+            Aspeto
+          </legend>
+          <div className="clear-both grid gap-3 sm:grid-cols-2">
+            {visualModes.map((mode) => (
+              <label
+                key={mode.id}
+                className="flex cursor-pointer items-start gap-3 rounded-2xl border-2 p-4 has-focus-visible:outline-2 has-focus-visible:outline-offset-2"
+                style={{
+                  borderColor:
+                    visualMode === mode.id
+                      ? 'var(--ex-accent)'
+                      : 'var(--ex-border)',
+                }}
+              >
+                <input
+                  type="radio"
+                  name="visual-mode"
+                  value={mode.id}
+                  checked={visualMode === mode.id}
+                  onChange={() => onChangeVisualMode(mode.id)}
+                  className="mt-1 h-5 w-5 shrink-0"
+                  style={{ accentColor: 'var(--ex-accent)' }}
+                  aria-describedby={`visual-mode-${mode.id}`}
+                  aria-label={mode.label}
+                />
+                <span>
+                  <span className="block font-semibold">{mode.label}</span>
+                  <span
+                    id={`visual-mode-${mode.id}`}
+                    className="block text-sm"
+                    style={{ color: 'var(--ex-fg-muted)' }}
+                  >
+                    {mode.description}
+                  </span>
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
 
         <section
           aria-labelledby="rest-settings-heading"

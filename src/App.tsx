@@ -28,6 +28,10 @@ import {
 } from '@/lib/sounds';
 import { renderProbe } from '@/lib/renderProbe';
 import { useRestSettings } from '@/hooks/useRestSettings';
+import { useVisualMode } from '@/hooks/useVisualMode';
+import { useSessionWorlds } from '@/hooks/useSessionWorlds';
+import { footballMovements } from '@/data/footballMovements';
+import { FootballScreen } from '@/screens/FootballScreen';
 import { usePwaUpdate } from '@/hooks/usePwaUpdate';
 import { UpdateBanner } from '@/components/UpdateBanner';
 import { useEffect, useRef, useState } from 'react';
@@ -46,6 +50,8 @@ export function App() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const { restSecondsFor, setRestSeconds, resetRestSeconds } =
     useRestSettings();
+  const { visualMode, setVisualMode } = useVisualMode();
+  const { sessionWorlds, markSeen, dealAgain } = useSessionWorlds();
   const { updateAvailable, isApplying, applyUpdate, dismissUpdate } =
     usePwaUpdate();
   const exercise = programme[state.exerciseIndex];
@@ -177,6 +183,8 @@ export function App() {
           restSecondsFor={restSecondsFor}
           onChangeRestSeconds={setRestSeconds}
           onReset={resetRestSeconds}
+          visualMode={visualMode}
+          onChangeVisualMode={setVisualMode}
           onClose={() => setSettingsOpen(false)}
         />
         {updateBanner}
@@ -184,31 +192,63 @@ export function App() {
     );
   }
 
+  const start = () => {
+    // The one gesture every session passes through. Timed exercises
+    // auto-start after prepare, so without this the first beep would
+    // be the first sound of the run — and iOS only resumes a
+    // suspended context from inside a user gesture. Request
+    // keep-alive before unlock so the silent loop starts in this
+    // same tap; overlay close on intro/repetitions does not.
+    if (exercise.mode === 'timer') holdStopwatchKeepAlive();
+    unlockStopwatchSounds();
+    dispatch({ type: 'START' });
+  };
+
+  // Only repetition exercises have a football screen so far: the player's own
+  // movement is what counts there, while timed holds still need the stopwatch.
+  const movement =
+    visualMode === 'futebol' && exercise.mode === 'repetitions'
+      ? footballMovements[exercise.id]
+      : undefined;
+  const footballScreen =
+    movement && exercise.mode === 'repetitions' ? (
+      <FootballScreen
+        // Same position on the intro and the active screen, so the scenery and
+        // the player survive "Começar".
+        key={exercise.id}
+        exerciseId={exercise.id}
+        exerciseName={activeExerciseName}
+        summary={exercise.summary}
+        movement={movement}
+        world={sessionWorlds[exercise.id]}
+        totalReps={exercise.reps}
+        active={state.screen === 'active'}
+        paused={state.instructionsOpen}
+        onWorldShown={markSeen}
+        onHome={() => dispatch({ type: 'RESET' })}
+        onInstructions={() => dispatch({ type: 'OPEN_INSTRUCTIONS' })}
+        onStart={start}
+        onFinish={() => dispatch({ type: 'COMPLETE_EXERCISE' })}
+      />
+    ) : null;
+
   let content: ReactNode;
   switch (state.screen) {
     case 'intro':
       content = (
         <>
-          <ExerciseOverview
-            exerciseName={exercise.name}
-            phaseLabel={phaseLabels[exercise.phase]}
-            currentExercise={state.exerciseIndex + 1}
-            totalExercises={programme.length}
-            targetSummary={exercise.summary}
-            media={exercise.media}
-            onInstructions={() => dispatch({ type: 'OPEN_INSTRUCTIONS' })}
-            onPrimaryAction={() => {
-              // The one gesture every session passes through. Timed exercises
-              // auto-start after prepare, so without this the first beep would
-              // be the first sound of the run — and iOS only resumes a
-              // suspended context from inside a user gesture. Request
-              // keep-alive before unlock so the silent loop starts in this
-              // same tap; overlay close on intro/repetitions does not.
-              if (exercise.mode === 'timer') holdStopwatchKeepAlive();
-              unlockStopwatchSounds();
-              dispatch({ type: 'START' });
-            }}
-          />
+          {footballScreen ?? (
+            <ExerciseOverview
+              exerciseName={exercise.name}
+              phaseLabel={phaseLabels[exercise.phase]}
+              currentExercise={state.exerciseIndex + 1}
+              totalExercises={programme.length}
+              targetSummary={exercise.summary}
+              media={exercise.media}
+              onInstructions={() => dispatch({ type: 'OPEN_INSTRUCTIONS' })}
+              onPrimaryAction={start}
+            />
+          )}
           <InstructionsOverlay
             exercise={exercise}
             open={state.instructionsOpen}
@@ -245,20 +285,22 @@ export function App() {
               frameSink={stopwatchSweepRef}
             />
           ) : (
-            <ExerciseOverview
-              exerciseName={activeExerciseName}
-              phaseLabel={phaseLabels[exercise.phase]}
-              currentExercise={state.exerciseIndex + 1}
-              totalExercises={programme.length}
-              targetSummary={exercise.summary}
-              media={exercise.media}
-              active
-              elapsedSeconds={repetitionElapsedSeconds}
-              hint={exercise.perSide ? SIDE_SWAP_HINT : undefined}
-              onHome={() => dispatch({ type: 'RESET' })}
-              onInstructions={() => dispatch({ type: 'OPEN_INSTRUCTIONS' })}
-              onPrimaryAction={() => dispatch({ type: 'COMPLETE_EXERCISE' })}
-            />
+            (footballScreen ?? (
+              <ExerciseOverview
+                exerciseName={activeExerciseName}
+                phaseLabel={phaseLabels[exercise.phase]}
+                currentExercise={state.exerciseIndex + 1}
+                totalExercises={programme.length}
+                targetSummary={exercise.summary}
+                media={exercise.media}
+                active
+                elapsedSeconds={repetitionElapsedSeconds}
+                hint={exercise.perSide ? SIDE_SWAP_HINT : undefined}
+                onHome={() => dispatch({ type: 'RESET' })}
+                onInstructions={() => dispatch({ type: 'OPEN_INSTRUCTIONS' })}
+                onPrimaryAction={() => dispatch({ type: 'COMPLETE_EXERCISE' })}
+              />
+            ))
           )}
           <InstructionsOverlay
             exercise={exercise}
@@ -301,7 +343,12 @@ export function App() {
         <FinalScreen
           rating={state.rating}
           onRate={(rating) => dispatch({ type: 'RATE', rating })}
-          onRestart={() => dispatch({ type: 'RESET' })}
+          onRestart={() => {
+            // An installed app can stay open for days, so a new session is
+            // also the moment for new scenery.
+            dealAgain();
+            dispatch({ type: 'RESET' });
+          }}
         />
       );
       break;
