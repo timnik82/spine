@@ -212,4 +212,20 @@ describe('football mode', () => {
     click(/começar/i);
     expect(pressed()).toBe('false');
   });
+
+  it('shows the worlds asked for in the address, ignoring unknown ones', () => {
+    window.history.replaceState(null, '', '/?mundo=naufragio,nada,lua');
+    try {
+      openSuperHomem();
+      const shown = Object.keys(footballMovements).map((id) => {
+        selectExercise(programme.findIndex((exercise) => exercise.id === id));
+        return shownWorld();
+      });
+      expect(shown[0]).toBe('naufragio');
+      expect(shown[1]).toBeTruthy();
+      expect(shown[2]).toBe('lua');
+    } finally {
+      window.history.replaceState(null, '', '/');
+    }
+  });
 });
