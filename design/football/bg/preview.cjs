@@ -1,0 +1,6 @@
+// node bg/preview.cjs <key>  -> builds bg/<key>.html and renders bg/<key>.png (portrait iPad, landscape iPad, end celebration, phone)
+const {chromium}=require('playwright');const {execSync}=require('child_process');const k=process.argv[2];
+(async()=>{console.log(execSync('python3 mock/build.py '+k).toString());const b=await chromium.launch();const f=[];
+for(const [n,w,h,t] of [['p',768,1024,8200],['l',1024,768,35600],['e',1024,768,87900],['m',390,768,2400]]){const p=await b.newPage({viewport:{width:w,height:h}});p.on('pageerror',e=>console.log('ERR',e.message));
+await p.goto('file://'+process.cwd()+'/bg/'+k+'.html',{waitUntil:'domcontentloaded'});await p.evaluate(t=>document.getElementById('boy').getAnimations({subtree:true}).forEach(a=>a.currentTime=t),t);await p.waitForTimeout(n=='e'?1700:500);const o=`bg/${k}-${n}.png`;await p.screenshot({path:o});f.push(o)}
+await b.close();execSync(`montage ${f.join(' ')} -tile 2x2 -background white -geometry +8+8 bg/${k}.png`);console.log('bg/'+k+'.png')})()

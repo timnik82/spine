@@ -1,0 +1,286 @@
+/* Football mode: a full-screen player in front of a photographic world. */
+
+.fb-screen {
+  --fb-ink: #17121c;
+  --fb-gold: #ffd23f;
+  --fb-font: 'Lilita One', 'Arial Black', var(--font-kids), sans-serif;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #131c2a;
+  color: #fff;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ---------- scenery ---------- */
+
+.fb-world,
+.fb-scenery {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.fb-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+/* A picture without a foreground stops at the horizon and gets a floor. */
+.fb-world--floor .fb-scenery {
+  bottom: 38%;
+}
+
+.fb-floor {
+  position: absolute;
+  inset: 58% 0 0;
+  background: #0d1219 50% 0 / cover no-repeat;
+}
+
+.fb-fog {
+  position: absolute;
+  top: 36%;
+  left: -60%;
+  width: 220%;
+  height: 26%;
+  background: radial-gradient(closest-side, #c9d8ea55, #c9d8ea00) 0 0 / 50% 100%;
+  animation: fb-drift 46s linear infinite;
+}
+
+.fb-fog--low {
+  top: 46%;
+  height: 18%;
+  opacity: 0.8;
+  animation-duration: 31s;
+  animation-direction: reverse;
+}
+
+.fb-birds {
+  position: absolute;
+  top: 27%;
+  left: 0;
+  width: clamp(70px, 14vmin, 130px);
+  fill: none;
+  stroke: #0b0f16;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  opacity: 0.8;
+  animation: fb-flyby 38s linear infinite;
+}
+
+.fb-glow-1 { animation: fb-glow 3.1s ease-in-out infinite alternate; }
+.fb-glow-2 { animation: fb-glow 4.7s ease-in-out -2s infinite alternate; }
+.fb-glow-3 { animation: fb-glow 2.3s ease-in-out -1s infinite alternate; }
+.fb-lightning { opacity: 0; animation: fb-lightning 17s linear -4s infinite; }
+
+@keyframes fb-drift { to { transform: translateX(50%); } }
+@keyframes fb-flyby {
+  from { transform: translate(105vw, 0); }
+  to { transform: translate(-30vw, -9vh); }
+}
+@keyframes fb-glow {
+  0% { opacity: 0.05; }
+  35% { opacity: 0.75; }
+  50% { opacity: 0.4; }
+  70% { opacity: 0.95; }
+  100% { opacity: 0.25; }
+}
+/* Two soft pulses, well under three flashes a second. */
+@keyframes fb-lightning {
+  0%, 70% { opacity: 0; }
+  70.6% { opacity: 0.95; }
+  72% { opacity: 0.25; }
+  73.4% { opacity: 0.7; }
+  78%, 100% { opacity: 0; }
+}
+
+/* ---------- layout ---------- */
+
+.fb-layout {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px 16px;
+  /* The exercise navigation floats over the top edge. */
+  padding: calc(3.75rem + env(safe-area-inset-top, 0px))
+    max(24px, env(safe-area-inset-right, 0px))
+    max(20px, env(safe-area-inset-bottom, 0px))
+    max(24px, env(safe-area-inset-left, 0px));
+}
+
+.fb-count,
+.fb-cue-word,
+.fb-button {
+  font-family: var(--fb-font);
+  font-weight: 400;
+}
+
+/* The white-on-ink outline is what keeps text legible over any picture. */
+.fb-count,
+.fb-cue-word,
+.fb-cue-detail {
+  margin: 0;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.18em var(--fb-ink);
+}
+
+.fb-count {
+  font-size: clamp(110px, 29vmin, 290px);
+  line-height: 0.95;
+  -webkit-text-stroke-width: 0.07em;
+  font-variant-numeric: tabular-nums;
+}
+
+.fb-count small {
+  font-size: 0.4em;
+}
+
+.fb-cue {
+  text-align: right;
+}
+
+.fb-cue-word {
+  color: var(--fb-gold);
+  font-size: clamp(40px, 10vmin, 100px);
+  line-height: 1.1;
+  -webkit-text-stroke-width: 0.09em;
+}
+
+.fb-cue-detail {
+  white-space: pre-line;
+  font-weight: 800;
+  font-size: clamp(18px, 4vmin, 36px);
+  line-height: 1.2;
+}
+
+.fb-stage {
+  grid-column: 1 / -1;
+  min-height: 0;
+}
+
+.fb-player,
+.fb-player > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.fb-footer {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.fb-balls {
+  display: flex;
+  gap: clamp(4px, 1vmin, 10px);
+}
+
+.fb-balls > svg {
+  width: clamp(22px, 5vmin, 48px);
+  opacity: 0.32;
+}
+
+.fb-balls > .fb-ball--scored {
+  opacity: 1;
+}
+
+.fb-buttons {
+  display: flex;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.fb-button {
+  min-height: 60px;
+  padding: 0 22px;
+  border: 4px solid var(--fb-ink);
+  border-radius: 18px;
+  background: #fff;
+  color: var(--fb-ink);
+  font-size: 22px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.fb-button--primary {
+  background: var(--fb-gold);
+}
+
+.fb-button:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Landscape: the numbers take the corners and the player the full height. */
+@media (orientation: landscape) {
+  .fb-stage { grid-area: 1 / 1 / 3 / -1; }
+  .fb-count { grid-area: 1 / 1; z-index: 1; font-size: clamp(64px, 25vh, 250px); }
+  .fb-cue { grid-area: 1 / 2; z-index: 1; }
+  .fb-cue-word { font-size: clamp(30px, 9vh, 90px); }
+  .fb-footer { grid-row: 3; }
+}
+
+@media (orientation: portrait) {
+  .fb-footer { flex-direction: column; gap: 18px; }
+  .fb-balls { width: 100%; justify-content: space-between; }
+  .fb-balls > svg { width: 11%; }
+  .fb-buttons { width: 100%; margin: 0; }
+  .fb-button { flex: 1; }
+}
+
+@media (max-width: 480px) {
+  /* The navigation spans the whole width here, so the corner buttons and the
+     numbers move below it. */
+  .fb-layout { padding-top: calc(7rem + env(safe-area-inset-top, 0px)); }
+  .fb-layout > [data-slot='button'] {
+    top: calc(3.75rem + env(safe-area-inset-top, 0px));
+  }
+  .fb-buttons { gap: 8px; }
+  .fb-button { padding: 0 6px; font-size: 18px; }
+}
+
+/* ---------- celebration ---------- */
+
+.fb-confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fb-confetti > i {
+  position: absolute;
+  top: -30px;
+  width: 12px;
+  height: 20px;
+  animation: fb-fall linear 2 both;
+}
+
+@keyframes fb-fall { to { transform: translateY(110vh) rotate(900deg); } }
+
+/* The player keeps moving: he is the instruction, not decoration. */
+@media (prefers-reduced-motion: reduce) {
+  .fb-fog,
+  .fb-birds,
+  .fb-glow-1,
+  .fb-glow-2,
+  .fb-glow-3,
+  .fb-lightning,
+  .fb-confetti > i {
+    animation: none;
+  }
+
+  .fb-birds,
+  .fb-confetti {
+    display: none;
+  }
+}

@@ -20,6 +20,16 @@ Two devices matter, and they answer different questions:
 
 The dev preview runs on Chromium, so "it works in the preview" is not evidence for input, audio, or viewport behaviour. When a change touches any of those, state plainly which device it was verified on, or that it was only checked locally. An unverified fix is fine; an unverified fix reported as done is not.
 
+## Football mode
+
+Definições → Aspeto switches between `classico` (default) and `futebol`. Football mode replaces a repetition exercise's screens with `src/screens/FootballScreen.tsx` when `src/data/footballMovements.ts` has an entry for it; every other exercise keeps its classic look.
+
+- The player's CSS animations are the clock. `useMovementLoop` reads `currentTime` from them, so repetitions and cues cannot drift from the picture. Re-injecting the SVG markup restarts that clock, which is why `Player` is memoised. jsdom has no `getAnimations()`, so tests exercise the fallback clock, not this path.
+- The cue percentages in `footballMovements.ts` mirror the keyframes in the SVG. Change both together.
+- Worlds are dealt once per session and an exercise sees all of them before any repeats (`src/data/worlds.ts`). Seen worlds are stored when shown, not when dealt.
+- The player ignores `prefers-reduced-motion` on purpose: he is the instruction. Everything decorative respects it.
+- Drawing sources and how to add a pose or a world: `design/football/README.md`.
+
 ## Touch input is best-effort
 
 `pointerdown` says a gesture started. Nothing guarantees anything will finish it. iOS Safari drops `pointerup` when the finger drifts off, when the gesture becomes a scroll, and when the system takes over (Control Centre, notification shade, an incoming call).
