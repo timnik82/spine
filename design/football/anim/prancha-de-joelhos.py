@@ -1,10 +1,11 @@
-"""Prancha de joelhos (kneeling plank), side view, 5 s loop.
+"""Prancha (forearm plank on the toes), side view, 5 s loop.
 
 Run from design/football:  python3 anim/prancha-de-joelhos.py
-Shoulder, hip and knee lie on one straight line, the elbow stands exactly under the
-shoulder. Forearms, shins and feet never move. The trunk hangs from the shoulder and the
-thigh turns about the knee to follow the hip, so both joints stay closed while he
-breathes and trembles. Head, sleeves and far hand come from comic/superhomem.svg.
+Shoulder, hip, knee and ankle lie on one straight line, the elbow stands exactly under
+the shoulder. Forearms and feet never move. The trunk hangs from the shoulder and the
+straight leg turns about the ankle to follow the hip, so both joints stay closed while
+he breathes and trembles. Head, sleeves and far hand come from comic/superhomem.svg.
+The file keeps the id of the exercise, which began as a plank on the knees.
 """
 import re
 from math import asin, atan2, cos, degrees, hypot, pi, radians, sin
@@ -17,13 +18,14 @@ SKIN, SHIRT, WHITE, SHORTS = 'var(--skin,#eeb48c)', 'var(--shirt,#d7263d)', 'var
 
 # ---------------------------------------------------------------- skeleton
 GROUND = 850                                  # contact line of the near side
-UPPER, FORE, TRUNK, THIGH = 128, 106, 186, 176
+UPPER, FORE, TRUNK, THIGH, SHIN = 128, 106, 186, 176, 166
+LEG = THIGH + SHIN
 ELBOW = (402, GROUND - 20)
 S = (ELBOW[0], ELBOW[1] - UPPER)              # shoulder exactly over the elbow
-KNEE_Y = GROUND - 30
-SLOPE = degrees(asin((KNEE_Y - S[1]) / (TRUNK + THIGH)))
-KNEE = (S[0] + (TRUNK + THIGH) * cos(radians(SLOPE)), KNEE_Y)
-FAR_ARM, FAR_LEG = (-26, -21), (15, -16)      # depth of the far side
+ANKLE_Y = GROUND - 57                         # on the ball of the foot, heel up
+SLOPE = degrees(asin((ANKLE_Y - S[1]) / (TRUNK + LEG)))
+ANKLE = (S[0] + (TRUNK + LEG) * cos(radians(SLOPE)), ANKLE_Y)
+FAR_ARM, FAR_LEG = (-26, -21), (16, -15)      # depth of the far side
 HEAD, NECK = -52, (-34, -8)                   # turn of the head, foot of the neck on the trunk
 
 f = lambda v: f'{v:.2f}'.rstrip('0').rstrip('.').replace('-0.', '-.') if abs(v) >= .005 else '0'
@@ -40,9 +42,9 @@ def pose(t):
     lift = -2.4 * breath
     a = radians(SLOPE + turn)
     hip = S[0] + TRUNK * cos(a), S[1] + lift + TRUNK * sin(a)
-    d = hypot(KNEE[0] - hip[0], KNEE[1] - hip[1])
-    assert abs(d - THIGH) < 1.2, d
-    thigh = degrees(atan2(KNEE[1] - hip[1], KNEE[0] - hip[0])) - SLOPE
+    d = hypot(ANKLE[0] - hip[0], ANKLE[1] - hip[1])
+    assert abs(d - LEG) < 1.2, d
+    thigh = degrees(atan2(ANKLE[1] - hip[1], ANKLE[0] - hip[0])) - SLOPE
     return dict(lift=lift, turn=turn, thigh=thigh, breath=breath)
 
 
@@ -77,8 +79,10 @@ SHAPES = {
     # the far one stays behind the near hip, so that the bottom does not look raised
     'shorts-far': 'M-20,-20 C20,-30 70,-40 110,-41 C115,-15 114,15 108,41 L-20,40Z',
     'shorts': 'M-34,-49 C-8,-55 22,-56 50,-51 C72,-47 92,-44 110,-43 C115,-15 114,15 108,41 C70,44 20,47 -34,46Z',
-    # knee at 0,0, instep on the mat, toes pointing away behind him
-    'shin': 'M0,-30 C16,-26 30,-24 46,-24 C62,-24 74,-24 88,-22 C112,-19 130,-13 148,-13 C160,-13 166,-25 181,-24.500 C192,-22 199,-14 211,-7 C227,2 245,8 259,13 C269,17 270,28 261,29 C238,31 214,30 194,25 C182,22 170,21 158,22 C138,24 120,27 100,28 C66,30 34,30 0,30 A30 30 0 0 1 0,-30Z',
+    # knee at 0,0, ankle at SHIN,0; the calf is on -y
+    'shin': 'M0,-29 C18,-26 34,-29 54,-28 C88,-26 126,-19 166,-18 A18 18 0 0 1 166,18 C130,19 98,25 60,26 C36,28 18,28 0,29 A29 29 0 0 1 0,-29Z',
+    # ankle at 0,0: heel up behind, ball on the mat, toes tucked towards the head
+    'foot': 'M-20,-17 C-4,-18 12,-20 25,-15 C38,-9 41,5 36,17 C32,28 31,36 29,45 C26,55 16,57 6,57 L-25,57 C-36,57 -38,45 -28,42 C-18,39 -13,34 -13,26 C-13,21 -16,18 -20,17Z',
     # shoulder at 0,0, spine along +x, belly on +y
     'trunk': 'M-36,-51 C-18,-57 10,-59 40,-58 C85,-56 130,-52 174,-52 C181,-20 181,16 174,49 C135,49 98,55 62,58 C28,61 -8,58 -32,44 C-48,20 -50,-22 -36,-51Z',
     'ribs': 'M-28,-49 C-6,-57 16,-58.500 40,-57.700 C78,-56 116,-52 150,-48 C158,-20 158,16 150,45 C122,49 92,55 62,57.700 C34,60 0,57 -24,42 C-38,18 -40,-22 -28,-49Z',
@@ -168,12 +172,15 @@ def arm(far):
 # ---------------------------------------------------------------- legs
 def leg(far):
     sh = 'shorts-far' if far else 'shorts'
-    turn = lambda x: T(KNEE, mv('thigh', f'<g transform="rotate({f(SLOPE)}) translate({-THIGH} 0)">{x}</g>'))
-    o = turn(ink('thigh')) + T(KNEE, ink('shin'))
-    o += turn(fill('thigh', SKIN) + clip('thigh', dark('M60,8 C110,12 150,14 220,12 V60 H60Z', .26) + dark('M60,-60 H124 L130,60 H60Z')) + veil('thigh', far))
-    o += T(KNEE, fill('shin', SKIN) + clip('shin', dark('M-40,-2 L-22,5 C4,15 90,14 150,6 C186,3 220,17 280,20 V50 H-40Z', .26)
-                                                  + light('M36,-17 C62,-18 96,-14 124,-7 C96,-6 62,-8 36,-17Z'))
-           + veil('shin', far) + ('' if far else line('M-10,19 Q-20,13 -20,2 M160,2 Q168,-3 173,4 M262,21 Q254,22 248,18', 2.8)))
+    turn = lambda x: T(ANKLE, mv('thigh', f'<g transform="rotate({f(SLOPE)}) translate({-LEG} 0)">{x}</g>'))
+    shin = lambda x: T((THIGH, 0), x)
+    o = turn(ink('thigh') + shin(ink('shin'))) + T(ANKLE, ink('foot'))
+    o += T(ANKLE, fill('foot', SKIN) + clip('foot', dark('M20,-30 C24,0 14,20 12,34 C6,48 -20,48 -50,50 V70 H60 V-30Z', .24)) + veil('foot', far)
+           + ('' if far else line('M-24,49 Q-14,48 -8,43 M6,-2 Q14,-6 18,2', 2.8)))
+    o += turn(shin(fill('shin', SKIN) + clip('shin', dark('M-40,6 C20,10 90,8 200,4 V60 H-40Z', .26)
+                                             + light('M22,-22 C54,-23 90,-19 124,-13 C92,-14 54,-14 22,-22Z')) + veil('shin', far))
+              + fill('thigh', SKIN) + clip('thigh', dark('M60,8 C110,12 150,10 220,8 V60 H60Z', .26) + dark('M60,-60 H124 L130,60 H60Z')) + veil('thigh', far)
+              + ('' if far else line('M168,20 Q180,16 182,6', 2.8)))
     o += turn(ink(sh) + fill(sh, SHORTS) + clip(sh, band('M110,-44 C115,-15 114,15 108,42', 15)
               + ('' if far else band('M-30,1 C20,3 70,2 112,1', 10))
               + dark('M-40,20 C10,24 70,22 120,16 V60 H-40Z', .3) + ('' if far else light('M20,-46 L92,-36 V-28 L20,-38Z', .22))) + veil(sh, far)
@@ -208,17 +215,17 @@ head = nod(T(TOP, f'{T((-26, -58), head)}', f' rotate({f(HEAD - SLOPE)}) scale(.
 
 # ---------------------------------------------------------------- mat and shadows
 mat = between(f'<g id="{P}mat">', '<path d="M270,858').replace('H1024', 'H1120')
-L, R = 74, 1104
+L, R = 74, 1034
 MAT = f'M{L+94},800 H{R-94} Q{R-78},800 {R-68},809 L{R},862 Q{R+6},872 {R-6},872 H{L+6} Q{L-6},872 {L},862 L{L+68},809 Q{L+78},800 {L+94},800Z'
 mat_def = source_def('mat-top')
 mat_def = mat_def.replace(re.search(r' d="([^"]*)"', mat_def)[1], MAT)
 shadows = f'<g fill="{SH}" fill-opacity=".3">' + ''.join(f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="8"/>' for x, y, rx in (
-    (290, 829, 104), (330, 851, 122), (870, 831, 160), (860, 851, 168))) + '</g>'
+    (290, 829, 104), (330, 851, 122), (934, 832, 40), (918, 851, 46))) + '</g>'
 
 defs = between('<pattern', '\n', 0) + mat_def + ''.join(source_def(n) for n in ('hair', 'face', 'ear', 'sleeve-near'))
 defs += ''.join(f'<path id="{ID}{n}" d="{d}"/><clipPath id="{ID}{n}-clip"><use href="#{ID}{n}"/></clipPath>' for n, d in SHAPES.items())
 body = mat + shadows + arm(True) + leg(True) + at(neck) + leg(False) + at(trunk) + at(head) + arm(False)
-svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="62 476 1054 406" preserveAspectRatio="xMidYMax meet" stroke-linejoin="round" stroke-linecap="round">'
+svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="62 476 984 406" preserveAspectRatio="xMidYMax meet" stroke-linejoin="round" stroke-linecap="round">'
        f'<style>{CSS}</style><defs>{defs}</defs><g aria-hidden="true">{body}</g></svg>\n').replace(P, ID)
 open(OUT, 'w').write(svg)
-print(len(svg.encode()), 'bytes, slope', f(SLOPE), 'knee', f(KNEE[0]))
+print(len(svg.encode()), 'bytes, slope', f(SLOPE), 'ankle', f(ANKLE[0]))
