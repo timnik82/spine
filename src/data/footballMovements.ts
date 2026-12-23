@@ -1,10 +1,13 @@
+import gatoAssanhadoMarkup from '@/assets/football/gato-assanhado.svg?raw';
+import ponteMarkup from '@/assets/football/ponte.svg?raw';
+import respiracaoProfundaMarkup from '@/assets/football/respiracao-profunda.svg?raw';
 import superHomemMarkup from '@/assets/football/super-homem.svg?raw';
 
 export interface MovementCue {
-  /** What to do with the breath and the body right now. */
+  /** What to do with the breath right now, in one word. */
   cue: string;
-  /** Which limbs are working, one per line. */
-  limbs: readonly string[];
+  /** What the body does meanwhile, one short line each. */
+  details: readonly string[];
 }
 
 /** An exercise the football player has been drawn and animated for. */
@@ -17,36 +20,88 @@ export interface FootballMovement {
   cueAt: (loopFraction: number) => MovementCue;
 }
 
+/** One stretch of the loop; it lasts until the given fraction. */
+interface Phase extends MovementCue {
+  until: number;
+}
+
+/**
+ * Cues for a movement that runs once per loop. The fractions mirror the
+ * keyframes in the SVG, so the two have to change together.
+ */
+function cuesFrom(phases: readonly Phase[]): FootballMovement['cueAt'] {
+  return (loopFraction) =>
+    phases.find((phase) => loopFraction < phase.until) ??
+    phases[phases.length - 1];
+}
+
 const RIGHT_ARM = ['Braço direito', 'Perna esquerda'] as const;
 const LEFT_ARM = ['Braço esquerdo', 'Perna direita'] as const;
 
-/**
- * Mirrors the keyframes in super-homem.svg, which run the same movement twice
- * per loop, once for each pair of limbs: out until 17%, held until 31%, back
- * until 46%, then a pause on all fours that already announces the other pair.
- */
-function superHomemCue(loopFraction: number): MovementCue {
-  const firstHalf = loopFraction < 0.5;
-  const half = loopFraction % 0.5;
-  const current = firstHalf ? RIGHT_ARM : LEFT_ARM;
-  const next = firstHalf ? LEFT_ARM : RIGHT_ARM;
+/** The same movement twice, once for each pair of limbs. */
+const superHomemCues = cuesFrom([
+  { until: 0.03, cue: 'Prepara', details: RIGHT_ARM },
+  { until: 0.17, cue: 'Expira', details: RIGHT_ARM },
+  { until: 0.31, cue: 'Mantém', details: RIGHT_ARM },
+  { until: 0.46, cue: 'Inspira', details: RIGHT_ARM },
+  // The pause on all fours already announces the other pair.
+  { until: 0.53, cue: 'Prepara', details: LEFT_ARM },
+  { until: 0.67, cue: 'Expira', details: LEFT_ARM },
+  { until: 0.81, cue: 'Mantém', details: LEFT_ARM },
+  { until: 0.96, cue: 'Inspira', details: LEFT_ARM },
+  { until: 1, cue: 'Prepara', details: RIGHT_ARM },
+]);
 
-  if (half < 0.03) return { cue: 'Prepara', limbs: current };
-  if (half < 0.17) return { cue: 'Expira', limbs: current };
-  if (half < 0.31) return { cue: 'Mantém', limbs: current };
-  if (half < 0.46) return { cue: 'Inspira', limbs: current };
-  return { cue: 'Prepara', limbs: next };
-}
+const respiracaoCues = cuesFrom([
+  { until: 0.04, cue: 'Prepara', details: ['Mãos nas costelas'] },
+  { until: 0.48, cue: 'Inspira', details: ['Pelo nariz', 'As costelas abrem'] },
+  { until: 0.94, cue: 'Expira', details: ['Pela boca', 'Devagar'] },
+  { until: 1, cue: 'Prepara', details: ['Mãos nas costelas'] },
+]);
+
+const gatoCues = cuesFrom([
+  { until: 0.03, cue: 'Prepara', details: ['De mãos e joelhos'] },
+  { until: 0.42, cue: 'Expira', details: ['Costas para cima', 'Cabeça para baixo'] },
+  { until: 0.86, cue: 'Inspira', details: ['Barriga para baixo', 'Olha para cima'] },
+  { until: 1, cue: 'Prepara', details: ['De mãos e joelhos'] },
+]);
+
+const ponteCues = cuesFrom([
+  { until: 0.05, cue: 'Prepara', details: ['Pés no chão'] },
+  { until: 0.32, cue: 'Expira', details: ['Levanta a bacia', 'Devagar'] },
+  { until: 0.57, cue: 'Inspira', details: ['Ombros no chão'] },
+  // The programme gives no breath for the way down.
+  { until: 0.88, cue: 'Desce', details: ['Devagar'] },
+  { until: 1, cue: 'Prepara', details: ['Pés no chão'] },
+]);
 
 /** Keyed by exercise id; exercises without an entry keep their classic look. */
 export const footballMovements: Readonly<
   Record<string, FootballMovement | undefined>
 > = {
+  'respiracao-profunda': {
+    markup: respiracaoProfundaMarkup,
+    loopMs: 10_000,
+    repDoneAt: 0.94,
+    cueAt: respiracaoCues,
+  },
+  'gato-assanhado': {
+    markup: gatoAssanhadoMarkup,
+    loopMs: 9_000,
+    repDoneAt: 0.98,
+    cueAt: gatoCues,
+  },
+  ponte: {
+    markup: ponteMarkup,
+    loopMs: 8_000,
+    repDoneAt: 0.88,
+    cueAt: ponteCues,
+  },
   'cao-de-caca': {
     markup: superHomemMarkup,
     loopMs: 11_000,
     repDoneAt: 0.96,
-    cueAt: superHomemCue,
+    cueAt: superHomemCues,
   },
 };
 
