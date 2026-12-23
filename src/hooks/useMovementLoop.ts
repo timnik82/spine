@@ -1,4 +1,4 @@
-import { useEffect, useRef, type RefObject } from 'react';
+import { useEffect, useLayoutEffect, useRef, type RefObject } from 'react';
 
 interface MovementLoopOptions {
   /** Holds the inline SVG whose CSS animations are the movement. */
@@ -22,13 +22,14 @@ export function useMovementLoop({
   onFrame,
 }: MovementLoopOptions) {
   const onFrameRef = useRef(onFrame);
-  useEffect(() => {
+  useLayoutEffect(() => {
     onFrameRef.current = onFrame;
   });
 
   const clockRef = useRef({ elapsed: 0, startedAt: null as number | null });
 
-  useEffect(() => {
+  // Before paint, so a new run never shows a frame of the previous one.
+  useLayoutEffect(() => {
     clockRef.current = {
       elapsed: 0,
       startedAt: clockRef.current.startedAt === null ? null : performance.now(),
@@ -63,7 +64,14 @@ export function useMovementLoop({
     const pause = () => {
       cancelAnimationFrame(frame);
       clockRef.current = { elapsed: elapsed(), startedAt: null };
-      animations.forEach((animation) => animation.pause());
+      for (const animation of animations) {
+        // pause() alone stays pending until the next rendered frame, which a
+        // hidden page never gets; the play() on return would then cancel it
+        // and count the time away. Assigning the time settles it right here.
+        const time = animation.currentTime;
+        animation.pause();
+        if (time !== null) animation.currentTime = time;
+      }
     };
     const tick = () => {
       frame = requestAnimationFrame(tick);

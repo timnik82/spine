@@ -136,7 +136,10 @@ describe('football mode', () => {
 
     expect(reps()).toBe('8');
     expect(screen.getByText('Golo!')).toBeTruthy();
-    expect(screen.queryByRole('button', { name: /pausar/i })).toBeNull();
+    expect(screen.getByRole('status').textContent).toMatch(/terminaste/i);
+    // Still there, but a late tap on it does nothing.
+    click(/pausar/i);
+    expect(screen.getByText('Golo!')).toBeTruthy();
 
     click(/terminei/i);
     expect(

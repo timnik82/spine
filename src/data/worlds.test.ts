@@ -75,7 +75,7 @@ describe('worlds', () => {
       (_, index) => `exercise-${index}`
     );
     const dealt = dealWorlds(exercises, {}, seededRandom(5));
-    expect(Object.keys(dealt)).toHaveLength(exercises.length);
+    exercises.forEach((exercise) => expect(worlds).toContain(dealt[exercise]));
   });
 
   it('ignores remembered worlds that no longer exist', () => {

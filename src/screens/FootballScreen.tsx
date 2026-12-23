@@ -65,10 +65,10 @@ export function FootballScreen({
   const onFrame = useCallback(
     (elapsedMs: number) => {
       const loops = elapsedMs / movement.loopMs;
-      const reps = Math.min(
-        totalReps,
-        Math.floor(loops + 1 - movement.repDoneAt)
-      );
+      // The demonstration on the introduction is not part of the exercise.
+      const reps = active
+        ? Math.min(totalReps, Math.floor(loops + 1 - movement.repDoneAt))
+        : 0;
       const next = { reps, ...movement.cueAt(loops % 1) };
       // This runs every frame; React only hears about it when the text changes.
       setProgress((current) =>
@@ -79,7 +79,7 @@ export function FootballScreen({
           : next
       );
     },
-    [movement, totalReps]
+    [active, movement, totalReps]
   );
 
   useMovementLoop({
@@ -97,6 +97,9 @@ export function FootballScreen({
         {active && <HomeButton onHome={onHome} color="var(--fb-ink)" />}
         {/* The navigation above already shows the name in this corner. */}
         <h1 className="sr-only">{exerciseName}</h1>
+        <p className="sr-only" role="status">
+          {done ? 'Muito bem, terminaste!' : ''}
+        </p>
 
         {active ? (
           <p
@@ -146,11 +149,16 @@ export function FootballScreen({
             <button type="button" className="fb-button" onClick={onInstructions}>
               Instruções
             </button>
-            {active && !done && (
+            {active && (
+              // Stays in place when the exercise ends: removing it would slide
+              // "Terminei" under a finger already on its way to "Pausar".
               <button
                 type="button"
                 className="fb-button"
-                onClick={() => setUserPaused((value) => !value)}
+                aria-disabled={done}
+                onClick={() => {
+                  if (!done) setUserPaused((value) => !value);
+                }}
               >
                 {userPaused ? 'Continuar' : 'Pausar'}
               </button>

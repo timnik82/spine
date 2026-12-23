@@ -13,6 +13,12 @@
   -webkit-user-select: none;
 }
 
+/* The pictures are dark enough for the white status glyphs, so the green band
+   behind them in index.css is not needed here. */
+body:has(.fb-screen)::before {
+  background: transparent;
+}
+
 /* ---------- scenery ---------- */
 
 .fb-world,
@@ -213,6 +219,11 @@
 
 .fb-button--primary {
   background: var(--fb-gold);
+}
+
+.fb-button[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: default;
 }
 
 .fb-button:focus-visible {
