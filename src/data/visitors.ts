@@ -35,7 +35,7 @@ const definitions = {
     seconds: 13,
     top: 22,
     sound: 'tubarao',
-    swim: { count: 24, aspect: 600 / 318, beat: 1.5 },
+    swim: { count: 24, aspect: 600 / 271, beat: 1.7 },
   },
   baleia: {
     image: '/visitors/baleia.webp',
