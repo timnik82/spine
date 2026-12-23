@@ -288,4 +288,25 @@ describe('football mode', () => {
     advance(2_000);
     expect(left()).toBe('13 segundos');
   });
+
+  it.each(['classico', 'futebol'])(
+    'does not get stuck when the instructions open on the finished hold (%s)',
+    (mode) => {
+      window.localStorage.setItem(VISUAL_MODE_STORAGE_KEY, mode);
+      render(<App />);
+      selectExercise(
+        programme.findIndex(({ id }) => id === 'equilibrio-numa-perna')
+      );
+      click(/começar/i);
+      advance(3_000);
+      advance(20_100);
+      click(/instruções/i);
+      advance(TARGET_REACHED_HOLD_MS * 3);
+      click(/fechar/i);
+      advance(TARGET_REACHED_HOLD_MS);
+      expect(screen.getByText('Perna esquerda')).toBeTruthy();
+      advance(3_000);
+      expect(screen.getByRole('button', { name: /pausar/i })).toBeTruthy();
+    }
+  );
 });

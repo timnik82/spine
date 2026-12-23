@@ -172,6 +172,9 @@ export function App() {
   // index.css) played to nobody. The hold covers them with a little slack.
   useEffect(() => {
     if (state.screen !== 'active' || exercise.mode !== 'timer') return;
+    // The next screen has no overlay to close and its countdown would wait
+    // for one forever, so the child reads first and moves on afterwards.
+    if (state.instructionsOpen) return;
 
     const done = timer.secondsRemaining <= 0 && !timer.isRunning;
     if (!done) return;
@@ -186,6 +189,7 @@ export function App() {
     dispatch,
     exercise.mode,
     restSeconds,
+    state.instructionsOpen,
     state.screen,
     timer.isRunning,
     timer.secondsRemaining,
@@ -257,6 +261,7 @@ export function App() {
               ? timer.secondsRemaining
               : state.countdownSecondsRemaining
         }
+        totalSeconds={exerciseSeconds}
         holdsDone={
           state.screen === 'rest'
             ? state.currentSet * legsPerSet(exercise)

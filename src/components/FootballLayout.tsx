@@ -21,6 +21,8 @@ interface FootballLayoutProps {
   mirrored?: boolean;
   /** Moves the player, the animals and the sounds; false freezes them. */
   running: boolean;
+  /** Keeps just the player still while the world carries on. */
+  playerWaits?: boolean;
   /** False on the introduction: nothing can be heard before "Começar". */
   started: boolean;
   /** A new value sends the movement back to its first frame. */
@@ -56,6 +58,7 @@ export function FootballLayout({
   markup,
   mirrored = false,
   running,
+  playerWaits = false,
   started,
   runKey,
   onFrame = ignoreFrame,
@@ -77,7 +80,12 @@ export function FootballLayout({
     onWorldShown(exerciseId, world.id);
   }, [exerciseId, onWorldShown, world.id]);
 
-  useMovementLoop({ playerRef, running, runKey, onFrame });
+  useMovementLoop({
+    playerRef,
+    running: running && !playerWaits,
+    runKey,
+    onFrame,
+  });
 
   useEffect(() => {
     if (audible) return stopWorldSound;

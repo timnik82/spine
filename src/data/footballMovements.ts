@@ -29,6 +29,11 @@ export interface FootballHold {
   /** Shown while holding, unless the exercise names its sides. */
   cue: string;
   detail: string;
+  /**
+   * The loop is as long as the hold and starts with it: the player gets into
+   * position, stays, and lets go on the last second. He waits in between.
+   */
+  synced?: boolean;
 }
 
 /** One stretch of the loop; it lasts until the given fraction. */

@@ -18,6 +18,8 @@ interface FootballHoldScreenProps {
   sideIndex: number;
   /** Left on whichever countdown is running; the full hold on the intro. */
   secondsRemaining: number;
+  /** Length of one hold. */
+  totalSeconds: number;
   /** Holds finished so far, out of all sets and sides. */
   holdsDone: number;
   totalHolds: number;
@@ -33,6 +35,19 @@ interface FootballHoldScreenProps {
   onSkipRest: () => void;
 }
 
+/** "20s", or "2:00" from a minute upwards. */
+function Clock({ seconds, long }: { seconds: number; long: boolean }) {
+  if (!long) {
+    return (
+      <>
+        {seconds}
+        <small>s</small>
+      </>
+    );
+  }
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+}
+
 /** A timed exercise: one screen for the countdown, the hold and the rest. */
 export function FootballHoldScreen({
   exerciseId,
@@ -44,6 +59,7 @@ export function FootballHoldScreen({
   sideLabel,
   sideIndex,
   secondsRemaining,
+  totalSeconds,
   holdsDone,
   totalHolds,
   isRunning,
@@ -81,7 +97,10 @@ export function FootballHoldScreen({
       mirrored={sideIndex === 1}
       running={!covered && !userPaused}
       started={stage !== 'intro'}
-      runKey={exerciseId}
+      playerWaits={hold.synced && (stage === 'prepare' || stage === 'rest')}
+      runKey={
+        hold.synced ? `${exerciseId}:${stage}:${holdsDone}` : exerciseId
+      }
       count={
         <p
           className="fb-count"
@@ -91,8 +110,10 @@ export function FootballHoldScreen({
           }
           aria-hidden={stage === 'intro' || undefined}
         >
-          {seconds}
-          <small>s</small>
+          <Clock
+            seconds={seconds}
+            long={totalSeconds >= 60 && (stage === 'intro' || stage === 'active')}
+          />
         </p>
       }
       cue={cue}
