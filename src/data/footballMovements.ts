@@ -62,7 +62,7 @@ const respiracaoCues = cuesFrom([
 const gatoCues = cuesFrom([
   { until: 0.03, cue: 'Prepara', details: ['De mãos e joelhos'] },
   { until: 0.42, cue: 'Expira', details: ['Costas para cima', 'Cabeça para baixo'] },
-  { until: 0.86, cue: 'Inspira', details: ['Barriga para baixo', 'Olha em frente'] },
+  { until: 0.86, cue: 'Inspira', details: ['Barriga para baixo', 'Olha para cima'] },
   { until: 1, cue: 'Prepara', details: ['De mãos e joelhos'] },
 ]);
 
