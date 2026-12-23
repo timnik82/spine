@@ -151,6 +151,8 @@ body:has(.fb-screen)::before {
 .fb-frames {
   position: relative;
   overflow: hidden;
+  /* Not animated itself: hands the pause of the visit on to the frames. */
+  animation-play-state: inherit;
 }
 
 .fb-frames > img {
