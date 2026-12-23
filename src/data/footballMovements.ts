@@ -1,6 +1,11 @@
+import alongamentoCoxaMarkup from '@/assets/football/alongamento-musculos-coxa.svg?raw';
+import alongamentoLateralMarkup from '@/assets/football/alongamento-lateral.svg?raw';
+import crescerMarkup from '@/assets/football/crescer-ate-ao-teto.svg?raw';
 import equilibrioMarkup from '@/assets/football/equilibrio-numa-perna.svg?raw';
 import gatoAssanhadoMarkup from '@/assets/football/gato-assanhado.svg?raw';
+import marchaMarkup from '@/assets/football/marcha-no-lugar.svg?raw';
 import ponteMarkup from '@/assets/football/ponte.svg?raw';
+import pranchaMarkup from '@/assets/football/prancha-de-joelhos.svg?raw';
 import respiracaoProfundaMarkup from '@/assets/football/respiracao-profunda.svg?raw';
 import superHomemMarkup from '@/assets/football/super-homem.svg?raw';
 import { programme } from './programme';
@@ -124,10 +129,36 @@ export const footballMovements: Readonly<
 /** Timed exercises, keyed by exercise id. */
 export const footballHolds: Readonly<Record<string, FootballHold | undefined>> =
   {
+    'marcha-no-lugar': {
+      markup: marchaMarkup,
+      cue: 'Marcha',
+      detail: 'Costas direitas',
+    },
+    'crescer-ate-ao-teto': {
+      markup: crescerMarkup,
+      cue: 'Cresce',
+      detail: 'Ombros relaxados',
+      synced: true,
+    },
+    'prancha-de-joelhos': {
+      markup: pranchaMarkup,
+      cue: 'Mantém',
+      detail: 'Costas direitas\nRespira',
+    },
     'equilibrio-numa-perna': {
       markup: equilibrioMarkup,
       cue: 'Equilíbrio',
       detail: 'Respira normalmente',
+    },
+    'alongamento-lateral': {
+      markup: alongamentoLateralMarkup,
+      cue: 'Estica',
+      detail: 'Não prendas a respiração',
+    },
+    'alongamento-musculos-coxa': {
+      markup: alongamentoCoxaMarkup,
+      cue: 'Estica',
+      detail: 'Costas direitas',
     },
   };
 

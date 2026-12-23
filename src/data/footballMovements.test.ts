@@ -38,6 +38,15 @@ describe('football movements', () => {
     expect(new Set(loopDurations(markup)).size).toBe(1);
   });
 
+  it.each(holds.filter(([, { synced }]) => synced))(
+    '%s takes exactly as long as its hold',
+    (id, { markup }) => {
+      const exercise = programme.find((candidate) => candidate.id === id);
+      const seconds = exercise?.mode === 'timer' ? exercise.durationSec : 0;
+      expect(loopDurations(markup)[0]).toBe(seconds * 1_000);
+    }
+  );
+
   it.each(movements)('%s belongs to an exercise of the programme', (id) => {
     expect(programme.some((exercise) => exercise.id === id)).toBe(true);
   });

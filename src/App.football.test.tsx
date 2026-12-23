@@ -1,6 +1,6 @@
 import { act, cleanup, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { footballMovements } from '@/data/footballMovements';
+import { footballExerciseIds, footballMovements } from '@/data/footballMovements';
 import { programme } from '@/data/programme';
 import { SEEN_WORLDS_STORAGE_KEY } from '@/hooks/useSessionWorlds';
 import { VISUAL_MODE_STORAGE_KEY } from '@/hooks/useVisualMode';
@@ -74,13 +74,27 @@ describe('football mode', () => {
     expect(shownWorld()).toBeTruthy();
   });
 
-  it('leaves exercises without a drawn player as they were', () => {
-    openSuperHomem();
-    selectExercise(programme.findIndex(({ id }) => id === 'prancha-de-joelhos'));
-    expect(shownWorld()).toBeUndefined();
-    expect(
-      document.querySelector('img[src="/prancha-de-joelhos.jpg"]')
-    ).not.toBeNull();
+  it('covers the whole programme', () => {
+    window.localStorage.setItem(VISUAL_MODE_STORAGE_KEY, 'futebol');
+    render(<App />);
+    const shown = programme.map((_, index) => {
+      selectExercise(index);
+      return shownWorld();
+    });
+    expect(shown.every(Boolean)).toBe(true);
+    // Nobody trains twice in the same place.
+    expect(new Set(shown).size).toBe(programme.length);
+  });
+
+  it('shows two minutes as a clock', () => {
+    window.localStorage.setItem(VISUAL_MODE_STORAGE_KEY, 'futebol');
+    render(<App />);
+    selectExercise(programme.findIndex(({ id }) => id === 'marcha-no-lugar'));
+    expect(screen.getByText('2:00')).toBeTruthy();
+    click(/começar/i);
+    advance(3_000);
+    advance(55_100);
+    expect(screen.getByText('1:05')).toBeTruthy();
   });
 
   it('counts a repetition once both sides are done and names the working limbs', () => {
@@ -217,7 +231,7 @@ describe('football mode', () => {
     window.history.replaceState(null, '', '/?mundo=naufragio,nada,lua');
     try {
       openSuperHomem();
-      const shown = Object.keys(footballMovements).map((id) => {
+      const shown = footballExerciseIds.map((id) => {
         selectExercise(programme.findIndex((exercise) => exercise.id === id));
         return shownWorld();
       });

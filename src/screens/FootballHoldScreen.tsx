@@ -2,6 +2,7 @@ import { RotateCcw } from 'lucide-react';
 import { FootballLayout } from '@/components/FootballLayout';
 import type { FootballHold } from '@/data/footballMovements';
 import type { World } from '@/data/worlds';
+import { cn } from '@/lib/utils';
 
 export type HoldStage = 'intro' | 'prepare' | 'active' | 'rest';
 
@@ -36,8 +37,14 @@ interface FootballHoldScreenProps {
 }
 
 /** "20s", or "2:00" from a minute upwards. */
-function Clock({ seconds, long }: { seconds: number; long: boolean }) {
-  if (!long) {
+function Clock({
+  seconds,
+  inMinutes,
+}: {
+  seconds: number;
+  inMinutes: boolean;
+}) {
+  if (!inMinutes) {
     return (
       <>
         {seconds}
@@ -76,6 +83,8 @@ export function FootballHoldScreen({
   const userPaused = stage === 'active' && !isRunning && !reached;
   // The timer hands over fractions of a second.
   const seconds = Math.max(0, Math.ceil(secondsRemaining));
+  const inMinutes =
+    totalSeconds >= 60 && (stage === 'intro' || stage === 'active');
   const scored = holdsDone + (reached ? 1 : 0);
   const finished = scored >= totalHolds;
 
@@ -103,7 +112,7 @@ export function FootballHoldScreen({
       }
       count={
         <p
-          className="fb-count"
+          className={cn('fb-count', inMinutes && 'fb-count--minutes')}
           role={stage === 'intro' ? undefined : 'timer'}
           aria-label={
             stage === 'intro' ? undefined : `${seconds} segundos`
@@ -112,7 +121,7 @@ export function FootballHoldScreen({
         >
           <Clock
             seconds={seconds}
-            long={totalSeconds >= 60 && (stage === 'intro' || stage === 'active')}
+            inMinutes={inMinutes}
           />
         </p>
       }

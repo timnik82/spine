@@ -9,7 +9,7 @@ poses and scenes do not start from zero. Nothing here is part of the build.
 | `comic-src/`, `comic/` | The player: Python that draws him, and three finished poses |
 | `anim/rig.py` | Cuts the super-homem pose into jointed limbs and animates both sides |
 | `export_player.py` | Namespaces that animation for the app |
-| `anim/respiracao-profunda.py`, `anim/gato-assanhado.py`, `anim/ponte.py`, `anim/equilibrio-numa-perna.py` | One exercise each; they write the app's SVG directly |
+| `anim/respiracao-profunda.py`, `anim/gato-assanhado.py`, `anim/ponte.py`, `anim/equilibrio-numa-perna.py`, `anim/marcha-no-lugar.py`, `anim/crescer-ate-ao-teto.py`, `anim/prancha-de-joelhos.py`, `anim/alongamento-lateral.py`, `anim/alongamento-musculos-coxa.py` | One exercise each; they write the app's SVG directly |
 | `anim/sheet.cjs` | Contact sheet of any player at chosen seconds (needs Playwright) |
 | `mock/` | The full-screen prototype: page, crowds, visiting animals, photo scenes |
 | `bg/` | One file per prototype scene; `raman_3d.py` renders the laboratory in Blender |
