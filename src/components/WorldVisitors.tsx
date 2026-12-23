@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { SwimmingAnimal } from '@/components/SwimmingAnimal';
+import { MovingAnimal } from '@/components/MovingAnimal';
 import { visitors, type Visitor, type VisitorId } from '@/data/visitors';
 
 interface WorldVisitorsProps {
@@ -55,7 +55,7 @@ export function WorldVisitors({ ids, running, onAppear }: WorldVisitorsProps) {
 
   if (!visit) return null;
 
-  const { image, motion, seconds, size, swim, top }: Visitor =
+  const { frames, image, motion, seconds, size, top }: Visitor =
     visitors[visit.id];
   return (
     <div
@@ -75,8 +75,8 @@ export function WorldVisitors({ ids, running, onAppear }: WorldVisitorsProps) {
       }}
     >
       {image &&
-        (swim ? (
-          <SwimmingAnimal image={image} {...swim} />
+        (frames ? (
+          <MovingAnimal image={image} {...frames} />
         ) : (
           <img src={image} alt="" />
         ))}

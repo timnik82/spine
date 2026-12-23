@@ -54,4 +54,5 @@ not a measurement.
 - Animals that pass by are listed in `src/data/visitors.ts` and invited in
   `worlds.ts`. They were generated on a flat green or magenta ground and cut out
   with `cutout.py`; every one faces right. Swimmers are
-  columns of frames made with `swim_frames.py`. Sounds are in `public/sounds/worlds/`.
+  columns of frames made with `swim_frames.py`; birds were filmed from the same
+  stills in Runway (Kling 3.0 Standard, 3 s) and cut with `flap_frames.py`. Sounds are in `public/sounds/worlds/`.
