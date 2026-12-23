@@ -435,8 +435,12 @@ body:has(.fb-screen)::before {
   }
 
   .fb-birds,
-  .fb-visitor,
   .fb-confetti {
     display: none;
+  }
+
+  /* Unseen but still passing: the end of the visit lets the next one come. */
+  .fb-visitor {
+    visibility: hidden;
   }
 }

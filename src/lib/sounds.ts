@@ -349,8 +349,8 @@ export async function playWorldSound(name: string) {
     buffer = await decodeSound(ctx, `worlds/${name}.mp3`);
     if (!buffer) return;
     worldBuffers.set(name, buffer);
-    // Paused, left or overtaken while the file was loading.
-    if (request !== worldRequest) return;
+    // Paused, left, overtaken or suspended while the file was loading.
+    if (request !== worldRequest || contextState(ctx) !== 'running') return;
   }
 
   try {
