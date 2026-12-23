@@ -22,7 +22,7 @@ The dev preview runs on Chromium, so "it works in the preview" is not evidence f
 
 ## Football mode
 
-Definições → Aspeto switches between `classico` (default) and `futebol`. Football mode replaces a repetition exercise's screens with `src/screens/FootballScreen.tsx` when `src/data/footballMovements.ts` has an entry for it; every other exercise keeps its classic look.
+Definições → Aspeto switches between `classico` (default) and `futebol`. Football mode replaces an exercise's screens when the player has been drawn for it in `src/data/footballMovements.ts`: repetitions use `src/screens/FootballScreen.tsx`, timed holds use `src/screens/FootballHoldScreen.tsx`, and both share `src/components/FootballLayout.tsx`. All ten exercises have one now; one without an entry would keep its classic look. A hold keeps one mounted screen through intro, prepare, active and rest, so the scenery never reloads; the exercise timer does the counting there and the player's movement is only decoration.
 
 - The player's CSS animations are the clock. `useMovementLoop` reads `currentTime` from them, so repetitions and cues cannot drift from the picture. Re-injecting the SVG markup restarts that clock, which is why `Player` is memoised. jsdom has no `getAnimations()`, so tests exercise the fallback clock, not this path.
 - The cue percentages in `footballMovements.ts` mirror the keyframes in the SVG. Change both together.

@@ -212,11 +212,11 @@ export const programme: Exercise[] = [
     id: 'prancha-de-joelhos',
     phase: 'exercicios',
     order: 7,
-    name: 'Prancha de joelhos',
+    name: 'Prancha',
     instructions: [
       'Apoia os antebraços no chão.',
-      'Mantém os joelhos apoiados.',
-      'Faz uma linha direita desde a cabeça até aos joelhos.',
+      'Estica as pernas e apoia os dedos dos pés.',
+      'Faz uma linha direita desde a cabeça até aos calcanhares.',
       'Respira normalmente.',
     ],
     summary: 'Mantém 15 a 20 segundos. Repete 3 vezes.',
@@ -224,7 +224,7 @@ export const programme: Exercise[] = [
     durationSec: PLANK_SECONDS,
     sets: 3,
     media: {
-      image: '/prancha-de-joelhos.jpg',
+      image: '/prancha.jpg',
     },
   },
   {

@@ -63,10 +63,10 @@ Imagina que um fio está a puxar o topo da tua cabeça para cima.
 
 **8 repetições para cada lado.**
 
-### 6. Prancha de joelhos
+### 6. Prancha
 - Apoia os antebraços no chão.
-- Mantém os joelhos apoiados.
-- Faz uma linha direita desde a cabeça até aos joelhos.
+- Estica as pernas e apoia os dedos dos pés.
+- Faz uma linha direita desde a cabeça até aos calcanhares.
 - Respira normalmente.
 
 **Mantém 15 a 20 segundos. Repete 3 vezes.**

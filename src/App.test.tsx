@@ -385,7 +385,7 @@ describe('exercise programme', () => {
 
     // The queued completion belonged to Marcha; it must not advance past the
     // exercise the child just chose.
-    expect(screen.getByRole('heading', { name: 'Prancha de joelhos' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Prancha' })).toBeTruthy();
   });
 
   it('continues from a Crescer rest into the next set without another tap', () => {
@@ -594,7 +594,7 @@ describe('exercise programme', () => {
       screen.getByRole('button', { name: /terminei/i }).click();
     });
 
-    expect(screen.getByRole('heading', { name: 'Prancha de joelhos' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Prancha' })).toBeTruthy();
   });
 
   it('runs Prancha as three timed sets and advances to next exercise', () => {
@@ -602,7 +602,7 @@ describe('exercise programme', () => {
     openCaoDeCaca();
     finishRepetitionBlock();
 
-    expect(screen.getByRole('heading', { name: 'Prancha de joelhos' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Prancha' })).toBeTruthy();
 
     act(() => {
       screen.getByRole('button', { name: /começar/i }).click();

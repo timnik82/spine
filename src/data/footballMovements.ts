@@ -1,7 +1,14 @@
+import alongamentoCoxaMarkup from '@/assets/football/alongamento-musculos-coxa.svg?raw';
+import alongamentoLateralMarkup from '@/assets/football/alongamento-lateral.svg?raw';
+import crescerMarkup from '@/assets/football/crescer-ate-ao-teto.svg?raw';
+import equilibrioMarkup from '@/assets/football/equilibrio-numa-perna.svg?raw';
 import gatoAssanhadoMarkup from '@/assets/football/gato-assanhado.svg?raw';
+import marchaMarkup from '@/assets/football/marcha-no-lugar.svg?raw';
 import ponteMarkup from '@/assets/football/ponte.svg?raw';
+import pranchaMarkup from '@/assets/football/prancha-de-joelhos.svg?raw';
 import respiracaoProfundaMarkup from '@/assets/football/respiracao-profunda.svg?raw';
 import superHomemMarkup from '@/assets/football/super-homem.svg?raw';
+import { programme } from './programme';
 
 export interface MovementCue {
   /** What to do with the breath right now, in one word. */
@@ -18,6 +25,20 @@ export interface FootballMovement {
   /** Fraction of the loop at which a repetition counts as finished. */
   repDoneAt: number;
   cueAt: (loopFraction: number) => MovementCue;
+}
+
+/** A timed exercise the player holds; the stopwatch does the counting. */
+export interface FootballHold {
+  /** Inline SVG whose CSS animations all share one loop. */
+  markup: string;
+  /** Shown while holding, unless the exercise names its sides. */
+  cue: string;
+  detail: string;
+  /**
+   * The loop is as long as the hold and starts with it: the player gets into
+   * position, stays, and lets go on the last second. He waits in between.
+   */
+  synced?: boolean;
 }
 
 /** One stretch of the loop; it lasts until the given fraction. */
@@ -105,4 +126,43 @@ export const footballMovements: Readonly<
   },
 };
 
-export const footballExerciseIds = Object.keys(footballMovements);
+/** Timed exercises, keyed by exercise id. */
+export const footballHolds: Readonly<Record<string, FootballHold | undefined>> =
+  {
+    'marcha-no-lugar': {
+      markup: marchaMarkup,
+      cue: 'Marcha',
+      detail: 'Costas direitas',
+    },
+    'crescer-ate-ao-teto': {
+      markup: crescerMarkup,
+      cue: 'Cresce',
+      detail: 'Ombros relaxados',
+      synced: true,
+    },
+    'prancha-de-joelhos': {
+      markup: pranchaMarkup,
+      cue: 'Mantém',
+      detail: 'Costas direitas\nRespira',
+    },
+    'equilibrio-numa-perna': {
+      markup: equilibrioMarkup,
+      cue: 'Equilíbrio',
+      detail: 'Respira normalmente',
+    },
+    'alongamento-lateral': {
+      markup: alongamentoLateralMarkup,
+      cue: 'Estica',
+      detail: 'Não prendas a respiração',
+    },
+    'alongamento-musculos-coxa': {
+      markup: alongamentoCoxaMarkup,
+      cue: 'Estica',
+      detail: 'Costas direitas',
+    },
+  };
+
+/** In programme order. */
+export const footballExerciseIds = programme
+  .map(({ id }) => id)
+  .filter((id) => id in footballMovements || id in footballHolds);
