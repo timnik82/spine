@@ -147,8 +147,8 @@ export const programme: Exercise[] = [
     name: 'Gato assanhado',
     instructions: [
       'Coloca-te de mãos e joelhos.',
-      'Arredonda as costas como um camelo, olhando para cima. (Expirar)',
-      'Depois faz o movimento contrário, olhando ligeiramente o chão. (Inspirar)',
+      'Arredonda as costas como um camelo, olhando para baixo. (Expirar)',
+      'Depois faz o movimento contrário, olhando ligeiramente para cima. (Inspirar)',
       'Faz os movimentos devagar.',
     ],
     summary: '10 repetições.',

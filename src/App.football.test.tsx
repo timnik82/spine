@@ -76,9 +76,11 @@ describe('football mode', () => {
 
   it('leaves exercises without a drawn player as they were', () => {
     openSuperHomem();
-    selectExercise(SUPER_HOMEM_INDEX - 1);
+    selectExercise(programme.findIndex(({ id }) => id === 'prancha-de-joelhos'));
     expect(shownWorld()).toBeUndefined();
-    expect(document.querySelector('img[src="/ponte.jpg"]')).not.toBeNull();
+    expect(
+      document.querySelector('img[src="/prancha-de-joelhos.jpg"]')
+    ).not.toBeNull();
   });
 
   it('counts a repetition once both sides are done and names the working limbs', () => {
@@ -139,7 +141,11 @@ describe('football mode', () => {
     expect(screen.getByRole('status').textContent).toMatch(/terminaste/i);
     // Still there, but a late tap on it does nothing.
     click(/pausar/i);
-    expect(screen.getByText('Golo!')).toBeTruthy();
+    expect(
+      screen
+        .getByRole('button', { name: /pausar/i })
+        .getAttribute('aria-disabled')
+    ).toBe('true');
 
     click(/terminei/i);
     expect(
@@ -147,6 +153,27 @@ describe('football mode', () => {
         name: programme[SUPER_HOMEM_INDEX + 1].name,
       })
     ).toBeTruthy();
+  });
+
+  it('covers every exercise that is counted in repetitions', () => {
+    window.localStorage.setItem(VISUAL_MODE_STORAGE_KEY, 'futebol');
+    render(<App />);
+    const worldsSeen = new Set<string | null | undefined>();
+
+    programme.forEach((exercise, index) => {
+      if (exercise.mode !== 'repetitions') return;
+      selectExercise(index);
+      expect(shownWorld(), exercise.id).toBeTruthy();
+      worldsSeen.add(shownWorld());
+
+      const { loopMs } = footballMovements[exercise.id]!;
+      click(/começar/i);
+      advance(loopMs * (exercise.reps + 0.2));
+      expect(reps(), exercise.id).toBe(String(exercise.reps));
+    });
+
+    // Each of them happens somewhere else.
+    expect(worldsSeen.size).toBe(4);
   });
 
   it('keeps one world through the session and changes it in the next', () => {

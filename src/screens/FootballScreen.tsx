@@ -69,12 +69,13 @@ export function FootballScreen({
       const reps = active
         ? Math.min(totalReps, Math.floor(loops + 1 - movement.repDoneAt))
         : 0;
-      const next = { reps, ...movement.cueAt(loops % 1) };
+      const { cue, details } = movement.cueAt(loops % 1);
+      const next = { reps, cue, details };
       // This runs every frame; React only hears about it when the text changes.
       setProgress((current) =>
         current.reps === next.reps &&
         current.cue === next.cue &&
-        current.limbs === next.limbs
+        current.details === next.details
           ? current
           : next
       );
@@ -129,7 +130,7 @@ export function FootballScreen({
               ? summary
               : done
                 ? 'Muito bem, terminaste!'
-                : progress.limbs.join('\n')}
+                : progress.details.join('\n')}
           </p>
         </div>
 

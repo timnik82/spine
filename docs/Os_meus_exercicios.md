@@ -38,8 +38,8 @@ Imagina que um fio está a puxar o topo da tua cabeça para cima.
 
 ### 3. Gato assanhado / Gato e camelo
 - Coloca-te de mãos e joelhos.
-- Arredonda as costas como um camelo, olhando para cima. (Expirar)
-- Depois faz o movimento contrário, olhando ligeiramente o chão. (Inspirar)
+- Arredonda as costas como um camelo, olhando para baixo. (Expirar)
+- Depois faz o movimento contrário, olhando ligeiramente para cima. (Inspirar)
 - Faz os movimentos devagar.
 
 **10 repetições.**

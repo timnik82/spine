@@ -22,7 +22,7 @@ const visualModes: readonly {
     id: 'futebol',
     label: 'Futebol',
     description:
-      'O jogador em ecrã inteiro, num mundo diferente de cada vez. Por agora, só no super-homem.',
+      'O jogador em ecrã inteiro, num mundo diferente de cada vez. Por agora, nos exercícios de repetições.',
   },
 ];
 
