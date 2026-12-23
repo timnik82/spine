@@ -1,4 +1,4 @@
-import type { SwimStyle } from '@/lib/swimming';
+import type { SwimFrames } from '@/components/SwimmingAnimal';
 
 /** Something that crosses a world now and then, with a sound of its own. */
 export interface Visitor {
@@ -11,8 +11,8 @@ export interface Visitor {
    */
   motion: 'cross' | 'drop' | 'streak' | 'heard';
   seconds: number;
-  /** Bends the picture as the animal swims; `aspect` is its width over height. */
-  swim?: { style: SwimStyle; aspect: number };
+  /** Set when the picture is a column of frames rather than a still. */
+  swim?: SwimFrames;
   /** Height of the path from the top of the screen, in per cent. */
   top?: number;
   /** File in public/sounds/worlds, without extension. */
@@ -30,21 +30,21 @@ const definitions = {
   gaivota: { image: '/visitors/gaivota.webp', size: 20, motion: 'cross', seconds: 12, top: 26, sound: 'gaivotas' },
   tubarao: {
     image: '/visitors/tubarao.webp',
-    size: 44,
+    size: 52,
     motion: 'cross',
     seconds: 13,
-    top: 26,
+    top: 22,
     sound: 'tubarao',
-    swim: { style: 'shark', aspect: 900 / 310 },
+    swim: { count: 24, aspect: 600 / 318, beat: 1.5 },
   },
   baleia: {
     image: '/visitors/baleia.webp',
-    size: 60,
+    size: 66,
     motion: 'cross',
-    seconds: 24,
-    top: 22,
+    seconds: 22,
+    top: 17,
     sound: 'baleia',
-    swim: { style: 'whale', aspect: 900 / 312 },
+    swim: { count: 32, aspect: 600 / 361, beat: 3.6 },
   },
   lula: { size: 0, motion: 'heard', seconds: 5, sound: 'lula' },
   meteoro: { size: 24, motion: 'streak', seconds: 1.6, top: 9 },

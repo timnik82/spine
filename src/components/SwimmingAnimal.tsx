@@ -1,54 +1,32 @@
-import {
-  SWIM_STRIPS,
-  swimAnimation,
-  swimBeat,
-  swimKeyframes,
-  type SwimStyle,
-} from '@/lib/swimming';
-
-interface SwimmingAnimalProps {
-  /** A picture that faces right. */
-  image: string;
-  /** Width over height of the picture. */
+export interface SwimFrames {
+  /** Frames in one beat of the tail, stacked in a column. */
+  count: number;
+  /** Width over height of one frame. */
   aspect: number;
-  style: SwimStyle;
+  /** Seconds for one beat. */
+  beat: number;
 }
 
-const STRIP = 100 / SWIM_STRIPS;
-/** Strips reach a little under their neighbour, so that no gap can show. */
-const OVERLAP = 1.12;
-
-export function SwimmingAnimal({ image, aspect, style }: SwimmingAnimalProps) {
+/**
+ * An animal that bends its whole body. The frames are drawn beforehand
+ * (`design/football/swim_frames.py`); the column just steps past a window.
+ */
+export function SwimmingAnimal({
+  image,
+  count,
+  aspect,
+  beat,
+}: SwimFrames & { image: string }) {
   return (
     <div className="fb-swim" style={{ paddingBottom: `${100 / aspect}%` }}>
-      <style>{swimKeyframes(style, aspect)}</style>
-      {Array.from({ length: SWIM_STRIPS }, (_, strip) => (
-        <i
-          key={strip}
-          style={{
-            left: `${strip * STRIP}%`,
-            width: `${STRIP}%`,
-            animationName: swimAnimation(style, strip),
-            animationDuration: `${swimBeat(style)}s`,
-          }}
-        >
-          <b
-            style={{
-              width: strip === SWIM_STRIPS - 1 ? '100%' : `${OVERLAP * 100}%`,
-            }}
-          >
-            <img
-              src={image}
-              alt=""
-              style={{
-                left: 0,
-                width: `${(SWIM_STRIPS * 100) / (strip === SWIM_STRIPS - 1 ? 1 : OVERLAP)}%`,
-                transform: `translateX(${-strip * STRIP}%)`,
-              }}
-            />
-          </b>
-        </i>
-      ))}
+      <img
+        src={image}
+        alt=""
+        style={{
+          animationDuration: `${beat}s`,
+          animationTimingFunction: `steps(${count})`,
+        }}
+      />
     </div>
   );
 }

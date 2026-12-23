@@ -218,4 +218,8 @@
   .fb-selva-leaf {
     animation: none;
   }
+
+  .fb-selva-dust {
+    opacity: 0;
+  }
 }

@@ -29,6 +29,14 @@ export function WorldVisitors({ ids, running, onAppear }: WorldVisitorsProps) {
     onAppearRef.current = onAppear;
   });
 
+  // Fetched before the first visit, so that nobody passes as an empty frame.
+  useEffect(() => {
+    for (const id of ids) {
+      const { image }: Visitor = visitors[id];
+      if (image) new Image().src = image;
+    }
+  }, [ids]);
+
   useEffect(() => {
     if (!running || visit || ids.length === 0) return;
 

@@ -4,6 +4,7 @@
 .fb-dinossauros-puff,
 .fb-dinossauros-ray,
 .fb-dinossauros-glint,
+.fb-dinossauros-behind,
 .fb-dinossauros-neck,
 .fb-dinossauros-head,
 .fb-dinossauros-mist,
@@ -140,25 +141,45 @@
 
 /* ---------- animals ---------- */
 
-/* Cut with a margin of the sky around them, wide enough to keep the still ones
-   in the picture covered. */
+/* Still: the view behind the necks, so that they leave no double. */
+.fb-dinossauros-behind {
+  top: 25.950%;
+  left: 53.662%;
+  width: 16.113%;
+  height: 22.149%;
+}
+
+/* Windows on a column of frames, from looking up to reaching down. */
+.fb-dinossauros-neck,
+.fb-dinossauros-head {
+  overflow: hidden;
+}
+
 .fb-dinossauros-neck {
-  top: 25.43%;
-  left: 53.12%;
-  width: 16.21%;
-  height: 17.63%;
-  transform-origin: 87.8% 79.8%;
-  animation: fb-dinossauros-neck 9s ease-in-out infinite;
+  top: 24.377%;
+  left: 52.344%;
+  width: 17.480%;
+  height: 19.659%;
 }
 
 .fb-dinossauros-head {
-  top: 42.4%;
-  left: 57.28%;
-  width: 4.83%;
-  height: 5.37%;
-  transform-origin: 85.7% 61.5%;
-  animation: fb-dinossauros-head 7s ease-in-out infinite;
+  top: 41.940%;
+  left: 56.885%;
+  width: 6.348%;
+  height: 6.881%;
 }
+
+.fb-dinossauros-neck > img,
+.fb-dinossauros-head > img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  max-width: none;
+}
+
+.fb-dinossauros-neck > img { animation: fb-dinossauros-neck 8s infinite; }
+.fb-dinossauros-head > img { animation: fb-dinossauros-head 5.5s infinite; }
 
 /* The dip hides the restart where the upper copy's soft edge lets it through. */
 @keyframes fb-dinossauros-plume {
@@ -196,15 +217,16 @@
   35%, 65% { opacity: 0.5; }
   100% { transform: translateX(-32%) scale(1.15); opacity: 0; }
 }
-/* A look up, a pause, and a slow way down. */
+/* Down, a pause, up again, a pause. The last frame is one short of the end. */
 @keyframes fb-dinossauros-neck {
-  0%, 100% { transform: rotate(-1deg); }
-  38% { transform: rotate(1.2deg); }
-  52% { transform: rotate(1deg); }
+  0%, 8% { transform: translateY(0); animation-timing-function: steps(23); }
+  42%, 56% { transform: translateY(-95.8333%); animation-timing-function: steps(23); }
+  92%, 100% { transform: translateY(0); }
 }
 @keyframes fb-dinossauros-head {
-  0%, 30%, 100% { transform: rotate(1.5deg); }
-  50%, 72% { transform: rotate(-3.5deg); }
+  0%, 14% { transform: translateY(0); animation-timing-function: steps(15); }
+  38%, 58% { transform: translateY(-93.7500%); animation-timing-function: steps(15); }
+  82%, 100% { transform: translateY(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -215,8 +237,13 @@
   .fb-dinossauros-dust,
   .fb-dinossauros-glint,
   .fb-dinossauros-mist,
-  .fb-dinossauros-neck,
-  .fb-dinossauros-head {
+  .fb-dinossauros-neck > img,
+  .fb-dinossauros-head > img {
     animation: none;
+  }
+
+  .fb-dinossauros-dust,
+  .fb-dinossauros-plume + .fb-dinossauros-plume {
+    opacity: 0;
   }
 }

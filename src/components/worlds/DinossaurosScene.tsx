@@ -48,15 +48,16 @@ export function DinossaurosScene() {
       />
 
       <img
-        className="fb-dinossauros-neck"
-        src="/worlds/dinossauros-pescoco.webp"
+        className="fb-dinossauros-behind"
+        src="/worlds/dinossauros-limpo.webp"
         alt=""
       />
-      <img
-        className="fb-dinossauros-head"
-        src="/worlds/dinossauros-cabeca.webp"
-        alt=""
-      />
+      <i className="fb-dinossauros-neck">
+        <img src="/worlds/dinossauros-pescoco.webp" alt="" />
+      </i>
+      <i className="fb-dinossauros-head">
+        <img src="/worlds/dinossauros-cabeca.webp" alt="" />
+      </i>
 
       <img
         className="fb-dinossauros-mist"
