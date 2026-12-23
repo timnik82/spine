@@ -1,0 +1,249 @@
+/* Dinossauros: everything is placed in per cent of the 2048 x 1526 picture. */
+
+.fb-dinossauros-plume,
+.fb-dinossauros-puff,
+.fb-dinossauros-ray,
+.fb-dinossauros-glint,
+.fb-dinossauros-behind,
+.fb-dinossauros-neck,
+.fb-dinossauros-head,
+.fb-dinossauros-mist,
+.fb-dinossauros-dust {
+  position: absolute;
+  max-width: none;
+}
+
+/* ---------- volcano ---------- */
+
+/* The smoke of the picture itself, growing out of the crater. Two copies half a
+   turn apart: the upper one fades in over the lower, so each starts again while
+   it cannot be seen. */
+.fb-dinossauros-plume {
+  top: 10.22%;
+  left: 68.55%;
+  width: 20.21%;
+  height: 17.1%;
+  transform-origin: 78.9% 100%;
+  animation: fb-dinossauros-plume 14s linear infinite;
+}
+
+.fb-dinossauros-plume + .fb-dinossauros-plume {
+  animation:
+    fb-dinossauros-plume 14s linear -7s infinite,
+    fb-dinossauros-swap 14s ease-in-out -7s infinite;
+}
+
+.fb-dinossauros-puff {
+  top: 23.4%;
+  left: 83%;
+  width: 3%;
+  height: 4%;
+  opacity: 0;
+  animation: fb-dinossauros-puff 10s linear infinite;
+}
+
+.fb-dinossauros-puff + .fb-dinossauros-puff {
+  animation-delay: -5s;
+}
+
+/* ---------- light ---------- */
+
+.fb-dinossauros-ray {
+  top: -6%;
+  left: 46%;
+  width: 58%;
+  height: 60%;
+  transform-origin: 100% 0;
+  opacity: 0.2;
+  animation: fb-dinossauros-ray 13s ease-in-out infinite alternate;
+}
+
+.fb-dinossauros-ray + .fb-dinossauros-ray {
+  width: 52%;
+  left: 52%;
+  height: 66%;
+  animation-duration: 17s;
+  animation-delay: -17s;
+}
+
+.fb-dinossauros-dust {
+  animation: fb-dinossauros-dust 14s ease-in-out infinite;
+}
+
+.fb-dinossauros-dust--1 {
+  top: 28%;
+  left: 68%;
+  width: 20%;
+  height: 26%;
+  background:
+    radial-gradient(circle at 76% 64%, #fff3cf, #ffd58a77 0.21vmin, #ffd58a00 0.53vmin),
+    radial-gradient(circle at 80% 29%, #fff3cf, #ffd58a77 0.21vmin, #ffd58a00 0.53vmin),
+    radial-gradient(circle at 70% 65%, #fff3cf, #ffd58a77 0.17vmin, #ffd58a00 0.42vmin),
+    radial-gradient(circle at 28% 17%, #fff3cf, #ffd58a77 0.24vmin, #ffd58a00 0.60vmin),
+    radial-gradient(circle at 23% 16%, #fff3cf, #ffd58a77 0.21vmin, #ffd58a00 0.53vmin),
+    radial-gradient(circle at 93% 86%, #fff3cf, #ffd58a77 0.23vmin, #ffd58a00 0.57vmin),
+    radial-gradient(circle at 55% 62%, #fff3cf, #ffd58a77 0.15vmin, #ffd58a00 0.37vmin),
+    radial-gradient(circle at 83% 88%, #fff3cf, #ffd58a77 0.24vmin, #ffd58a00 0.61vmin),
+    radial-gradient(circle at 6% 72%, #fff3cf, #ffd58a77 0.17vmin, #ffd58a00 0.41vmin),
+    radial-gradient(circle at 9% 29%, #fff3cf, #ffd58a77 0.15vmin, #ffd58a00 0.38vmin),
+    radial-gradient(circle at 81% 8%, #fff3cf, #ffd58a77 0.28vmin, #ffd58a00 0.70vmin);
+}
+
+.fb-dinossauros-dust--2 {
+  top: 30%;
+  left: 42%;
+  width: 22%;
+  height: 26%;
+  animation-delay: -7s;
+  background:
+    radial-gradient(circle at 46% 61%, #fff3cf, #ffd58a77 0.25vmin, #ffd58a00 0.62vmin),
+    radial-gradient(circle at 30% 71%, #fff3cf, #ffd58a77 0.22vmin, #ffd58a00 0.56vmin),
+    radial-gradient(circle at 42% 68%, #fff3cf, #ffd58a77 0.17vmin, #ffd58a00 0.43vmin),
+    radial-gradient(circle at 15% 63%, #fff3cf, #ffd58a77 0.14vmin, #ffd58a00 0.35vmin),
+    radial-gradient(circle at 57% 75%, #fff3cf, #ffd58a77 0.23vmin, #ffd58a00 0.58vmin),
+    radial-gradient(circle at 15% 95%, #fff3cf, #ffd58a77 0.28vmin, #ffd58a00 0.70vmin),
+    radial-gradient(circle at 34% 70%, #fff3cf, #ffd58a77 0.18vmin, #ffd58a00 0.44vmin),
+    radial-gradient(circle at 13% 77%, #fff3cf, #ffd58a77 0.18vmin, #ffd58a00 0.45vmin),
+    radial-gradient(circle at 56% 18%, #fff3cf, #ffd58a77 0.25vmin, #ffd58a00 0.62vmin),
+    radial-gradient(circle at 54% 13%, #fff3cf, #ffd58a77 0.26vmin, #ffd58a00 0.65vmin),
+    radial-gradient(circle at 92% 5%, #fff3cf, #ffd58a77 0.27vmin, #ffd58a00 0.69vmin);
+}
+
+/* ---------- water ---------- */
+
+.fb-dinossauros-glint {
+  top: 49.3%;
+  left: 30%;
+  width: 68%;
+  height: 10.7%;
+  opacity: 0.35;
+  animation: fb-dinossauros-glint 2.6s ease-in-out infinite alternate;
+}
+
+.fb-dinossauros-glint + .fb-dinossauros-glint {
+  animation-duration: 3.4s;
+  animation-delay: -3.4s;
+}
+
+.fb-dinossauros-mist {
+  top: 43.2%;
+  left: 62%;
+  width: 28%;
+  height: 10%;
+  opacity: 0.4;
+  animation: fb-dinossauros-mist 24s linear infinite;
+}
+
+.fb-dinossauros-mist + .fb-dinossauros-mist {
+  left: 45%;
+  animation-delay: -12s;
+}
+
+/* ---------- animals ---------- */
+
+/* Still: the view behind the necks, so that they leave no double. */
+.fb-dinossauros-behind {
+  top: 25.950%;
+  left: 53.662%;
+  width: 16.113%;
+  height: 22.149%;
+}
+
+/* Windows on a column of frames, from looking up to reaching down. */
+.fb-dinossauros-neck,
+.fb-dinossauros-head {
+  overflow: hidden;
+}
+
+.fb-dinossauros-neck {
+  top: 24.377%;
+  left: 52.344%;
+  width: 17.480%;
+  height: 19.659%;
+}
+
+.fb-dinossauros-head {
+  top: 41.940%;
+  left: 56.885%;
+  width: 6.348%;
+  height: 6.881%;
+}
+
+.fb-dinossauros-neck > img,
+.fb-dinossauros-head > img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  max-width: none;
+}
+
+.fb-dinossauros-neck > img { animation: fb-dinossauros-neck 8s infinite; }
+.fb-dinossauros-head > img { animation: fb-dinossauros-head 5.5s infinite; }
+
+/* The dip hides the restart where the upper copy's soft edge lets it through. */
+@keyframes fb-dinossauros-plume {
+  0% { transform: scale(0.88); opacity: 0; }
+  15%, 85% { opacity: 1; }
+  100% { transform: scale(1.14); opacity: 0; }
+}
+@keyframes fb-dinossauros-swap {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+@keyframes fb-dinossauros-puff {
+  0% { transform: translate(0, 40%) scale(0.3); opacity: 0; }
+  20% { opacity: 0.6; }
+  55% { transform: translate(-8%, -70%) scale(0.75); opacity: 0.45; }
+  100% { transform: translate(-75%, -165%) scale(1.5); opacity: 0; }
+}
+@keyframes fb-dinossauros-ray {
+  from { transform: rotate(-5deg); opacity: 0.08; }
+  to { transform: rotate(6deg); opacity: 0.42; }
+}
+@keyframes fb-dinossauros-dust {
+  0%, 100% { transform: translate(0, 6%); opacity: 0; }
+  30% { opacity: 0.9; }
+  48% { opacity: 0.5; }
+  68% { opacity: 1; }
+  99% { transform: translate(-7%, -8%); opacity: 0; }
+}
+@keyframes fb-dinossauros-glint {
+  from { transform: translateX(-0.35%); opacity: 0.05; }
+  to { transform: translateX(0.35%); opacity: 0.8; }
+}
+@keyframes fb-dinossauros-mist {
+  0% { transform: translateX(22%) scale(0.9); opacity: 0; }
+  35%, 65% { opacity: 0.5; }
+  100% { transform: translateX(-32%) scale(1.15); opacity: 0; }
+}
+/* Down, a pause, up again, a pause. The last frame is one short of the end. */
+@keyframes fb-dinossauros-neck {
+  0%, 8% { transform: translateY(0); animation-timing-function: steps(23); }
+  42%, 56% { transform: translateY(-95.8333%); animation-timing-function: steps(23); }
+  92%, 100% { transform: translateY(0); }
+}
+@keyframes fb-dinossauros-head {
+  0%, 14% { transform: translateY(0); animation-timing-function: steps(15); }
+  38%, 58% { transform: translateY(-93.7500%); animation-timing-function: steps(15); }
+  82%, 100% { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fb-dinossauros-plume,
+  .fb-dinossauros-plume + .fb-dinossauros-plume,
+  .fb-dinossauros-puff,
+  .fb-dinossauros-ray,
+  .fb-dinossauros-dust,
+  .fb-dinossauros-glint,
+  .fb-dinossauros-mist,
+  .fb-dinossauros-neck > img,
+  .fb-dinossauros-head > img {
+    animation: none;
+  }
+
+  .fb-dinossauros-dust,
+  .fb-dinossauros-plume + .fb-dinossauros-plume {
+    opacity: 0;
+  }
+}

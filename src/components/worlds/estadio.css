@@ -1,0 +1,217 @@
+/* Match night. All places are per cent of the picture. */
+
+.fb-estadio-layer {
+  position: absolute;
+  max-width: none;
+}
+
+/* ---------- phones in the stands ---------- */
+
+.fb-estadio-stands { left: 42.48%; top: 21.63%; width: 57.52%; height: 33.42%; }
+
+.fb-estadio-phones-1 { opacity: 0.8; animation: fb-estadio-phones 7s ease-in-out infinite; }
+.fb-estadio-phones-2 { opacity: 0.6; animation: fb-estadio-phones 9.4s ease-in-out -4s infinite; }
+.fb-estadio-phones-3 { opacity: 0.7; animation: fb-estadio-phones 5.8s ease-in-out -2.5s infinite; }
+
+@keyframes fb-estadio-phones {
+  0%, 100% { opacity: 0.05; }
+  30% { opacity: 1; }
+  48% { opacity: 0.55; }
+  66% { opacity: 1; }
+  85% { opacity: 0.15; }
+}
+
+/* ---------- camera flashes ---------- */
+
+/* Each one hops, unseen, to its next seat between two flashes. */
+.fb-estadio-flash {
+  left: -1.1%;
+  top: -1.47%;
+  width: 2.2%;
+  height: 2.95%;
+  opacity: 0;
+  background: radial-gradient(closest-side, #fff 0 13%, #e6f0ffb0 22%, #cfe2ff38 48%, #cfe2ff00);
+}
+.fb-estadio-flash-1 { animation: fb-estadio-flash-1 17s linear infinite; }
+.fb-estadio-flash-2 { animation: fb-estadio-flash-2 21s linear -6s infinite; }
+.fb-estadio-flash-3 { animation: fb-estadio-flash-3 19s linear -11s infinite; }
+
+@keyframes fb-estadio-flash-1 {
+  0% { transform: translate(2818%, 1356%); opacity: 0; }
+  7% { transform: translate(2818%, 1356%); opacity: 0; }
+  7.7% { transform: translate(2818%, 1356%); opacity: 1; }
+  8.6% { transform: translate(2818%, 1356%); opacity: 0.45; }
+  11.6%, 19.99% { transform: translate(2818%, 1356%); opacity: 0; }
+  20% { transform: translate(3773%, 1017%); opacity: 0; }
+  21% { transform: translate(3773%, 1017%); opacity: 0; }
+  21.7% { transform: translate(3773%, 1017%); opacity: 1; }
+  22.6% { transform: translate(3773%, 1017%); opacity: 0.45; }
+  25.6%, 39.99% { transform: translate(3773%, 1017%); opacity: 0; }
+  40% { transform: translate(2364%, 1746%); opacity: 0; }
+  49% { transform: translate(2364%, 1746%); opacity: 0; }
+  49.7% { transform: translate(2364%, 1746%); opacity: 1; }
+  50.6% { transform: translate(2364%, 1746%); opacity: 0.45; }
+  53.6%, 59.99% { transform: translate(2364%, 1746%); opacity: 0; }
+  60% { transform: translate(3227%, 1220%); opacity: 0; }
+  65% { transform: translate(3227%, 1220%); opacity: 0; }
+  65.7% { transform: translate(3227%, 1220%); opacity: 1; }
+  66.6% { transform: translate(3227%, 1220%); opacity: 0.45; }
+  69.6%, 79.99% { transform: translate(3227%, 1220%); opacity: 0; }
+  80% { transform: translate(3000%, 1627%); opacity: 0; }
+  83% { transform: translate(3000%, 1627%); opacity: 0; }
+  83.7% { transform: translate(3000%, 1627%); opacity: 1; }
+  84.6% { transform: translate(3000%, 1627%); opacity: 0.45; }
+  87.6%, 99.99% { transform: translate(3000%, 1627%); opacity: 0; }
+  100% { transform: translate(2818%, 1356%); opacity: 0; }
+}
+@keyframes fb-estadio-flash-2 {
+  0% { transform: translate(3341%, 1559%); opacity: 0; }
+  1% { transform: translate(3341%, 1559%); opacity: 0; }
+  1.7% { transform: translate(3341%, 1559%); opacity: 1; }
+  2.6% { transform: translate(3341%, 1559%); opacity: 0.45; }
+  5.6%, 19.99% { transform: translate(3341%, 1559%); opacity: 0; }
+  20% { transform: translate(2591%, 1407%); opacity: 0; }
+  29% { transform: translate(2591%, 1407%); opacity: 0; }
+  29.7% { transform: translate(2591%, 1407%); opacity: 1; }
+  30.6% { transform: translate(2591%, 1407%); opacity: 0.45; }
+  33.6%, 39.99% { transform: translate(2591%, 1407%); opacity: 0; }
+  40% { transform: translate(3955%, 1136%); opacity: 0; }
+  45% { transform: translate(3955%, 1136%); opacity: 0; }
+  45.7% { transform: translate(3955%, 1136%); opacity: 1; }
+  46.6% { transform: translate(3955%, 1136%); opacity: 0.45; }
+  49.6%, 59.99% { transform: translate(3955%, 1136%); opacity: 0; }
+  60% { transform: translate(2727%, 1712%); opacity: 0; }
+  63% { transform: translate(2727%, 1712%); opacity: 0; }
+  63.7% { transform: translate(2727%, 1712%); opacity: 1; }
+  64.6% { transform: translate(2727%, 1712%); opacity: 0.45; }
+  67.6%, 79.99% { transform: translate(2727%, 1712%); opacity: 0; }
+  80% { transform: translate(3545%, 1153%); opacity: 0; }
+  87% { transform: translate(3545%, 1153%); opacity: 0; }
+  87.7% { transform: translate(3545%, 1153%); opacity: 1; }
+  88.6% { transform: translate(3545%, 1153%); opacity: 0.45; }
+  91.6%, 99.99% { transform: translate(3545%, 1153%); opacity: 0; }
+  100% { transform: translate(3341%, 1559%); opacity: 0; }
+}
+@keyframes fb-estadio-flash-3 {
+  0% { transform: translate(3114%, 1729%); opacity: 0; }
+  9% { transform: translate(3114%, 1729%); opacity: 0; }
+  9.7% { transform: translate(3114%, 1729%); opacity: 1; }
+  10.6% { transform: translate(3114%, 1729%); opacity: 0.45; }
+  13.6%, 19.99% { transform: translate(3114%, 1729%); opacity: 0; }
+  20% { transform: translate(3636%, 1254%); opacity: 0; }
+  25% { transform: translate(3636%, 1254%); opacity: 0; }
+  25.7% { transform: translate(3636%, 1254%); opacity: 1; }
+  26.6% { transform: translate(3636%, 1254%); opacity: 0.45; }
+  29.6%, 39.99% { transform: translate(3636%, 1254%); opacity: 0; }
+  40% { transform: translate(2500%, 1627%); opacity: 0; }
+  43% { transform: translate(2500%, 1627%); opacity: 0; }
+  43.7% { transform: translate(2500%, 1627%); opacity: 1; }
+  44.6% { transform: translate(2500%, 1627%); opacity: 0.45; }
+  47.6%, 59.99% { transform: translate(2500%, 1627%); opacity: 0; }
+  60% { transform: translate(4045%, 932%); opacity: 0; }
+  67% { transform: translate(4045%, 932%); opacity: 0; }
+  67.7% { transform: translate(4045%, 932%); opacity: 1; }
+  68.6% { transform: translate(4045%, 932%); opacity: 0.45; }
+  71.6%, 79.99% { transform: translate(4045%, 932%); opacity: 0; }
+  80% { transform: translate(2909%, 1261%); opacity: 0; }
+  81% { transform: translate(2909%, 1261%); opacity: 0; }
+  81.7% { transform: translate(2909%, 1261%); opacity: 1; }
+  82.6% { transform: translate(2909%, 1261%); opacity: 0.45; }
+  85.6%, 99.99% { transform: translate(2909%, 1261%); opacity: 0; }
+  100% { transform: translate(3114%, 1729%); opacity: 0; }
+}
+
+/* ---------- floodlights and mist ---------- */
+
+.fb-estadio-lights-1 {
+  left: 69.82%;
+  top: 3.93%;
+  width: 30.18%;
+  height: 36.7%;
+  opacity: 0.4;
+  animation: fb-estadio-breathe 6.5s ease-in-out infinite alternate;
+}
+.fb-estadio-lights-2 {
+  left: 52.73%;
+  top: 21.63%;
+  width: 20.51%;
+  height: 24.25%;
+  opacity: 0.4;
+  animation: fb-estadio-breathe 5.2s ease-in-out -3s infinite alternate;
+}
+@keyframes fb-estadio-breathe {
+  0% { opacity: 0; }
+  40% { opacity: 0.6; }
+  60% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+.fb-estadio-mist-1 {
+  left: 48%;
+  top: 20%;
+  width: 46%;
+  height: 28%;
+  opacity: 0.3;
+  animation: fb-estadio-mist 26s linear infinite;
+}
+.fb-estadio-mist-2 {
+  left: 38%;
+  top: 38%;
+  width: 52%;
+  height: 20%;
+  opacity: 0.3;
+  animation: fb-estadio-mist 31s linear -14s infinite;
+}
+@keyframes fb-estadio-mist {
+  0% { transform: translateX(34%) scaleY(1); opacity: 0; }
+  30% { opacity: 0.42; }
+  65% { opacity: 0.36; }
+  100% { transform: translateX(-34%) scaleY(1.15); opacity: 0; }
+}
+
+/* ---------- goal net ---------- */
+
+/* Two halves, each stretched from its own post by the same distance, so the
+   net bellies sideways while its edges and the seam stay closed. */
+.fb-estadio-net { left: 75.88%; top: 40.1%; width: 11.52%; height: 20.31%; }
+.fb-estadio-net-1 {
+  width: 5.86%;
+  transform-origin: 0 50%;
+  animation: fb-estadio-net-1 6.4s ease-in-out infinite;
+}
+.fb-estadio-net-2 {
+  left: 81.74%;
+  width: 5.66%;
+  transform-origin: 100% 50%;
+  animation: fb-estadio-net-2 6.4s ease-in-out infinite;
+}
+@keyframes fb-estadio-net-1 {
+  0%, 100% { transform: scaleX(1); }
+  18% { transform: scaleX(1.058); }
+  34% { transform: scaleX(1.014); }
+  52% { transform: scaleX(1.066); }
+  76% { transform: scaleX(0.968); }
+}
+@keyframes fb-estadio-net-2 {
+  0%, 100% { transform: scaleX(1); }
+  18% { transform: scaleX(0.94); }
+  34% { transform: scaleX(0.9855); }
+  52% { transform: scaleX(0.9317); }
+  76% { transform: scaleX(1.0331); }
+}
+
+/* ---------- drizzle in the beams ---------- */
+
+.fb-estadio-rain { opacity: 0; animation: fb-estadio-rain linear infinite; }
+.fb-estadio-rain-1 { left: 76%; top: 12%; width: 20%; animation-duration: 2.6s; }
+.fb-estadio-rain-2 { left: 55%; top: 23%; width: 18%; animation-duration: 3.4s; animation-delay: -1.4s; }
+@keyframes fb-estadio-rain {
+  0% { transform: translate(2%, -22%); opacity: 0; }
+  35% { opacity: 0.6; }
+  65% { opacity: 0.6; }
+  100% { transform: translate(-7%, 32%); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fb-estadio-layer { animation: none; }
+}

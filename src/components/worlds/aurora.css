@@ -1,0 +1,161 @@
+/* The expedition ship under the northern lights. All places are per cent of
+   the picture; the images are cut from it by hand-measured boxes. */
+
+.fb-aurora-layer {
+  position: absolute;
+  max-width: none;
+}
+
+/* ---------- northern lights ---------- */
+
+.fb-aurora-sky { left: 24.41%; top: 0; width: 63.96%; height: 36.04%; }
+
+/* They hang from above the picture, so the lower hem swings the most. */
+.fb-aurora-curtain {
+  top: 0;
+  transform-origin: 50% 0;
+}
+
+.fb-aurora-left-1,
+.fb-aurora-left-2 { left: 23.44%; width: 33.2%; height: 36.7%; }
+.fb-aurora-right-1,
+.fb-aurora-right-2 { left: 45.41%; width: 44.43%; height: 28.83%; }
+
+.fb-aurora-left-1 {
+  opacity: 0.8;
+  animation:
+    fb-aurora-sway-a 19s ease-in-out -4s infinite alternate,
+    fb-aurora-wax 11s ease-in-out -2s infinite alternate;
+}
+.fb-aurora-left-2 {
+  opacity: 0.5;
+  animation:
+    fb-aurora-sway-b 23s ease-in-out -9s infinite alternate,
+    fb-aurora-wane 9s ease-in-out -5s infinite alternate;
+}
+.fb-aurora-right-1 {
+  opacity: 0.85;
+  animation:
+    fb-aurora-sway-b 21s ease-in-out -13s infinite alternate,
+    fb-aurora-wax 8.5s ease-in-out -4s infinite alternate;
+}
+.fb-aurora-right-2 {
+  opacity: 0.45;
+  animation:
+    fb-aurora-sway-a 17s ease-in-out -7s infinite alternate,
+    fb-aurora-wane 10s ease-in-out -1s infinite alternate;
+}
+
+@keyframes fb-aurora-sway-a {
+  0% { transform: translateX(-6%) skewX(8deg) scaleY(0.86); }
+  45% { transform: translateX(1%) skewX(-3deg) scaleY(1.12); }
+  100% { transform: translateX(6%) skewX(-9deg) scaleY(0.96); }
+}
+@keyframes fb-aurora-sway-b {
+  0% { transform: translateX(5.5%) skewX(-8deg) scaleY(1.1); }
+  55% { transform: translateX(-1%) skewX(2deg) scaleY(0.88); }
+  100% { transform: translateX(-6%) skewX(8deg) scaleY(1.14); }
+}
+@keyframes fb-aurora-wax {
+  0% { opacity: 0.12; }
+  40% { opacity: 0.85; }
+  65% { opacity: 0.55; }
+  100% { opacity: 1; }
+}
+@keyframes fb-aurora-wane {
+  0% { opacity: 0.95; }
+  35% { opacity: 0.35; }
+  70% { opacity: 0.7; }
+  100% { opacity: 0.05; }
+}
+
+.fb-aurora-rigging { left: 62.99%; top: 3.93%; width: 24.9%; height: 26.87%; }
+
+/* ---------- stars ---------- */
+
+.fb-aurora-stars {
+  left: 2.93%;
+  top: 0;
+  width: 60.55%;
+  height: 27.52%;
+  opacity: 0.4;
+  animation: fb-aurora-twinkle 2.9s ease-in-out infinite alternate;
+}
+.fb-aurora-stars-2 { animation-duration: 3.7s; animation-delay: -2.6s; }
+
+@keyframes fb-aurora-twinkle {
+  0%, 15% { opacity: 0; }
+  60% { opacity: 0.55; }
+  100% { opacity: 1; }
+}
+
+/* ---------- lanterns ---------- */
+
+.fb-aurora-ship { left: 57.62%; top: 24.9%; width: 41.99%; height: 36.04%; }
+.fb-aurora-snowlight {
+  left: 54.69%;
+  top: 51.11%;
+  width: 45.31%;
+  height: 10.48%;
+  opacity: 0.7;
+  animation: fb-aurora-flame 7.3s ease-in-out -1.6s infinite;
+}
+.fb-aurora-lamp-a {
+  left: 60.06%;
+  top: 24.25%;
+  width: 19.04%;
+  height: 24.25%;
+  opacity: 0.7;
+  animation: fb-aurora-flame 5.9s ease-in-out infinite;
+}
+.fb-aurora-lamp-b {
+  left: 67.87%;
+  top: 17.69%;
+  width: 16.6%;
+  height: 29.49%;
+  opacity: 0.7;
+  animation: fb-aurora-flame 6.7s ease-in-out -3.1s infinite;
+}
+.fb-aurora-lamp-c {
+  left: 60.55%;
+  top: 39.32%;
+  width: 27.83%;
+  height: 16.38%;
+  opacity: 0.7;
+  animation: fb-aurora-flame 7.3s ease-in-out -1.7s infinite;
+}
+
+/* A flame in a draught: uneven, and never quite out. */
+@keyframes fb-aurora-flame {
+  0%, 100% { opacity: 0.6; }
+  9% { opacity: 0.95; }
+  17% { opacity: 0.7; }
+  30% { opacity: 1; }
+  41% { opacity: 0.35; }
+  50% { opacity: 0.8; }
+  61% { opacity: 0.5; }
+  76% { opacity: 1; }
+  88% { opacity: 0.25; }
+}
+
+/* ---------- snow ---------- */
+
+/* Each handful appears, falls and fades, so there is no seam to see. */
+.fb-aurora-flakes { opacity: 0; animation: fb-aurora-fall linear infinite; }
+
+.fb-aurora-far-1 { left: 42%; top: 12%; width: 17%; animation-duration: 15s; }
+.fb-aurora-far-2 { left: 66%; top: 14%; width: 18%; animation-duration: 17s; animation-delay: -8s; }
+.fb-aurora-near-1 { left: 54%; top: 6%; width: 32%; animation-duration: 11s; animation-delay: -3s; }
+.fb-aurora-near-2 { left: 36%; top: 10%; width: 34%; animation-duration: 12s; animation-delay: -9s; }
+
+@keyframes fb-aurora-fall {
+  0% { transform: translate(8%, -45%); opacity: 0; }
+  18% { opacity: 0.85; }
+  50% { transform: translate(-3%, 20%); }
+  80% { opacity: 0.85; }
+  100% { transform: translate(-16%, 85%); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fb-aurora-layer { animation: none; }
+}

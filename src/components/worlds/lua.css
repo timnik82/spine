@@ -1,0 +1,181 @@
+/* The Moon. Everything is placed in per cent of the picture. */
+
+[class^='fb-lua-'] {
+  position: absolute;
+  max-width: none;
+}
+
+/* The picture's brightest stars, dealt to four groups that never agree. */
+.fb-lua-stars--1 {
+  top: 0.2%;
+  left: 3.56%;
+  width: 36.62%;
+  height: 29.62%;
+  animation: fb-lua-twinkle 5.3s ease-in-out infinite;
+}
+.fb-lua-stars--2 {
+  top: 0;
+  left: 31.3%;
+  width: 27.29%;
+  height: 33.36%;
+  animation: fb-lua-twinkle 7.1s ease-in-out -2s infinite;
+}
+.fb-lua-stars--3 {
+  top: 0.72%;
+  left: 33.5%;
+  width: 29.69%;
+  height: 32.24%;
+  animation: fb-lua-twinkle 4.3s ease-in-out -1.5s infinite;
+}
+.fb-lua-stars--4 {
+  top: 0.07%;
+  left: 54.88%;
+  width: 43.36%;
+  height: 25.29%;
+  animation: fb-lua-twinkle 6.1s ease-in-out -4s infinite;
+}
+
+@keyframes fb-lua-twinkle {
+  0%, 100% { opacity: 0.1; }
+  30% { opacity: 1; }
+  55% { opacity: 0.35; }
+  75% { opacity: 0.85; }
+}
+
+.fb-lua-rim {
+  top: 8.13%;
+  left: 53.86%;
+  width: 26.76%;
+  height: 31.52%;
+  animation: fb-lua-rim 14s ease-in-out infinite;
+}
+
+@keyframes fb-lua-rim {
+  0%, 100% { opacity: 0.1; }
+  50% { opacity: 1; }
+}
+
+/* A strip as wide as the picture, so that it can travel in per cent of it. */
+.fb-lua-satellite {
+  top: 22%;
+  left: -2%;
+  width: 100%;
+  height: 0.9%;
+  transform: translate(33%, -733%);
+  animation: fb-lua-satellite 52s linear -9s infinite;
+}
+.fb-lua-satellite::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  height: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #fff 30%, #cfe2ff66 46%, #cfe2ff00);
+}
+
+@keyframes fb-lua-satellite {
+  0% { opacity: 0.7; transform: translate(0, 0); }
+  30% { opacity: 0.8; }
+  46% { opacity: 1; }
+  60% { opacity: 0.75; }
+  100% { opacity: 0.7; transform: translate(104%, -2200%); }
+}
+
+/* Grains that catch the sun for a moment. */
+.fb-lua-dust {
+  top: 50%;
+  left: 33%;
+  width: 63.5%;
+  height: 21.6%;
+}
+.fb-lua-dust--1 { animation: fb-lua-dust 6.7s ease-in-out infinite; }
+.fb-lua-dust--2 {
+  left: 26%;
+  animation: fb-lua-dust 8.3s ease-in-out -4s infinite;
+}
+
+@keyframes fb-lua-dust {
+  0%, 30%, 100% { opacity: 0; }
+  55% { opacity: 0.9; }
+  75% { opacity: 0.2; }
+}
+
+/* A distant rover: it leaves the base, passes behind the lander and returns. */
+.fb-lua-rover {
+  top: 44.7%;
+  left: 79.6%;
+  width: 3.6%;
+  height: 1.37%;
+  animation: fb-lua-rover 96s linear -4s infinite;
+}
+
+@keyframes fb-lua-rover {
+  0%, 2% { opacity: 0; transform: translate(40%, 0); }
+  4% { opacity: 1; transform: translate(28%, 0); }
+  15% { opacity: 1; transform: translate(-132%, 14%); }
+  15.6% { opacity: 0; transform: translate(-141%, 14%); }
+  29.4% { opacity: 0; transform: translate(-343%, 8%); }
+  30% { opacity: 1; transform: translate(-352%, 8%); }
+  48% { opacity: 1; transform: translate(-615%, 22%); }
+  51% { opacity: 0; transform: translate(-659%, 26%); }
+  51.1% { opacity: 0; transform: translate(-659%, 26%) scaleX(-1); }
+  54% { opacity: 1; transform: translate(-615%, 22%) scaleX(-1); }
+  75.4% { opacity: 1; transform: translate(-302%, 8%) scaleX(-1); }
+  76% { opacity: 0; transform: translate(-293%, 8%) scaleX(-1); }
+  90.9% { opacity: 0; transform: translate(-75%, 14%) scaleX(-1); }
+  91.5% { opacity: 1; transform: translate(-66%, 14%) scaleX(-1); }
+  98% { opacity: 1; transform: translate(29%, 0) scaleX(-1); }
+  100% { opacity: 0; transform: translate(48%, 0) scaleX(-1); }
+}
+
+.fb-lua-windows {
+  top: 41.94%;
+  left: 84.08%;
+  width: 10.6%;
+  height: 7.08%;
+  animation: fb-lua-windows 9s ease-in-out infinite;
+}
+
+@keyframes fb-lua-windows {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+/* Position lights: a slow swell, never a flash. */
+.fb-lua-light {
+  width: 2.4%;
+  height: 3.22%;
+}
+.fb-lua-light--lander {
+  top: 37.27%;
+  left: 72.55%;
+  background: radial-gradient(closest-side, #ffd9d0, #ff5a45 16%, #ff2a1a40 36%, #ff2a1a00);
+  animation: fb-lua-light 3.4s ease-in-out infinite;
+}
+.fb-lua-light--hatch {
+  top: 43.27%;
+  left: 75.45%;
+  background: radial-gradient(closest-side, #fff, #c8f0ff 14%, #9fdcff40 34%, #9fdcff00);
+  animation: fb-lua-light 4.7s ease-in-out -2s infinite;
+}
+.fb-lua-light--base {
+  top: 43.37%;
+  left: 83.9%;
+  background: radial-gradient(closest-side, #ffd9d0, #ff5a45 16%, #ff2a1a40 36%, #ff2a1a00);
+  animation: fb-lua-light 3.9s ease-in-out -1.3s infinite;
+}
+
+@keyframes fb-lua-light {
+  0%, 38%, 100% { opacity: 0.06; }
+  60%, 68% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class^='fb-lua-'] { animation: none; }
+
+  .fb-lua-stars { opacity: 0.5; }
+  .fb-lua-rim { opacity: 0.4; }
+  .fb-lua-dust,
+  .fb-lua-rover { opacity: 0; }
+}

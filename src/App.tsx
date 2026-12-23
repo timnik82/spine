@@ -112,13 +112,22 @@ export function App() {
     state.screen === 'rest';
   useCountdownCue(cueRemaining, cueActive);
 
-  // Hold the audio session open through prepare, the timed hold, and rest.
+  // Only repetition exercises have a football screen so far: the player's own
+  // movement is what counts there, while timed holds still need the stopwatch.
+  const movement =
+    visualMode === 'futebol' && exercise.mode === 'repetitions'
+      ? footballMovements[exercise.id]
+      : undefined;
+
+  // Hold the audio session open through prepare, the timed hold, and rest,
+  // and while animals may call out in a football world.
   // Everywhere else, stop the silent loop so idle/final screens do not keep
   // Web Audio rendering.
   const needsKeepAlive =
     state.screen === 'prepare' ||
     state.screen === 'rest' ||
-    (state.screen === 'active' && exercise.mode === 'timer');
+    (state.screen === 'active' &&
+      (exercise.mode === 'timer' || movement !== undefined));
   useEffect(() => {
     if (needsKeepAlive) holdStopwatchKeepAlive();
     else releaseStopwatchKeepAlive();
@@ -199,17 +208,10 @@ export function App() {
     // suspended context from inside a user gesture. Request
     // keep-alive before unlock so the silent loop starts in this
     // same tap; overlay close on intro/repetitions does not.
-    if (exercise.mode === 'timer') holdStopwatchKeepAlive();
+    if (exercise.mode === 'timer' || movement) holdStopwatchKeepAlive();
     unlockStopwatchSounds();
     dispatch({ type: 'START' });
   };
-
-  // Only repetition exercises have a football screen so far: the player's own
-  // movement is what counts there, while timed holds still need the stopwatch.
-  const movement =
-    visualMode === 'futebol' && exercise.mode === 'repetitions'
-      ? footballMovements[exercise.id]
-      : undefined;
   const footballScreen =
     movement && exercise.mode === 'repetitions' ? (
       <FootballScreen

@@ -28,6 +28,8 @@ Definições → Aspeto switches between `classico` (default) and `futebol`. Foo
 - The cue percentages in `footballMovements.ts` mirror the keyframes in the SVG. Change both together.
 - Worlds are dealt once per session and an exercise sees all of them before any repeats (`src/data/worlds.ts`). Seen worlds are stored when shown, not when dealt.
 - The player ignores `prefers-reduced-motion` on purpose: he is the instruction. Everything decorative respects it.
+- `?mundo=naufragio,piratas` in the address puts those worlds behind the football exercises, in programme order, for checking them on a device.
+- Animals (`src/components/WorldVisitors.tsx`) are decoration: their sounds are skipped when the audio context is not running, and football repetition screens hold the keep-alive so that iOS leaves it running between them.
 - Drawing sources and how to add a pose or a world: `design/football/README.md`.
 
 ## Touch input is best-effort

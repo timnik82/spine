@@ -42,3 +42,17 @@ picture, because both are cropped by the same `object-fit`.
 The Raman laboratory was modelled from photographs of a real instrument. The
 graphene bands (G 1583, 2D 2678 cm⁻¹) are typical monolayer values at 532 nm,
 not a measurement.
+
+## Movement in a world
+
+- `src/components/worlds/<Name>Scene.tsx` holds what moves inside a picture. It
+  is placed in per cent of the whole picture and animates only `transform` and
+  `opacity`, because it runs on a 2016 iPad. Register it in `index.tsx` there.
+  A scene with mist of its own does not need `fog` in `worlds.ts`.
+- The layers were cut from the pictures with the scripts in `scenes/`. They are
+  a record of how it was done: the paths inside point to a scratch folder.
+- Animals that pass by are listed in `src/data/visitors.ts` and invited in
+  `worlds.ts`. They were generated on a flat green or magenta ground and cut out
+  with `cutout.py`; every one faces right. Swimmers are
+  columns of frames made with `swim_frames.py`; birds were filmed from the same
+  stills in Runway (Kling 3.0 Standard, 3 s) and cut with `flap_frames.py`. Sounds are in `public/sounds/worlds/`.
