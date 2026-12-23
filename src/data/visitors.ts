@@ -1,3 +1,5 @@
+import type { SwimStyle } from '@/lib/swimming';
+
 /** Something that crosses a world now and then, with a sound of its own. */
 export interface Visitor {
   image?: string;
@@ -9,6 +11,8 @@ export interface Visitor {
    */
   motion: 'cross' | 'drop' | 'streak' | 'heard';
   seconds: number;
+  /** Bends the picture as the animal swims; `aspect` is its width over height. */
+  swim?: { style: SwimStyle; aspect: number };
   /** Height of the path from the top of the screen, in per cent. */
   top?: number;
   /** File in public/sounds/worlds, without extension. */
@@ -24,8 +28,24 @@ const definitions = {
   braquiossauro: { size: 0, motion: 'heard', seconds: 5, sound: 'braquiossauro' },
   arara: { image: '/visitors/arara.webp', size: 24, motion: 'cross', seconds: 9, top: 25, sound: 'arara' },
   gaivota: { image: '/visitors/gaivota.webp', size: 20, motion: 'cross', seconds: 12, top: 26, sound: 'gaivotas' },
-  tubarao: { image: '/visitors/tubarao.webp', size: 44, motion: 'cross', seconds: 18, top: 26, sound: 'tubarao' },
-  baleia: { image: '/visitors/baleia.webp', size: 60, motion: 'cross', seconds: 28, top: 22, sound: 'baleia' },
+  tubarao: {
+    image: '/visitors/tubarao.webp',
+    size: 44,
+    motion: 'cross',
+    seconds: 13,
+    top: 26,
+    sound: 'tubarao',
+    swim: { style: 'shark', aspect: 900 / 310 },
+  },
+  baleia: {
+    image: '/visitors/baleia.webp',
+    size: 60,
+    motion: 'cross',
+    seconds: 24,
+    top: 22,
+    sound: 'baleia',
+    swim: { style: 'whale', aspect: 900 / 312 },
+  },
   lula: { size: 0, motion: 'heard', seconds: 5, sound: 'lula' },
   meteoro: { size: 24, motion: 'streak', seconds: 1.6, top: 9 },
 } as const satisfies Record<string, Visitor>;

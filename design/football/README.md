@@ -53,4 +53,5 @@ not a measurement.
   a record of how it was done: the paths inside point to a scratch folder.
 - Animals that pass by are listed in `src/data/visitors.ts` and invited in
   `worlds.ts`. They were generated on a flat green or magenta ground and cut out
-  with `cutout.py`; every one faces right. Sounds are in `public/sounds/worlds/`.
+  with `cutout.py`; every one faces right. Large swimmers are bent live by
+  `src/lib/swimming.ts`; the small fish are frames made with `swim_frames.py`. Sounds are in `public/sounds/worlds/`.

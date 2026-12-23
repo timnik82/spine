@@ -55,77 +55,59 @@
   height: 25.03%;
 }
 
-/* The picture's own fish. Unmoved they sit exactly where they were painted. */
-.fb-naufragio-fish--1 {
-  top: 33.94%;
-  left: 49.41%;
-  width: 9.13%;
-  height: 12.52%;
-  animation: fb-naufragio-fish-1 14s ease-in-out infinite;
+/* Shoals cross the picture and start again once they are out of it. */
+.fb-naufragio-shoal {
+  left: -19%;
+  width: 18%;
+  height: 14%;
+  animation: fb-naufragio-pass linear infinite;
 }
-.fb-naufragio-fish--2 {
-  top: 29.75%;
-  left: 58.69%;
-  width: 7.42%;
-  height: 10.03%;
-  animation: fb-naufragio-fish-2 11s ease-in-out infinite;
-}
-.fb-naufragio-fish--3 {
-  top: 22.15%;
-  left: 69.97%;
-  width: 11.57%;
-  height: 9.76%;
-  animation: fb-naufragio-fish-3 17s ease-in-out infinite;
-}
-
-@keyframes fb-naufragio-fish-1 {
-  0%, 100% { transform: translate(0, 0) rotate(0deg); }
-  22% { transform: translate(9%, -5%) rotate(-2.5deg); }
-  45% { transform: translate(14%, 2%) rotate(1.5deg); }
-  70% { transform: translate(-3%, 7%) rotate(2deg); }
-}
-@keyframes fb-naufragio-fish-2 {
-  0%, 100% { transform: translate(0, 0) rotate(0deg); }
-  30% { transform: translate(-9%, 6%) rotate(2deg); }
-  62% { transform: translate(8%, -5%) rotate(-3deg); }
-}
-@keyframes fb-naufragio-fish-3 {
-  0%, 100% { transform: translate(0, 0) rotate(0deg); }
-  28% { transform: translate(7%, -8%) rotate(-2deg); }
-  58% { transform: translate(-5%, -3%) rotate(1.5deg); }
-  80% { transform: translate(-6%, 6%) rotate(1deg); }
-}
-
-/* A small school passes in front of the hull, another one far behind. */
-.fb-naufragio-school {
-  top: 40%;
-  left: -17%;
-  width: 16%;
-  height: 9.8%;
-  animation: fb-naufragio-pass 46s linear -17s infinite;
-}
-.fb-naufragio-school--far {
-  top: 17%;
+.fb-naufragio-shoal--1 { top: 34%; animation-duration: 27s; animation-delay: -15s; }
+.fb-naufragio-shoal--2 { top: 39%; animation-duration: 32s; animation-delay: -15s; }
+.fb-naufragio-shoal--3 { top: 27%; animation-duration: 30s; animation-delay: -22s; }
+.fb-naufragio-shoal--4,
+.fb-naufragio-shoal--5 {
   left: 101%;
-  width: 8.5%;
-  height: 5.2%;
-  opacity: 0.55;
-  animation: fb-naufragio-pass-far 74s linear -26s infinite;
+  width: 11%;
+  height: 8%;
+  opacity: 0.7;
+  animation-name: fb-naufragio-pass-far;
+}
+.fb-naufragio-shoal--4 { top: 19%; animation-duration: 54s; animation-delay: -20s; }
+.fb-naufragio-shoal--5 { top: 25%; animation-duration: 61s; animation-delay: -24s; }
+
+.fb-naufragio-shoal > i {
+  position: absolute;
+  aspect-ratio: 200 / 71;
+  overflow: hidden;
 }
 
-@keyframes fb-naufragio-pass {
-  0% { transform: translate(0, 60%) rotate(-2deg); }
-  20% { transform: translate(147%, 10%) rotate(-4deg); }
-  40% { transform: translate(295%, 0) rotate(2deg); }
-  60% { transform: translate(442%, 45%) rotate(3deg); }
-  80% { transform: translate(590%, 50%) rotate(-3deg); }
-  100% { transform: translate(737%, -20%) rotate(-5deg); }
+/* One beat of the tail: a column of twelve frames. */
+.fb-naufragio-shoal img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  max-width: none;
+  animation: fb-naufragio-beat 0.7s steps(12) infinite;
 }
+
+@keyframes fb-naufragio-beat {
+  to { transform: translateY(-100%); }
+}
+@keyframes fb-naufragio-pass {
+  0% { transform: translateX(0) rotate(-1deg); }
+  25% { transform: translate(165%, -20%) rotate(-2deg); }
+  50% { transform: translate(330%, -26%) rotate(1deg); }
+  75% { transform: translate(495%, 4%) rotate(3deg); }
+  100% { transform: translate(660%, 10%) rotate(0deg); }
+}
+/* Mirrored: these swim to the left. */
 @keyframes fb-naufragio-pass-far {
-  0% { transform: translate(0, 0) scaleX(-1) rotate(0deg); }
-  35% { transform: translate(-448%, 90%) scaleX(-1) rotate(-3deg); }
-  70% { transform: translate(-896%, 20%) scaleX(-1) rotate(4deg); }
-  100% { transform: translate(-1300%, 60%) scaleX(-1) rotate(0deg); }
+  0% { transform: translateX(0) scaleX(-1) rotate(-1deg); }
+  35% { transform: translate(-355%, -30%) scaleX(-1) rotate(-1deg); }
+  70% { transform: translate(-710%, 0) scaleX(-1) rotate(2deg); }
+  100% { transform: translate(-1020%, 20%) scaleX(-1) rotate(0deg); }
 }
 
 /* Specks sink and drift; each layer fades out before it starts again. */
@@ -184,9 +166,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [class^='fb-naufragio-'] { animation: none; }
+  [class^='fb-naufragio-'],
+  .fb-naufragio-shoal img { animation: none; }
 
-  .fb-naufragio-school,
+  /* A few fish by the masts, and no others. */
+  .fb-naufragio-shoal--1 { left: 50%; }
+  .fb-naufragio-shoal:not(.fb-naufragio-shoal--1),
   .fb-naufragio-ray--2,
   .fb-naufragio-light--2 { display: none; }
 

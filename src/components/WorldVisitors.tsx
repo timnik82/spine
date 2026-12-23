@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { visitors, type VisitorId } from '@/data/visitors';
+import { SwimmingAnimal } from '@/components/SwimmingAnimal';
+import { visitors, type Visitor, type VisitorId } from '@/data/visitors';
 
 interface WorldVisitorsProps {
   /** Who comes by, in turn. */
@@ -46,7 +47,8 @@ export function WorldVisitors({ ids, running, onAppear }: WorldVisitorsProps) {
 
   if (!visit) return null;
 
-  const { image, motion, seconds, size, top } = visitors[visit.id];
+  const { image, motion, seconds, size, swim, top }: Visitor =
+    visitors[visit.id];
   return (
     <div
       className={`fb-visitor fb-visitor--${motion}`}
@@ -64,7 +66,12 @@ export function WorldVisitors({ ids, running, onAppear }: WorldVisitorsProps) {
         if (event.target === event.currentTarget) setVisit(null);
       }}
     >
-      {image && <img src={image} alt="" />}
+      {image &&
+        (swim ? (
+          <SwimmingAnimal image={image} {...swim} />
+        ) : (
+          <img src={image} alt="" />
+        ))}
     </div>
   );
 }

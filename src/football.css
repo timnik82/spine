@@ -148,6 +148,34 @@ body:has(.fb-screen)::before {
 
 .fb-visitor--cross { animation-name: fb-cross-right; }
 .fb-visitor--cross > img { animation: fb-glide 3.6s ease-in-out infinite alternate; animation-play-state: inherit; }
+.fb-swim {
+  position: relative;
+  animation: fb-cruise 9s ease-in-out infinite alternate;
+  animation-play-state: inherit;
+}
+
+.fb-swim > i {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  transform-origin: 0 50%;
+  animation: linear infinite;
+  animation-play-state: inherit;
+}
+
+.fb-swim b {
+  position: absolute;
+  inset: 0 auto 0 0;
+  overflow: hidden;
+}
+
+.fb-swim img {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  max-width: none;
+}
+
 .fb-visitor--cross[data-leftwards] { animation-name: fb-cross-left; }
 .fb-visitor--heard { animation-name: fb-wait; }
 
@@ -188,6 +216,10 @@ body:has(.fb-screen)::before {
 @keyframes fb-glide {
   from { transform: translateY(-6%) rotate(-3deg); }
   to { transform: translateY(6%) rotate(3deg); }
+}
+@keyframes fb-cruise {
+  from { transform: translateY(-5%) rotate(1.5deg); }
+  to { transform: translateY(5%) rotate(-1.5deg); }
 }
 @keyframes fb-drop {
   0% { transform: translateY(-110%); }
