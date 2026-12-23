@@ -13,6 +13,7 @@ type AudioContextConstructor = typeof AudioContext;
 
 const PRESS_VOLUME = 0.7;
 const RELEASE_VOLUME = 0.55;
+const WORLD_VOLUME = 0.5;
 
 let audioContext: AudioContext | null = null;
 let pressBuffer: AudioBuffer | null = null;
@@ -23,6 +24,9 @@ let loadPromise: Promise<void> | null = null;
 let keepAliveSource: AudioBufferSourceNode | null = null;
 let keepAliveWanted = false;
 let interruptionBound = false;
+const worldBuffers = new Map<string, AudioBuffer>();
+let worldSource: AudioBufferSourceNode | null = null;
+let worldRequest = 0;
 
 function getAudioContextConstructor(): AudioContextConstructor | null {
   if (typeof window === 'undefined') return null;
@@ -40,6 +44,8 @@ function clearGeneratedBuffers() {
   highBeepBuffer = null;
   loadPromise = null;
   keepAliveSource = null;
+  worldBuffers.clear();
+  worldSource = null;
 }
 
 function contextState(ctx: AudioContext) {
@@ -325,4 +331,50 @@ export function playCountdownBeep(kind: CountdownBeepKind) {
     startKeepAlive(ctx);
     start();
   });
+}
+
+/**
+ * Plays an animal from the football worlds. Unlike the interface sounds it is
+ * fetched on first use and may simply be skipped: nothing depends on it, and
+ * outside a gesture a suspended context cannot be woken anyway.
+ */
+export async function playWorldSound(name: string) {
+  const ctx = getContext();
+  if (!ctx || contextState(ctx) !== 'running') return;
+
+  stopWorldSound();
+  const request = worldRequest;
+  let buffer = worldBuffers.get(name) ?? null;
+  if (!buffer) {
+    buffer = await decodeSound(ctx, `worlds/${name}.mp3`);
+    if (!buffer) return;
+    worldBuffers.set(name, buffer);
+    // Paused, left or overtaken while the file was loading.
+    if (request !== worldRequest) return;
+  }
+
+  try {
+    const source = ctx.createBufferSource();
+    const gain = ctx.createGain();
+    gain.gain.value = WORLD_VOLUME;
+    source.buffer = buffer;
+    source.connect(gain);
+    gain.connect(ctx.destination);
+    source.start(0);
+    worldSource = source;
+  } catch {
+    // Ignore playback errors (closed context, etc.)
+  }
+}
+
+/** Cuts the animal short, for a pause or when the child leaves the screen. */
+export function stopWorldSound() {
+  worldRequest += 1;
+  const source = worldSource;
+  worldSource = null;
+  try {
+    source?.stop();
+  } catch {
+    // Already stopped.
+  }
 }

@@ -195,4 +195,21 @@ describe('football mode', () => {
     openSuperHomem();
     expect(shownWorld()).toBeTruthy();
   });
+
+  it('remembers that the animals were silenced', () => {
+    const first = openSuperHomem();
+    click(/começar/i);
+    const pressed = () =>
+      screen
+        .getByRole('button', { name: 'Som dos animais' })
+        .getAttribute('aria-pressed');
+    expect(pressed()).toBe('true');
+    click(/som dos animais/i);
+    expect(pressed()).toBe('false');
+
+    first.unmount();
+    openSuperHomem();
+    click(/começar/i);
+    expect(pressed()).toBe('false');
+  });
 });

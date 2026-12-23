@@ -1,3 +1,5 @@
+import type { VisitorId } from './visitors';
+
 /** The places a football-mode exercise can happen in. */
 
 export interface WorldLayer {
@@ -21,6 +23,8 @@ export interface World {
   layers?: readonly WorldLayer[];
   fog?: boolean;
   birds?: boolean;
+  /** Animals that come by, in this order. */
+  visitors?: readonly VisitorId[];
   /** Set when the picture has no foreground of its own to stand on. */
   floor?: string;
 }
@@ -39,6 +43,7 @@ export const worlds: readonly World[] = [
     ],
     fog: true,
     birds: true,
+    visitors: ['aranha', 'morcego', 'coruja', 'morcegos'],
   },
   {
     id: 'raman',
@@ -48,15 +53,60 @@ export const worlds: readonly World[] = [
     layers: [{ src: '/worlds/raman-laser.svg' }],
     floor: '/worlds/raman-chao.webp',
   },
-  { id: 'dinossauros', image: '/worlds/dinossauros.webp', focusX: 70, fog: true },
-  { id: 'selva', image: '/worlds/selva.webp', focusX: 86, fog: true },
-  { id: 'aurora', image: '/worlds/aurora.webp', focusX: 80, fog: true },
-  { id: 'piratas', image: '/worlds/piratas.webp', focusX: 76, fog: true },
-  { id: 'lua', image: '/worlds/lua.webp', focusX: 76 },
+  {
+    id: 'dinossauros',
+    image: '/worlds/dinossauros.webp',
+    focusX: 70,
+    fog: true,
+    visitors: ['braquiossauro', 'pterossauro'],
+  },
+  {
+    id: 'selva',
+    image: '/worlds/selva.webp',
+    focusX: 86,
+    fog: true,
+    visitors: ['arara'],
+  },
+  {
+    id: 'aurora',
+    image: '/worlds/aurora.webp',
+    focusX: 80,
+    fog: true,
+    visitors: ['meteoro'],
+  },
+  {
+    id: 'piratas',
+    image: '/worlds/piratas.webp',
+    focusX: 76,
+    fog: true,
+    visitors: ['gaivota'],
+  },
+  {
+    id: 'lua',
+    image: '/worlds/lua.webp',
+    focusX: 76,
+    visitors: ['meteoro'],
+  },
   { id: 'estadio', image: '/worlds/estadio.webp', focusX: 78, fog: true },
-  { id: 'naufragio', image: '/worlds/naufragio.webp', focusX: 76 },
-  { id: 'submarino', image: '/worlds/submarino.webp', focusX: 80 },
-  { id: 'lisboa', image: '/worlds/lisboa.webp', focusX: 78, fog: true },
+  {
+    id: 'naufragio',
+    image: '/worlds/naufragio.webp',
+    focusX: 76,
+    visitors: ['tubarao', 'baleia'],
+  },
+  {
+    id: 'submarino',
+    image: '/worlds/submarino.webp',
+    focusX: 80,
+    visitors: ['lula'],
+  },
+  {
+    id: 'lisboa',
+    image: '/worlds/lisboa.webp',
+    focusX: 78,
+    fog: true,
+    visitors: ['gaivota'],
+  },
 ];
 
 /** World ids each exercise has already shown, oldest first. */

@@ -1,9 +1,14 @@
+import { Volume2, VolumeX } from 'lucide-react';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { HomeButton } from '@/components/HomeButton';
 import { WorldBackdrop } from '@/components/WorldBackdrop';
+import { WorldVisitors } from '@/components/WorldVisitors';
+import { visitors, type VisitorId } from '@/data/visitors';
 import type { FootballMovement, MovementCue } from '@/data/footballMovements';
 import type { World } from '@/data/worlds';
 import { useMovementLoop } from '@/hooks/useMovementLoop';
+import { useWorldSounds } from '@/hooks/useWorldSounds';
+import { playWorldSound, stopWorldSound } from '@/lib/sounds';
 import { cn } from '@/lib/utils';
 import '@/football.css';
 
@@ -24,6 +29,8 @@ interface FootballScreenProps {
   onStart: () => void;
   onFinish: () => void;
 }
+
+const NO_VISITORS: readonly VisitorId[] = [];
 
 interface Progress extends MovementCue {
   reps: number;
@@ -57,6 +64,10 @@ export function FootballScreen({
     ...movement.cueAt(0),
   }));
   const done = active && progress.reps >= totalReps;
+  const running = !paused && !done && !(active && userPaused);
+  const { soundsOn, toggleSounds } = useWorldSounds();
+  // Nothing can be heard before the tap on "Começar" unlocks the audio.
+  const audible = active && running && soundsOn;
 
   useEffect(() => {
     onWorldShown(exerciseId, world.id);
@@ -85,14 +96,28 @@ export function FootballScreen({
 
   useMovementLoop({
     playerRef,
-    running: !paused && !done && !(active && userPaused),
+    running,
     runKey: `${exerciseId}:${active}`,
     onFrame,
   });
 
+  useEffect(() => {
+    if (audible) return stopWorldSound;
+  }, [audible]);
+
+  const onVisitor = (id: VisitorId) => {
+    const { sound } = visitors[id];
+    if (audible && sound) void playWorldSound(sound);
+  };
+
   return (
     <div className="fb-screen">
       <WorldBackdrop world={world} />
+      <WorldVisitors
+        ids={world.visitors ?? NO_VISITORS}
+        running={running}
+        onAppear={onVisitor}
+      />
 
       <main className="fb-layout">
         {active && <HomeButton onHome={onHome} color="var(--fb-ink)" />}
@@ -147,6 +172,21 @@ export function FootballScreen({
             </div>
           )}
           <div className="fb-buttons">
+            {active && (
+              <button
+                type="button"
+                className="fb-button fb-button--sound"
+                aria-pressed={soundsOn}
+                aria-label="Som dos animais"
+                onClick={toggleSounds}
+              >
+                {soundsOn ? (
+                  <Volume2 aria-hidden="true" />
+                ) : (
+                  <VolumeX aria-hidden="true" />
+                )}
+              </button>
+            )}
             <button type="button" className="fb-button" onClick={onInstructions}>
               Instruções
             </button>

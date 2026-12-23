@@ -37,6 +37,31 @@ body:has(.fb-screen)::before {
   object-fit: cover;
 }
 
+/* The rectangle an `object-fit: cover` picture of 2048 x 1526 occupies, bottom
+   edge aligned. Container units need Safari 16; viewport units stand in. */
+.fb-scenery {
+  container-type: size;
+}
+
+.fb-picture {
+  --w: max(100vw, 134.2vh);
+  --h: max(100vh, 74.52vw);
+  --free: 100vw;
+  position: absolute;
+  bottom: 0;
+  left: calc((var(--free) - var(--w)) * var(--fb-focus-x));
+  width: var(--w);
+  height: var(--h);
+}
+
+@supports (width: 1cqw) {
+  .fb-picture {
+    --w: max(100cqw, 134.2cqh);
+    --h: max(100cqh, 74.52cqw);
+    --free: 100cqw;
+  }
+}
+
 /* A picture without a foreground stops at the horizon and gets a floor. */
 .fb-world--floor .fb-scenery {
   bottom: 38%;
@@ -103,6 +128,85 @@ body:has(.fb-screen)::before {
   72% { opacity: 0.25; }
   73.4% { opacity: 0.7; }
   78%, 100% { opacity: 0; }
+}
+
+/* ---------- visitors ---------- */
+
+.fb-visitor {
+  position: absolute;
+  left: 0;
+  pointer-events: none;
+  animation: linear both;
+  will-change: transform;
+}
+
+.fb-visitor > img {
+  display: block;
+  width: 100%;
+  max-width: none;
+}
+
+.fb-visitor--cross { animation-name: fb-cross-right; }
+.fb-visitor--cross > img { animation: fb-glide 3.6s ease-in-out infinite alternate; animation-play-state: inherit; }
+.fb-visitor--cross[data-leftwards] { animation-name: fb-cross-left; }
+.fb-visitor--heard { animation-name: fb-wait; }
+
+/* Beside the player's head, where the pictures are lightest. */
+.fb-visitor--drop {
+  top: 0;
+  left: 46%;
+  animation-name: fb-drop;
+  animation-timing-function: ease-in-out;
+}
+
+.fb-visitor--drop::before {
+  content: '';
+  position: absolute;
+  bottom: 70%;
+  left: 50%;
+  width: 1px;
+  height: 100vh;
+  background: #dfe8f5bb;
+}
+
+.fb-visitor--streak {
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, #fff);
+  animation-name: fb-streak;
+  animation-timing-function: ease-in;
+}
+
+@keyframes fb-cross-right {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(105vw); }
+}
+@keyframes fb-cross-left {
+  from { transform: translateX(105vw) scaleX(-1); }
+  to { transform: translateX(-110%) scaleX(-1); }
+}
+@keyframes fb-glide {
+  from { transform: translateY(-6%) rotate(-3deg); }
+  to { transform: translateY(6%) rotate(3deg); }
+}
+@keyframes fb-drop {
+  0% { transform: translateY(-110%); }
+  30%, 50% { transform: translateY(22vh); }
+  40% { transform: translateY(19vh); }
+  62% { transform: translateY(21vh); }
+  100% { transform: translateY(-110%); }
+}
+@keyframes fb-streak {
+  0% { transform: translate(35vw, 0) rotate(23deg); opacity: 0; }
+  40% { opacity: 1; }
+  100% { transform: translate(80vw, 19vw) rotate(23deg); opacity: 0; }
+}
+@keyframes fb-wait { to { opacity: 1; } }
+
+@media (orientation: portrait) {
+  /* The numbers and the cue take the top fifth of an upright screen. */
+  .fb-visitor--cross { margin-top: 7vh; }
+  .fb-visitor--drop { left: 4%; margin-top: 6vh; }
 }
 
 /* ---------- layout ---------- */
@@ -217,6 +321,14 @@ body:has(.fb-screen)::before {
   touch-action: manipulation;
 }
 
+.fb-button--sound {
+  display: grid;
+  flex: none;
+  width: 60px;
+  padding: 0;
+  place-items: center;
+}
+
 .fb-button--primary {
   background: var(--fb-gold);
 }
@@ -245,7 +357,7 @@ body:has(.fb-screen)::before {
   .fb-balls { width: 100%; justify-content: space-between; }
   .fb-balls > svg { width: 11%; }
   .fb-buttons { width: 100%; margin: 0; }
-  .fb-button { flex: 1; }
+  .fb-button:not(.fb-button--sound) { flex: 1; }
 }
 
 @media (max-width: 480px) {
@@ -256,7 +368,8 @@ body:has(.fb-screen)::before {
     top: calc(3.75rem + env(safe-area-inset-top, 0px));
   }
   .fb-buttons { gap: 8px; }
-  .fb-button { padding: 0 6px; font-size: 18px; }
+  .fb-button { padding: 0 4px; font-size: 16px; }
+  .fb-button--sound { width: 48px; }
 }
 
 /* ---------- celebration ---------- */
@@ -291,6 +404,7 @@ body:has(.fb-screen)::before {
   }
 
   .fb-birds,
+  .fb-visitor,
   .fb-confetti {
     display: none;
   }

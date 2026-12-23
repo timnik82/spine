@@ -1,9 +1,13 @@
+import type { CSSProperties } from 'react';
 import { cn } from '@/lib/utils';
 import type { World } from '@/data/worlds';
+import { worldScenes } from '@/components/worlds';
 
 /** The scenery behind the football player. Purely decorative. */
 export function WorldBackdrop({ world }: { world: World }) {
   const crop = { objectPosition: `${world.focusX}% ${world.focusY ?? 100}%` };
+
+  const Scene = worldScenes[world.id];
 
   return (
     <div
@@ -22,6 +26,16 @@ export function WorldBackdrop({ world }: { world: World }) {
             style={crop}
           />
         ))}
+        {Scene && (
+          // The same box the cropped picture fills, so that a scene can place
+          // things in per cent of the picture.
+          <div
+            className="fb-picture"
+            style={{ '--fb-focus-x': world.focusX / 100 } as CSSProperties}
+          >
+            <Scene />
+          </div>
+        )}
         {world.fog && (
           <>
             <i className="fb-fog" />

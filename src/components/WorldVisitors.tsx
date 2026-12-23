@@ -1,0 +1,70 @@
+import { useEffect, useRef, useState } from 'react';
+import { visitors, type VisitorId } from '@/data/visitors';
+
+interface WorldVisitorsProps {
+  /** Who comes by, in turn. */
+  ids: readonly VisitorId[];
+  /** Freezes whoever is on screen and stops others from coming. */
+  running: boolean;
+  onAppear: (id: VisitorId) => void;
+}
+
+const FIRST_VISIT_MS = 4_000;
+const SHORTEST_GAP_MS = 5_000;
+const LONGEST_GAP_MS = 10_000;
+
+/**
+ * Sends the world's visitors past one at a time. They pass behind the player
+ * and are never needed to follow the exercise.
+ */
+export function WorldVisitors({ ids, running, onAppear }: WorldVisitorsProps) {
+  const [visit, setVisit] = useState<{
+    id: VisitorId;
+    leftwards: boolean;
+  } | null>(null);
+  const turnRef = useRef(0);
+  const onAppearRef = useRef(onAppear);
+  useEffect(() => {
+    onAppearRef.current = onAppear;
+  });
+
+  useEffect(() => {
+    if (!running || visit || ids.length === 0) return;
+
+    const gap =
+      turnRef.current === 0
+        ? FIRST_VISIT_MS
+        : SHORTEST_GAP_MS + Math.random() * (LONGEST_GAP_MS - SHORTEST_GAP_MS);
+    const timer = setTimeout(() => {
+      const id = ids[turnRef.current % ids.length];
+      turnRef.current += 1;
+      setVisit({ id, leftwards: Math.random() < 0.5 });
+      onAppearRef.current(id);
+    }, gap);
+    return () => clearTimeout(timer);
+  }, [ids, running, visit]);
+
+  if (!visit) return null;
+
+  const { image, motion, seconds, size, top } = visitors[visit.id];
+  return (
+    <div
+      className={`fb-visitor fb-visitor--${motion}`}
+      data-visitor={visit.id}
+      data-leftwards={visit.leftwards || undefined}
+      aria-hidden="true"
+      style={{
+        width: `${size}vmin`,
+        top: top === undefined ? undefined : `${top}%`,
+        animationDuration: `${seconds}s`,
+        animationPlayState: running ? 'running' : 'paused',
+      }}
+      // The picture inside may animate too; only the journey ends the visit.
+      onAnimationEnd={(event) => {
+        if (event.target === event.currentTarget) setVisit(null);
+      }}
+    >
+      {image && <img src={image} alt="" />}
+    </div>
+  );
+}
