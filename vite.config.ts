@@ -62,9 +62,7 @@ self.addEventListener('message', (event) => {
               org: sentryOrg,
               project: sentryProject,
               authToken: sentryAuthToken,
-              sourcemaps: {
-                filesToDeleteAfterUpload: ["./dist/**/*.map"],
-              },
+              sourcemaps: { delete: true },
             }),
           ]
         : []),
