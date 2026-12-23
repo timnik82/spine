@@ -204,8 +204,7 @@ body:has(.fb-screen)::before {
 @keyframes fb-wait { to { opacity: 1; } }
 
 @media (orientation: portrait) {
-  /* The numbers and the cue take the top fifth of an upright screen. */
-  .fb-visitor--cross { margin-top: 7vh; }
+  /* Below the big number. */
   .fb-visitor--drop { left: 4%; margin-top: 6vh; }
 }
 

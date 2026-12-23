@@ -16,16 +16,16 @@ export interface Visitor {
 }
 
 const definitions = {
-  morcego: { image: '/visitors/morcego.svg', size: 28, motion: 'cross', seconds: 9, top: 20, sound: 'morcego' },
-  morcegos: { image: '/visitors/morcegos.svg', size: 34, motion: 'cross', seconds: 15, top: 16, sound: 'morcegos' },
+  morcego: { image: '/visitors/morcego.svg', size: 28, motion: 'cross', seconds: 9, top: 25, sound: 'morcego' },
+  morcegos: { image: '/visitors/morcegos.svg', size: 34, motion: 'cross', seconds: 15, top: 22, sound: 'morcegos' },
   aranha: { image: '/visitors/aranha.svg', size: 13, motion: 'drop', seconds: 12, sound: 'aranha' },
-  coruja: { image: '/visitors/coruja.webp', size: 26, motion: 'cross', seconds: 11, top: 17, sound: 'coruja' },
-  pterossauro: { image: '/visitors/pterossauro.webp', size: 30, motion: 'cross', seconds: 12, top: 16, sound: 'pterossauro' },
+  coruja: { image: '/visitors/coruja.webp', size: 26, motion: 'cross', seconds: 11, top: 23, sound: 'coruja' },
+  pterossauro: { image: '/visitors/pterossauro.webp', size: 30, motion: 'cross', seconds: 12, top: 24, sound: 'pterossauro' },
   braquiossauro: { size: 0, motion: 'heard', seconds: 5, sound: 'braquiossauro' },
-  arara: { image: '/visitors/arara.webp', size: 24, motion: 'cross', seconds: 9, top: 20, sound: 'arara' },
-  gaivota: { image: '/visitors/gaivota.webp', size: 20, motion: 'cross', seconds: 12, top: 18, sound: 'gaivotas' },
-  tubarao: { image: '/visitors/tubarao.webp', size: 44, motion: 'cross', seconds: 18, top: 24, sound: 'tubarao' },
-  baleia: { image: '/visitors/baleia.webp', size: 60, motion: 'cross', seconds: 28, top: 14, sound: 'baleia' },
+  arara: { image: '/visitors/arara.webp', size: 24, motion: 'cross', seconds: 9, top: 25, sound: 'arara' },
+  gaivota: { image: '/visitors/gaivota.webp', size: 20, motion: 'cross', seconds: 12, top: 26, sound: 'gaivotas' },
+  tubarao: { image: '/visitors/tubarao.webp', size: 44, motion: 'cross', seconds: 18, top: 26, sound: 'tubarao' },
+  baleia: { image: '/visitors/baleia.webp', size: 60, motion: 'cross', seconds: 28, top: 22, sound: 'baleia' },
   lula: { size: 0, motion: 'heard', seconds: 5, sound: 'lula' },
   meteoro: { size: 24, motion: 'streak', seconds: 1.6, top: 9 },
 } as const satisfies Record<string, Visitor>;

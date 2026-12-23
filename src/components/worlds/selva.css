@@ -1,0 +1,221 @@
+/* Selva: everything is placed in per cent of the 2048 x 1526 picture. */
+
+.fb-selva-ray,
+.fb-selva-bank,
+.fb-selva-fall,
+.fb-selva-mist,
+.fb-selva-vine,
+.fb-selva-dust,
+.fb-selva-leaf {
+  position: absolute;
+  max-width: none;
+}
+
+/* ---------- waterfall ---------- */
+
+.fb-selva-bank {
+  top: 11.4%;
+  left: 55.42%;
+  width: 20.56%;
+  height: 53.08%;
+}
+
+/* A sheet tilted towards the viewer: it widens and speeds up on the way down,
+   which is what the fall in the picture does. */
+.fb-selva-fall {
+  top: 17.5%;
+  left: 66.15%;
+  width: 7.7%;
+  height: 50.27%;
+  overflow: hidden;
+  transform: skewX(-11.18deg) perspective(calc(var(--h) * 0.9475))
+    rotateX(60deg);
+  transform-origin: 50% 0;
+}
+
+/* Two periods tall, so half its height is a seamless step. */
+.fb-selva-fall > img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  max-width: none;
+  height: 200%;
+  opacity: 0.8;
+  animation: fb-selva-fall 3.1s linear infinite;
+}
+
+.fb-selva-fall > img + img {
+  opacity: 0.62;
+  animation-duration: 4.3s;
+}
+
+/* ---------- mist at its foot ---------- */
+
+.fb-selva-mist {
+  top: 53%;
+  left: 55%;
+  width: 17%;
+  height: 13%;
+  opacity: 0.4;
+  animation: fb-selva-mist 9s linear infinite;
+}
+
+.fb-selva-mist + .fb-selva-mist {
+  left: 60%;
+  animation-delay: -3s;
+}
+
+.fb-selva-mist + .fb-selva-mist + .fb-selva-mist {
+  left: 51%;
+  animation-delay: -6s;
+}
+
+/* ---------- vine ---------- */
+
+.fb-selva-vine {
+  top: 11.6%;
+  left: 68.6%;
+  width: 2.98%;
+  height: 35.91%;
+  transform-origin: 50% 2%;
+  animation: fb-selva-sway 7s ease-in-out infinite alternate;
+}
+
+/* ---------- light ---------- */
+
+.fb-selva-ray {
+  top: 14%;
+  left: 36%;
+  width: 27%;
+  height: 32%;
+  transform-origin: 0 0;
+  opacity: 0.3;
+  animation: fb-selva-ray 11s ease-in-out infinite alternate;
+}
+
+.fb-selva-ray > img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+}
+
+.fb-selva-ray--2 {
+  animation-duration: 14s;
+  animation-delay: -14s;
+}
+
+.fb-selva-ray--2 > img {
+  transform: rotate(9deg) scale(0.92);
+  transform-origin: 0 0;
+}
+
+.fb-selva-dust {
+  animation: fb-selva-dust 13s ease-in-out infinite;
+}
+
+.fb-selva-dust--1 {
+  top: 34%;
+  left: 73%;
+  width: 20%;
+  height: 27%;
+  background:
+    radial-gradient(circle at 19% 56%, #f6ffd0, #dff09a88 0.18vmin, #dff09a00 0.44vmin),
+    radial-gradient(circle at 17% 14%, #f6ffd0, #dff09a88 0.22vmin, #dff09a00 0.54vmin),
+    radial-gradient(circle at 76% 43%, #f6ffd0, #dff09a88 0.14vmin, #dff09a00 0.36vmin),
+    radial-gradient(circle at 13% 34%, #f6ffd0, #dff09a88 0.27vmin, #dff09a00 0.67vmin),
+    radial-gradient(circle at 52% 41%, #f6ffd0, #dff09a88 0.22vmin, #dff09a00 0.56vmin),
+    radial-gradient(circle at 19% 39%, #f6ffd0, #dff09a88 0.26vmin, #dff09a00 0.66vmin),
+    radial-gradient(circle at 9% 88%, #f6ffd0, #dff09a88 0.18vmin, #dff09a00 0.44vmin),
+    radial-gradient(circle at 40% 30%, #f6ffd0, #dff09a88 0.27vmin, #dff09a00 0.67vmin),
+    radial-gradient(circle at 43% 86%, #f6ffd0, #dff09a88 0.17vmin, #dff09a00 0.42vmin);
+}
+
+.fb-selva-dust--2 {
+  top: 24%;
+  left: 40%;
+  width: 20%;
+  height: 27%;
+  background:
+    radial-gradient(circle at 53% 17%, #f6ffd0, #dff09a88 0.22vmin, #dff09a00 0.56vmin),
+    radial-gradient(circle at 49% 91%, #f6ffd0, #dff09a88 0.22vmin, #dff09a00 0.55vmin),
+    radial-gradient(circle at 37% 28%, #f6ffd0, #dff09a88 0.17vmin, #dff09a00 0.42vmin),
+    radial-gradient(circle at 41% 17%, #f6ffd0, #dff09a88 0.15vmin, #dff09a00 0.37vmin),
+    radial-gradient(circle at 76% 44%, #f6ffd0, #dff09a88 0.23vmin, #dff09a00 0.58vmin),
+    radial-gradient(circle at 43% 79%, #f6ffd0, #dff09a88 0.12vmin, #dff09a00 0.3vmin),
+    radial-gradient(circle at 45% 71%, #f6ffd0, #dff09a88 0.20vmin, #dff09a00 0.51vmin),
+    radial-gradient(circle at 60% 82%, #f6ffd0, #dff09a88 0.14vmin, #dff09a00 0.36vmin),
+    radial-gradient(circle at 63% 26%, #f6ffd0, #dff09a88 0.16vmin, #dff09a00 0.39vmin),
+    radial-gradient(circle at 39% 11%, #f6ffd0, #dff09a88 0.15vmin, #dff09a00 0.37vmin);
+  animation-delay: -6.5s;
+}
+
+/* ---------- leaves ---------- */
+
+.fb-selva-leaf {
+  top: 12%;
+  left: 63%;
+  width: 0.85%;
+  opacity: 0;
+  animation: fb-selva-leaf 15s linear infinite;
+}
+
+.fb-selva-leaf + .fb-selva-leaf {
+  left: 80%;
+  width: 0.7%;
+  animation-delay: -5.5s;
+}
+
+.fb-selva-leaf + .fb-selva-leaf + .fb-selva-leaf {
+  left: 47%;
+  width: 0.75%;
+  animation-delay: -10.5s;
+}
+
+@keyframes fb-selva-fall {
+  from { transform: translateY(-50%); }
+  to { transform: translateY(0); }
+}
+@keyframes fb-selva-mist {
+  0% { transform: translate(8%, 22%) scale(0.75); opacity: 0; }
+  30% { opacity: 0.62; }
+  60% { opacity: 0.42; }
+  100% { transform: translate(-22%, -34%) scale(1.35); opacity: 0; }
+}
+@keyframes fb-selva-sway {
+  from { transform: rotate(-1.1deg) skewX(-0.5deg); }
+  to { transform: rotate(1.3deg) skewX(0.7deg); }
+}
+@keyframes fb-selva-ray {
+  from { transform: rotate(-3deg); opacity: 0.1; }
+  to { transform: rotate(4deg); opacity: 0.6; }
+}
+@keyframes fb-selva-dust {
+  0%, 100% { transform: translate(0, 5%); opacity: 0; }
+  30% { opacity: 0.9; }
+  45% { opacity: 0.45; }
+  65% { opacity: 1; }
+  99% { transform: translate(5%, -9%); opacity: 0; }
+}
+/* Down in slow swings, each turning the leaf the other way. */
+@keyframes fb-selva-leaf {
+  0% { transform: translate(0, 0) rotate(20deg); opacity: 0; animation-timing-function: ease-in-out; }
+  4% { opacity: 1; }
+  18% { transform: translate(260%, 380%) rotate(75deg) rotateY(50deg); animation-timing-function: ease-in-out; }
+  36% { transform: translate(-60%, 850%) rotate(5deg) rotateY(-30deg); animation-timing-function: ease-in-out; }
+  54% { transform: translate(300%, 1330%) rotate(95deg) rotateY(60deg); animation-timing-function: ease-in-out; }
+  70% { transform: translate(40%, 1800%) rotate(30deg) rotateY(-20deg); opacity: 1; animation-timing-function: ease-in-out; }
+  80%, 100% { transform: translate(200%, 2150%) rotate(85deg) rotateY(55deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fb-selva-fall > img,
+  .fb-selva-mist,
+  .fb-selva-vine,
+  .fb-selva-ray,
+  .fb-selva-dust,
+  .fb-selva-leaf {
+    animation: none;
+  }
+}

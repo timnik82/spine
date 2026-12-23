@@ -1,0 +1,197 @@
+/* The sunken ship. Everything is placed in per cent of the picture. */
+
+[class^='fb-naufragio-'] {
+  position: absolute;
+  max-width: none;
+}
+
+/* Sun rays swing around the point where the light enters the water. */
+.fb-naufragio-ray {
+  top: -4%;
+  left: -2%;
+  width: 66%;
+  height: 64%;
+  transform-origin: 27% -10%;
+}
+.fb-naufragio-ray--1 { animation: fb-naufragio-ray-1 13s ease-in-out infinite; }
+.fb-naufragio-ray--2 { animation: fb-naufragio-ray-2 17s ease-in-out infinite; }
+
+@keyframes fb-naufragio-ray-1 {
+  0%, 100% { opacity: 0.85; transform: rotate(-3deg); }
+  30% { opacity: 0.25; }
+  50% { opacity: 0.7; transform: rotate(3.5deg); }
+  75% { opacity: 0.3; }
+}
+@keyframes fb-naufragio-ray-2 {
+  0%, 100% { opacity: 0.15; transform: rotate(4deg); }
+  25% { opacity: 0.8; }
+  50% { opacity: 0.35; transform: rotate(-3deg); }
+  72% { opacity: 0.9; }
+}
+
+/* Light on the sand: two nets that slide past and take over from each other. */
+.fb-naufragio-light {
+  top: 49.5%;
+  left: 0;
+  width: 100%;
+  height: 30.5%;
+}
+.fb-naufragio-light--1 { animation: fb-naufragio-light-1 7s ease-in-out infinite; }
+.fb-naufragio-light--2 { animation: fb-naufragio-light-2 9s ease-in-out infinite; }
+
+@keyframes fb-naufragio-light-1 {
+  0%, 100% { opacity: 0.8; transform: translate(-0.8%, 0); }
+  50% { opacity: 0.12; transform: translate(0.9%, 1.2%); }
+}
+@keyframes fb-naufragio-light-2 {
+  0%, 100% { opacity: 0.15; transform: translate(0.9%, 0.8%); }
+  50% { opacity: 0.8; transform: translate(-0.9%, 0); }
+}
+
+.fb-naufragio-water {
+  top: 21.82%;
+  left: 49.17%;
+  width: 32.76%;
+  height: 25.03%;
+}
+
+/* The picture's own fish. Unmoved they sit exactly where they were painted. */
+.fb-naufragio-fish--1 {
+  top: 33.94%;
+  left: 49.41%;
+  width: 9.13%;
+  height: 12.52%;
+  animation: fb-naufragio-fish-1 14s ease-in-out infinite;
+}
+.fb-naufragio-fish--2 {
+  top: 29.75%;
+  left: 58.69%;
+  width: 7.42%;
+  height: 10.03%;
+  animation: fb-naufragio-fish-2 11s ease-in-out infinite;
+}
+.fb-naufragio-fish--3 {
+  top: 22.15%;
+  left: 69.97%;
+  width: 11.57%;
+  height: 9.76%;
+  animation: fb-naufragio-fish-3 17s ease-in-out infinite;
+}
+
+@keyframes fb-naufragio-fish-1 {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  22% { transform: translate(9%, -5%) rotate(-2.5deg); }
+  45% { transform: translate(14%, 2%) rotate(1.5deg); }
+  70% { transform: translate(-3%, 7%) rotate(2deg); }
+}
+@keyframes fb-naufragio-fish-2 {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  30% { transform: translate(-9%, 6%) rotate(2deg); }
+  62% { transform: translate(8%, -5%) rotate(-3deg); }
+}
+@keyframes fb-naufragio-fish-3 {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  28% { transform: translate(7%, -8%) rotate(-2deg); }
+  58% { transform: translate(-5%, -3%) rotate(1.5deg); }
+  80% { transform: translate(-6%, 6%) rotate(1deg); }
+}
+
+/* A small school passes in front of the hull, another one far behind. */
+.fb-naufragio-school {
+  top: 40%;
+  left: -17%;
+  width: 16%;
+  height: 9.8%;
+  animation: fb-naufragio-pass 46s linear -17s infinite;
+}
+.fb-naufragio-school--far {
+  top: 17%;
+  left: 101%;
+  width: 8.5%;
+  height: 5.2%;
+  opacity: 0.55;
+  animation: fb-naufragio-pass-far 74s linear -26s infinite;
+}
+
+@keyframes fb-naufragio-pass {
+  0% { transform: translate(0, 60%) rotate(-2deg); }
+  20% { transform: translate(147%, 10%) rotate(-4deg); }
+  40% { transform: translate(295%, 0) rotate(2deg); }
+  60% { transform: translate(442%, 45%) rotate(3deg); }
+  80% { transform: translate(590%, 50%) rotate(-3deg); }
+  100% { transform: translate(737%, -20%) rotate(-5deg); }
+}
+@keyframes fb-naufragio-pass-far {
+  0% { transform: translate(0, 0) scaleX(-1) rotate(0deg); }
+  35% { transform: translate(-448%, 90%) scaleX(-1) rotate(-3deg); }
+  70% { transform: translate(-896%, 20%) scaleX(-1) rotate(4deg); }
+  100% { transform: translate(-1300%, 60%) scaleX(-1) rotate(0deg); }
+}
+
+/* Specks sink and drift; each layer fades out before it starts again. */
+.fb-naufragio-specks {
+  top: 6%;
+  left: 32%;
+  width: 60%;
+  height: 54%;
+  animation: fb-naufragio-specks 24s linear infinite;
+}
+.fb-naufragio-specks--2 {
+  left: 12%;
+  animation-delay: -12s;
+}
+
+@keyframes fb-naufragio-specks {
+  0% { opacity: 0; transform: translate(-3%, -4%); }
+  50% { opacity: 0.9; transform: translate(1%, 2%); }
+  100% { opacity: 0; transform: translate(2%, 9%); }
+}
+
+/* Bubbles escape from the wreck. */
+.fb-naufragio-bubbles {
+  opacity: 0;
+}
+.fb-naufragio-bubbles--1 {
+  top: 34%;
+  left: 62.5%;
+  width: 4.2%;
+  height: 16.3%;
+  animation: fb-naufragio-rise 9s linear infinite;
+}
+.fb-naufragio-bubbles--2 {
+  top: 26%;
+  left: 80%;
+  width: 3.4%;
+  height: 14.4%;
+  animation: fb-naufragio-rise 11s linear -4s infinite;
+}
+.fb-naufragio-bubbles--3 {
+  top: 33%;
+  left: 71.5%;
+  width: 3%;
+  height: 11.6%;
+  animation: fb-naufragio-rise 10s linear -7s infinite;
+}
+
+@keyframes fb-naufragio-rise {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.8); }
+  12% { opacity: 0.95; }
+  25% { transform: translate(14%, -46%) scale(0.86); }
+  50% { transform: translate(-6%, -96%) scale(0.92); }
+  72% { opacity: 0.85; }
+  75% { transform: translate(16%, -148%) scale(0.98); }
+  100% { opacity: 0; transform: translate(4%, -205%) scale(1.05); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class^='fb-naufragio-'] { animation: none; }
+
+  .fb-naufragio-school,
+  .fb-naufragio-ray--2,
+  .fb-naufragio-light--2 { display: none; }
+
+  .fb-naufragio-ray--1,
+  .fb-naufragio-light--1 { opacity: 0.4; }
+
+  .fb-naufragio-specks--2 { display: none; }
+}

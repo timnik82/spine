@@ -57,28 +57,24 @@ export const worlds: readonly World[] = [
     id: 'dinossauros',
     image: '/worlds/dinossauros.webp',
     focusX: 70,
-    fog: true,
     visitors: ['braquiossauro', 'pterossauro'],
   },
   {
     id: 'selva',
     image: '/worlds/selva.webp',
     focusX: 86,
-    fog: true,
     visitors: ['arara'],
   },
   {
     id: 'aurora',
     image: '/worlds/aurora.webp',
     focusX: 80,
-    fog: true,
     visitors: ['meteoro'],
   },
   {
     id: 'piratas',
     image: '/worlds/piratas.webp',
     focusX: 76,
-    fog: true,
     visitors: ['gaivota'],
   },
   {
@@ -87,7 +83,7 @@ export const worlds: readonly World[] = [
     focusX: 76,
     visitors: ['meteoro'],
   },
-  { id: 'estadio', image: '/worlds/estadio.webp', focusX: 78, fog: true },
+  { id: 'estadio', image: '/worlds/estadio.webp', focusX: 78 },
   {
     id: 'naufragio',
     image: '/worlds/naufragio.webp',
@@ -104,7 +100,6 @@ export const worlds: readonly World[] = [
     id: 'lisboa',
     image: '/worlds/lisboa.webp',
     focusX: 78,
-    fog: true,
     visitors: ['gaivota'],
   },
 ];

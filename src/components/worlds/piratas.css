@@ -1,0 +1,187 @@
+/* Piratas: everything is placed in per cent of the 2048 x 1526 picture. */
+
+.fb-piratas-cloud,
+.fb-piratas-haze,
+.fb-piratas-lamps,
+.fb-piratas-ship,
+.fb-piratas-lantern,
+.fb-piratas-cabin,
+.fb-piratas-glitter,
+.fb-piratas-wave {
+  position: absolute;
+  max-width: none;
+}
+
+/* ---------- sky ---------- */
+
+/* The clouds of the picture, drifting. Two copies half a turn apart: the upper
+   one fades in over the lower, so each starts again while it cannot be seen. */
+.fb-piratas-cloud {
+  top: 16.97%;
+  left: -4.98%;
+  width: 39.06%;
+  height: 38.53%;
+  animation: fb-piratas-cloud 44s linear infinite;
+}
+
+.fb-piratas-cloud + .fb-piratas-cloud {
+  animation:
+    fb-piratas-cloud 44s linear -22s infinite,
+    fb-piratas-swap 44s ease-in-out -22s infinite;
+}
+
+.fb-piratas-haze {
+  top: 44%;
+  left: 32%;
+  width: 36%;
+  height: 15%;
+  opacity: 0.12;
+  animation: fb-piratas-haze 26s linear infinite;
+}
+
+.fb-piratas-haze + .fb-piratas-haze {
+  animation-delay: -13s;
+}
+
+/* ---------- ship ---------- */
+
+.fb-piratas-ship {
+  top: 9.9%;
+  left: 53.37%;
+  width: 33.01%;
+  height: 48.89%;
+  transform-origin: 53.1% 98.6%;
+  animation: fb-piratas-ship 6.5s ease-in-out infinite alternate;
+}
+
+.fb-piratas-ship > img {
+  position: absolute;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+}
+
+.fb-piratas-lantern {
+  width: 17%;
+  aspect-ratio: 1;
+  margin: -8.5% 0 0 -8.5%;
+  background: radial-gradient(closest-side, #ffe9a8 0, #ffb545b0 14%, #ff942a3c 36%, #ff8a1e00);
+  opacity: 0.45;
+  animation: fb-piratas-flicker 5.3s linear infinite;
+}
+
+.fb-piratas-lantern--1 { top: 65.9%; left: 81.9%; }
+.fb-piratas-lantern--2 { top: 64.2%; left: 88.3%; animation-duration: 6.7s; animation-delay: -2.9s; }
+.fb-piratas-lantern--3 { top: 66.3%; left: 93.6%; animation-duration: 4.9s; animation-delay: -1.7s; }
+
+.fb-piratas-cabin {
+  top: 76.6%;
+  left: 72.7%;
+  width: 24%;
+  height: 10%;
+  background: radial-gradient(closest-side, #ffb04a70, #ff942a28 50%, #ff8a1e00);
+  opacity: 0.4;
+  animation: fb-piratas-flicker 8.3s linear -4s infinite;
+}
+
+/* ---------- lamps on land ---------- */
+
+/* Two on the pier, two on the shore behind the ship. */
+.fb-piratas-lamps {
+  top: 51.4%;
+  left: 46.6%;
+  width: 43.6%;
+  height: 6%;
+  background:
+    radial-gradient(circle at 7.0% 51%, #ffe2a0, #ffb0457a 0.35vmin, #ff942a2e 1.4vmin, #ff8a1e00 2.6vmin),
+    radial-gradient(circle at 19.9% 51%, #ffe2a0, #ffb0457a 0.35vmin, #ff942a2e 1.4vmin, #ff8a1e00 2.6vmin),
+    radial-gradient(circle at 85.4% 51%, #ffe2a0, #ffb0457a 0.35vmin, #ff942a2e 1.4vmin, #ff8a1e00 2.6vmin),
+    radial-gradient(circle at 93.1% 51%, #ffe2a0, #ffb0457a 0.35vmin, #ff942a2e 1.4vmin, #ff8a1e00 2.6vmin);
+  opacity: 0.6;
+  animation: fb-piratas-flicker 7.1s linear -3s infinite;
+}
+
+/* ---------- sea ---------- */
+
+.fb-piratas-glitter {
+  top: 57.8%;
+  left: 33%;
+  width: 67%;
+  height: 4.6%;
+  opacity: 0.35;
+  animation: fb-piratas-glitter 2.2s ease-in-out infinite alternate;
+}
+
+.fb-piratas-glitter + .fb-piratas-glitter {
+  animation-duration: 2.9s;
+  animation-delay: -2.9s;
+}
+
+.fb-piratas-wave {
+  top: 60.6%;
+  left: 40%;
+  width: 62%;
+  height: 2.4%;
+  opacity: 0.35;
+  animation: fb-piratas-wave 10s ease-in-out infinite;
+}
+
+.fb-piratas-wave + .fb-piratas-wave {
+  left: 30%;
+  animation-delay: -5s;
+}
+
+/* The dip hides the restart where the upper copy's soft edge lets it through. */
+@keyframes fb-piratas-cloud {
+  0% { transform: translateX(-5.5%); opacity: 0; }
+  15%, 85% { opacity: 1; }
+  100% { transform: translateX(5.5%); opacity: 0; }
+}
+@keyframes fb-piratas-swap {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+@keyframes fb-piratas-haze {
+  0% { transform: translateX(-20%) scale(0.9); opacity: 0; }
+  35%, 65% { opacity: 0.32; }
+  100% { transform: translateX(34%) scale(1.15); opacity: 0; }
+}
+@keyframes fb-piratas-ship {
+  from { transform: translateY(0.15%) rotate(-0.55deg); }
+  to { transform: translateY(-0.15%) rotate(0.55deg); }
+}
+/* A flame in a draught: uneven, never dark, never a flash. */
+@keyframes fb-piratas-flicker {
+  0%, 100% { opacity: 0.45; }
+  13% { opacity: 0.85; }
+  24% { opacity: 0.6; }
+  38% { opacity: 1; }
+  55% { opacity: 0.35; }
+  70% { opacity: 0.75; }
+  84% { opacity: 0.55; }
+}
+@keyframes fb-piratas-glitter {
+  from { transform: translateX(-0.25%); opacity: 0.05; }
+  to { transform: translateX(0.25%); opacity: 0.9; }
+}
+/* Runs up the sand, stops, and sinks away as it draws back. */
+@keyframes fb-piratas-wave {
+  0% { transform: translateY(-55%) scaleY(0.6); opacity: 0; }
+  25% { opacity: 0.55; }
+  50% { transform: translateY(35%) scaleY(1.15); opacity: 0.6; }
+  80%, 100% { transform: translateY(-5%) scaleY(0.9); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fb-piratas-cloud,
+  .fb-piratas-cloud + .fb-piratas-cloud,
+  .fb-piratas-haze,
+  .fb-piratas-ship,
+  .fb-piratas-lantern,
+  .fb-piratas-cabin,
+  .fb-piratas-lamps,
+  .fb-piratas-glitter,
+  .fb-piratas-wave {
+    animation: none;
+  }
+}

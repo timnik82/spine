@@ -1,0 +1,228 @@
+/* The submarine salon. Everything is placed in per cent of the picture, except
+   inside the window, where it is in per cent of the glass. */
+
+[class^='fb-submarino-'] {
+  position: absolute;
+  max-width: none;
+}
+
+/* Paints an empty table top over a leftover of the picture's making. */
+.fb-submarino-table {
+  top: 40.5%;
+  left: 1.71%;
+  width: 45.12%;
+  height: 21.95%;
+}
+
+/* ---------- the window ---------- */
+
+/* The glass is a slightly tilted ellipse: the outer box tilts, the inner one
+   tilts back. */
+.fb-submarino-window {
+  top: 15.99%;
+  left: 59.34%;
+  width: 26.27%;
+  height: 39.84%;
+  overflow: hidden;
+  border-radius: 50%;
+  transform: rotate(-5.39deg);
+  isolation: isolate;
+}
+.fb-submarino-water {
+  inset: 0;
+  transform: rotate(5.39deg);
+}
+
+/* Still: the water behind the squid, so that it leaves no double. */
+.fb-submarino-behind {
+  top: 22.04%;
+  left: 0.88%;
+  width: 101.10%;
+  height: 67.44%;
+}
+
+.fb-submarino-ray {
+  top: -4%;
+  left: -10%;
+  width: 120%;
+  height: 92%;
+}
+.fb-submarino-ray--1 { animation: fb-submarino-ray-1 11s ease-in-out infinite; }
+.fb-submarino-ray--2 { animation: fb-submarino-ray-2 15s ease-in-out infinite; }
+
+@keyframes fb-submarino-ray-1 {
+  0%, 100% { opacity: 0.9; transform: translateX(-5%); }
+  50% { opacity: 0.2; transform: translateX(6%); }
+}
+@keyframes fb-submarino-ray-2 {
+  0%, 100% { opacity: 0.15; transform: translateX(5%); }
+  50% { opacity: 0.95; transform: translateX(-6%); }
+}
+
+/* The squid hangs in the water: a slow stroke forward, a longer drift back. */
+.fb-submarino-squid {
+  inset: 0;
+  transform-origin: 85% 38%;
+  animation: fb-submarino-squid 12s ease-in-out infinite;
+}
+.fb-submarino-body {
+  top: 18.57%;
+  left: 53.86%;
+  width: 55.39%;
+  height: 42.77%;
+}
+.fb-submarino-arms--1 {
+  top: 39.16%;
+  left: 2.36%;
+  width: 62.09%;
+  height: 22.36%;
+  transform-origin: 93% 48%;
+  animation: fb-submarino-arms-1 7s ease-in-out infinite;
+}
+.fb-submarino-arms--2 {
+  top: 46.54%;
+  left: 13.13%;
+  width: 52.23%;
+  height: 37.68%;
+  transform-origin: 89% 9%;
+  animation: fb-submarino-arms-2 8.5s ease-in-out infinite;
+}
+.fb-submarino-arms--3 {
+  top: 49.02%;
+  left: 33.04%;
+  width: 34.56%;
+  height: 38.83%;
+  transform-origin: 77% 3%;
+  animation: fb-submarino-arms-3 6s ease-in-out infinite;
+}
+
+@keyframes fb-submarino-squid {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  30% { transform: translate(-3%, 2.4%) rotate(-1.6deg); }
+  65% { transform: translate(1.6%, -1.8%) rotate(1.4deg); }
+}
+@keyframes fb-submarino-arms-1 {
+  0%, 100% { transform: rotate(0deg) scaleX(1); }
+  35% { transform: rotate(3.6deg) scaleX(0.97); }
+  72% { transform: rotate(-2.4deg) scaleX(1.02); }
+}
+@keyframes fb-submarino-arms-2 {
+  0%, 100% { transform: rotate(0deg) scaleX(1); }
+  40% { transform: rotate(-2.6deg) scaleX(1.02); }
+  75% { transform: rotate(2.2deg) scaleX(0.97); }
+}
+@keyframes fb-submarino-arms-3 {
+  0%, 100% { transform: rotate(0deg) scaleY(1); }
+  30% { transform: rotate(-4deg) scaleY(1.02); }
+  70% { transform: rotate(3deg) scaleY(0.97); }
+}
+
+.fb-submarino-bubbles {
+  top: 100%;
+  width: 11%;
+  height: 34%;
+  opacity: 0.85;
+}
+.fb-submarino-bubbles--1 {
+  left: 24%;
+  animation: fb-submarino-rise 10s linear infinite;
+}
+.fb-submarino-bubbles--2 {
+  left: 70%;
+  width: 7.5%;
+  height: 23%;
+  animation: fb-submarino-rise-far 14s linear -6s infinite;
+}
+
+@keyframes fb-submarino-rise {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(18%, -79%); }
+  40% { transform: translate(-10%, -158%); }
+  60% { transform: translate(20%, -237%); }
+  80% { transform: translate(-6%, -316%); }
+  100% { transform: translate(10%, -395%); }
+}
+@keyframes fb-submarino-rise-far {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-20%, -136%); }
+  50% { transform: translate(14%, -272%); }
+  75% { transform: translate(-14%, -408%); }
+  100% { transform: translate(8%, -545%); }
+}
+
+/* ---------- the room ---------- */
+
+.fb-submarino-lamp {
+  width: 17%;
+  height: 22.8%;
+  background: radial-gradient(
+    closest-side,
+    #ffd89acc,
+    #ffb0526b 18%,
+    #ff8a2b38 45%,
+    #ff7a1a00
+  );
+}
+.fb-submarino-lamp--1 {
+  top: 11.8%;
+  left: 43.4%;
+  animation: fb-submarino-lamp 6.3s ease-in-out infinite;
+}
+.fb-submarino-lamp--2 {
+  top: 8.7%;
+  left: 82.5%;
+  animation: fb-submarino-lamp 7.9s ease-in-out -3.1s infinite;
+}
+
+@keyframes fb-submarino-lamp {
+  0%, 100% { opacity: 0.55; }
+  14% { opacity: 0.85; }
+  26% { opacity: 0.4; }
+  41% { opacity: 0.75; }
+  55% { opacity: 0.6; }
+  70% { opacity: 0.95; }
+  84% { opacity: 0.3; }
+}
+
+/* Light that comes through the water and plays on the carpet and the wood. */
+.fb-submarino-glint {
+  top: 61%;
+  left: 52%;
+  width: 42%;
+  height: 27%;
+}
+.fb-submarino-glint--1 { animation: fb-submarino-glint-1 8s ease-in-out infinite; }
+.fb-submarino-glint--2 { animation: fb-submarino-glint-2 10s ease-in-out infinite; }
+.fb-submarino-glint--wall {
+  top: 8%;
+  left: 13%;
+  width: 21%;
+  height: 34%;
+  animation: fb-submarino-glint-wall 13s ease-in-out infinite;
+}
+
+@keyframes fb-submarino-glint-1 {
+  0%, 100% { opacity: 0.9; transform: translate(-1.5%, 0); }
+  50% { opacity: 0.1; transform: translate(2%, 2%); }
+}
+@keyframes fb-submarino-glint-2 {
+  0%, 100% { opacity: 0.1; transform: translate(2%, 2%); }
+  50% { opacity: 0.9; transform: translate(-2%, 0); }
+}
+@keyframes fb-submarino-glint-wall {
+  0%, 100% { opacity: 0.2; transform: translate(-5%, 3%); }
+  35% { opacity: 0.75; }
+  50% { opacity: 0.45; transform: translate(5%, -3%); }
+  75% { opacity: 0.8; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class^='fb-submarino-'] { animation: none; }
+
+  .fb-submarino-lamp,
+  .fb-submarino-glint { opacity: 0.45; }
+
+  .fb-submarino-ray,
+  .fb-submarino-glint--2,
+  .fb-submarino-bubbles { display: none; }
+}

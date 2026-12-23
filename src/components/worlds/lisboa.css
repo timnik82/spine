@@ -1,0 +1,136 @@
+/* A Lisbon street at dusk. All places are per cent of the picture. */
+
+.fb-lisboa-layer {
+  position: absolute;
+  max-width: none;
+}
+
+/* ---------- lamps ---------- */
+
+.fb-lisboa-wall { left: 73.24%; top: 3.93%; width: 26.76%; height: 55.05%; }
+.fb-lisboa-lamp { opacity: 0.7; animation: fb-lisboa-lamp 7.7s ease-in-out infinite; }
+.fb-lisboa-far {
+  left: 48.83%;
+  top: 39.32%;
+  width: 11.23%;
+  height: 15.07%;
+  opacity: 0.5;
+  animation: fb-lisboa-lamp 6.1s ease-in-out -2.4s infinite;
+}
+@keyframes fb-lisboa-lamp {
+  0%, 100% { opacity: 0.75; }
+  14% { opacity: 1; }
+  27% { opacity: 0.6; }
+  40% { opacity: 0.9; }
+  58% { opacity: 0.25; }
+  71% { opacity: 0.8; }
+  83% { opacity: 0.5; }
+}
+
+/* ---------- tram ---------- */
+
+/* This one is a shade: the cabin lamp sags now and then. */
+.fb-lisboa-cabin {
+  left: 60.55%;
+  top: 31.45%;
+  width: 10.74%;
+  height: 14.42%;
+  opacity: 0;
+  animation: fb-lisboa-breathe 4.6s ease-in-out infinite alternate;
+}
+.fb-lisboa-headlight {
+  left: 57.62%;
+  top: 36.7%;
+  width: 18.55%;
+  height: 22.94%;
+  opacity: 0.4;
+  animation: fb-lisboa-breathe 3.8s ease-in-out -1.5s infinite alternate;
+}
+@keyframes fb-lisboa-breathe {
+  0% { opacity: 0.05; }
+  45% { opacity: 0.6; }
+  60% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+/* ---------- windows ---------- */
+
+/* Somebody comes home, somebody goes to bed. */
+.fb-lisboa-window-a { left: 76.51%; top: 19.13%; width: 5.37%; height: 16.51%; opacity: 1; animation: fb-lisboa-window 31s linear -9s infinite; }
+.fb-lisboa-window-b { left: 73.58%; top: 21.89%; width: 5.37%; height: 15.86%; opacity: 0; animation: fb-lisboa-window 43s linear -39s infinite; }
+.fb-lisboa-window-c { left: 76.61%; top: 35.19%; width: 5.37%; height: 17.23%; opacity: 0.9; animation: fb-lisboa-window 37s linear -20s infinite; }
+@keyframes fb-lisboa-window {
+  0%, 12% { opacity: 0; }
+  15%, 40% { opacity: 1; }
+  44% { opacity: 0.85; }
+  50%, 64% { opacity: 1; }
+  68%, 100% { opacity: 0; }
+}
+
+/* ---------- wet stones ---------- */
+
+.fb-lisboa-stones { left: 48.83%; top: 53.74%; width: 51.17%; height: 46.26%; }
+.fb-lisboa-glint-far { left: 48.83%; top: 53.74%; width: 22.46%; height: 28.83%; }
+.fb-lisboa-glint-near { left: 76.17%; top: 65.53%; width: 23.83%; height: 34.47%; }
+
+/* Neighbouring stones take turns, as if the light ran over them. */
+.fb-lisboa-glint-1 { opacity: 0.5; animation: fb-lisboa-glint 3.4s ease-in-out infinite; }
+.fb-lisboa-glint-2 { opacity: 0.5; animation: fb-lisboa-glint 4.1s ease-in-out -2s infinite; }
+.fb-lisboa-glint-3 { opacity: 0.5; animation: fb-lisboa-glint 4.7s ease-in-out -1s infinite; }
+.fb-lisboa-glint-4 { opacity: 0.5; animation: fb-lisboa-glint 3.9s ease-in-out -3s infinite; }
+@keyframes fb-lisboa-glint {
+  0%, 100% { opacity: 0.12; }
+  30% { opacity: 1; }
+  52% { opacity: 0.5; }
+  68% { opacity: 0.85; }
+}
+
+/* ---------- air ---------- */
+
+.fb-lisboa-mist {
+  left: 40%;
+  top: 40%;
+  width: 40%;
+  height: 17%;
+  opacity: 0.3;
+  animation: fb-lisboa-mist 29s linear -8s infinite;
+}
+@keyframes fb-lisboa-mist {
+  0% { transform: translateX(-28%); opacity: 0; }
+  35% { opacity: 0.28; }
+  65% { opacity: 0.24; }
+  100% { transform: translateX(30%); opacity: 0; }
+}
+
+/* Two birds far away over the roofs, then an empty sky for a while. */
+.fb-lisboa-birds {
+  left: 57%;
+  top: 31%;
+  width: 2.7%;
+  opacity: 0;
+  animation: fb-lisboa-birds 34s linear -3s infinite;
+}
+.fb-lisboa-wings {
+  display: block;
+  width: 100%;
+  max-width: none;
+  animation: fb-lisboa-wings 3.2s ease-in-out infinite;
+}
+@keyframes fb-lisboa-birds {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 0; }
+  6% { opacity: 0.75; }
+  30% { transform: translate(-500%, -290%) rotate(4deg) scale(0.9); }
+  56% { opacity: 0.7; }
+  64%, 100% { transform: translate(-1130%, -420%) rotate(0deg) scale(0.75); opacity: 0; }
+}
+/* A few beats, then a glide. */
+@keyframes fb-lisboa-wings {
+  0%, 24%, 48%, 100% { transform: scaleY(1); }
+  12%, 36% { transform: scaleY(0.3); }
+  70% { transform: scaleY(0.85); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fb-lisboa-layer,
+  .fb-lisboa-wings { animation: none; }
+}
