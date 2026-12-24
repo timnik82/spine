@@ -53,6 +53,8 @@ not a measurement.
   A scene with mist of its own does not need `fog` in `worlds.ts`.
 - The layers were cut from the pictures with the scripts in `scenes/`. They are
   a record of how it was done: the paths inside point to a scratch folder.
+  The dinosaurs' necks are cut into joints that the browser turns: use that,
+  not a column of frames, for a slow bend, which needs too many frames.
 - Animals that pass by are listed in `src/data/visitors.ts` and invited in
   `worlds.ts`. They were generated on a flat green or magenta ground and cut out
   with `cutout.py`; every one faces right. Swimmers are

@@ -1,4 +1,36 @@
+import type { CSSProperties, ReactNode } from 'react';
+import { cabeca, pescoco, type Joint } from './dinossaurosNecks';
 import './dinossauros.css';
+
+/**
+ * A neck in short pieces, each hanging from the one before. The browser turns
+ * them, so the movement is as smooth as the screen, and every piece follows a
+ * moment later than the last.
+ */
+function Neck({ image, joints }: { image: string; joints: Joint[] }) {
+  return joints.reduceRight<ReactNode>(
+    (rest, { origin, share, clip }, index) => (
+      <i
+        className="fb-dinossauros-joint"
+        style={
+          {
+            transformOrigin: origin,
+            animationDelay: `${(index - joints.length) * 0.045}s`,
+            '--share': share,
+          } as CSSProperties
+        }
+      >
+        <img
+          src={image}
+          alt=""
+          style={{ clipPath: clip, WebkitClipPath: clip }}
+        />
+        {rest}
+      </i>
+    ),
+    null,
+  );
+}
 
 /** Smoke rises, the light turns, the water glints and the herd stirs. */
 export function DinossaurosScene() {
@@ -53,10 +85,10 @@ export function DinossaurosScene() {
         alt=""
       />
       <i className="fb-dinossauros-neck">
-        <img src="/worlds/dinossauros-pescoco.webp" alt="" />
+        <Neck image="/worlds/dinossauros-pescoco.webp" joints={pescoco} />
       </i>
       <i className="fb-dinossauros-head">
-        <img src="/worlds/dinossauros-cabeca.webp" alt="" />
+        <Neck image="/worlds/dinossauros-cabeca.webp" joints={cabeca} />
       </i>
 
       <img
