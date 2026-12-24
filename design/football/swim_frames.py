@@ -13,8 +13,8 @@ deg = np.radians
 # frames, waves along the body, reach at s (0 nose, 1 tail) in body lengths,
 # camera turned to the front, camera raised, nearer is larger, light on the turn
 KINDS = {
-    'fish': (12, .8, lambda s: .012 + .15 * s ** 2, deg(26), 0, .6, 0),
-    'shark': (24, .8, lambda s: .015 - .04 * s + .12 * s ** 2, deg(28), deg(18), .6, .8),
+    'fish': (24, .8, lambda s: .012 + .15 * s ** 2, deg(26), 0, .6, 0),
+    'shark': (40, .8, lambda s: .015 - .04 * s + .12 * s ** 2, deg(28), deg(18), .6, .8),
     'whale': (32, .7, lambda s: .012 + .1 * s ** 2, 0, deg(90), 0, .25),
 }
 src, out, kind = sys.argv[1:4]

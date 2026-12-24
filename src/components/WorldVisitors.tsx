@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { JointedAnimal } from '@/components/JointedAnimal';
 import { MovingAnimal } from '@/components/MovingAnimal';
 import { visitors, type Visitor, type VisitorId } from '@/data/visitors';
 
@@ -55,7 +56,7 @@ export function WorldVisitors({ ids, running, onAppear }: WorldVisitorsProps) {
 
   if (!visit) return null;
 
-  const { frames, image, motion, seconds, size, top }: Visitor =
+  const { frames, image, joints, motion, seconds, size, top }: Visitor =
     visitors[visit.id];
   return (
     <div
@@ -77,6 +78,8 @@ export function WorldVisitors({ ids, running, onAppear }: WorldVisitorsProps) {
       {image &&
         (frames ? (
           <MovingAnimal image={image} {...frames} />
+        ) : joints ? (
+          <JointedAnimal image={image} {...joints} />
         ) : (
           <img src={image} alt="" />
         ))}

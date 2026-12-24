@@ -1,4 +1,6 @@
+import type { JointedBody } from '@/components/JointedAnimal';
 import type { FrameLoop } from '@/components/MovingAnimal';
+import { baleia } from '@/data/baleiaJoints';
 
 /** Something that crosses a world now and then, with a sound of its own. */
 export interface Visitor {
@@ -13,6 +15,8 @@ export interface Visitor {
   seconds: number;
   /** Set when the picture is a column of frames rather than a still. */
   frames?: FrameLoop;
+  /** Set when the picture is a still that the browser bends. */
+  joints?: { beat: number; body: JointedBody };
   /** Height of the path from the top of the screen, in per cent. */
   top?: number;
   /** File in public/sounds/worlds, without extension. */
@@ -67,7 +71,7 @@ const definitions = {
     seconds: 13,
     top: 22,
     sound: 'tubarao',
-    frames: { count: 24, aspect: 600 / 271, beat: 1.7 },
+    frames: { count: 40, aspect: 600 / 271, beat: 1.7 },
   },
   baleia: {
     image: '/visitors/baleia.webp',
@@ -76,7 +80,7 @@ const definitions = {
     seconds: 22,
     top: 17,
     sound: 'baleia',
-    frames: { count: 32, aspect: 600 / 361, beat: 3.6 },
+    joints: { beat: 3.6, body: baleia },
   },
   lula: { size: 0, motion: 'heard', seconds: 5, sound: 'lula' },
   meteoro: { size: 24, motion: 'streak', seconds: 1.6, top: 9 },
