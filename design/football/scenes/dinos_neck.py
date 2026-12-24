@@ -15,7 +15,7 @@ def matte(poly,box):
   c=(slice(y0-30,y1+30),slice(x0-30,x1+30)); gc=g[c].copy(); cv2.grabCut(im[c][...,::-1].copy(),gc,None,np.zeros((1,65)),np.zeros((1,65)),6,cv2.GC_INIT_WITH_MASK)
   o=np.zeros(m.shape); o[c]=(gc==1)|(gc==3); l,n=nd.label(o); 
   if n>1: o=(l==1+np.argmax(nd.sum(o,l,range(1,n+1)))).astype(float)
-  return o
+  return (cv2.GaussianBlur(o,(0,0),2.2)>.5).astype(float)  # no jags from grabCut
 def clean(mask):
   k=cv2.dilate(mask.astype('uint8'),np.ones((19,19),"uint8"))>0
   o=im.astype(float).copy(); idx=nd.distance_transform_edt(k,return_distances=False,return_indices=True); o=o[idx[0],idx[1]]
@@ -24,48 +24,55 @@ def clean(mask):
     for _ in range(12): f=np.where(kk[...,None],cv2.GaussianBlur(f,(0,0),sg),base)
   for _ in range(400): f=np.where(kk[...,None],cv2.blur(f,(3,3)),base)
   f=np.where(kk[...,None],f+np.random.default_rng(1).normal(0,1.6,f.shape[:2])[...,None],f); o=im.astype(float).copy(); o[c]=f; return o,k
-def frames(sp,mask,ang,box,n):
-  x0,y0,x1,y1=box; Y,X=np.mgrid[y0:y1,x0:x1]; pts=np.c_[X.ravel(),Y.ravel()].astype(float)
-  rgb=im.astype(float); a=cv2.GaussianBlur(mask.astype('float32'),(0,0),.9)
-  # colour of the animal carried a little outwards, so no sky travels along
-  ix=nd.distance_transform_edt(cv2.erode(mask.astype('uint8'),np.ones((5,5),'uint8'))==0,return_distances=False,return_indices=True); rgb=np.where((mask>0)[...,None]&(cv2.erode(mask.astype('uint8'),np.ones((5,5),'uint8'))>0)[...,None],rgb,rgb[ix[0],ix[1]])
-  seg=np.diff(sp,axis=0); m=len(sp); u=np.linspace(0,1,m); out=[]
-  T0=np.gradient(sp,axis=0); T0/=np.hypot(*T0.T)[:,None]
-  from scipy.spatial import cKDTree
+def still(mask,box):
+  """The animal alone, its colour carried a little outwards so no sky travels along."""
+  x0,y0,x1,y1=box; core=cv2.erode(mask.astype('uint8'),np.ones((5,5),'uint8'))>0
+  ix=nd.distance_transform_edt(~core,return_distances=False,return_indices=True); rgb=im.astype(float)[ix[0],ix[1]]
+  a=cv2.GaussianBlur(mask.astype('float32'),(0,0),.9)
+  return np.dstack([rgb,a*255])[y0:y1,x0:x1]
+def joints(sp,mask,box,n,over=6):
+  """Cut the neck into n pieces across its spine. Each piece hangs from the one before."""
+  x0,y0,x1,y1=box; w,h=x1-x0,y1-y0; m=len(sp); T=np.gradient(sp,axis=0); T/=np.hypot(*T.T)[:,None]; N=np.c_[-T[:,1],T[:,0]]
+  step=np.hypot(*np.diff(sp,axis=0).T).mean(); cut=np.linspace(0,.86*(m-1),n+1).round().astype(int)
+  def reach(i,sign):
+    r=0
+    for d in range(90):
+      x,y=(sp[i]+sign*N[i]*d).round().astype(int)
+      if 0<=y<H0 and 0<=x<W0 and mask[y,x]: r=d
+      elif d>r+4: break
+    return r+7
+  bend=lambda i:np.clip(i/(m-1)/.86,0,1)**1.15
+  ys,xs=np.where(mask); near=np.array([np.argmin(((sp-q)**2).sum(1)) for q in np.c_[xs,ys]]); out=[]
   for k in range(n):
-    t=.5-.5*np.cos(np.pi*k/(n-1)); th=np.radians(ang[0]+(ang[1]-ang[0])*t)*np.clip(u/.86,0,1)**1.15
-    um=(th[1:]+th[:-1])/2; c,s=np.cos(um),np.sin(um); sg=np.c_[seg[:,0]*c-seg[:,1]*s,seg[:,0]*s+seg[:,1]*c]; q=np.r_[sp[:1],sp[:1]+np.cumsum(sg,axis=0)]
-    c,s=np.cos(th),np.sin(th); T=np.c_[T0[:,0]*c-T0[:,1]*s,T0[:,0]*s+T0[:,1]*c]
-    # blend over neighbours for a smooth map
-    dd,ii=cKDTree(q).query(pts,k=12); w=1/(dd**2+6); w/=w.sum(1,keepdims=True); src=np.zeros_like(pts)
-    for j in range(12):
-      i=ii[:,j]; r=pts-q[i]; al=(r*T[i]).sum(1); la=r[:,1]*T[i,0]-r[:,0]*T[i,1]
-      src+=w[:,j:j+1]*(sp[i]+al[:,None]*T0[i]+la[:,None]*np.c_[-T0[i,1],T0[i,0]])
-    co=[src[:,1],src[:,0]]; A=nd.map_coordinates(a,co,order=1); C=np.stack([nd.map_coordinates(rgb[...,z],co,order=1) for z in range(3)],1)
-    out.append(np.c_[C,A*255].reshape(y1-y0,x1-x0,4))
+    a,b=cut[k],cut[k+1]; mid=(a+b)//2; o=round(over/step)
+    if k==n-1:
+      q=np.c_[xs,ys][near>=a-o].astype('float32'); c=cv2.convexHull(q)[:,0]; g=c.mean(0); d=c-g; poly=g+d*(1+7/np.hypot(*d.T))[:,None]; poly=cv2.approxPolyDP(poly.astype('float32'),1.2,True)[:,0]
+      turn=1-bend((cut[k-1]+a)//2)
+    else:
+      r=np.linspace(0 if k==0 else max(a-o,0),min(b+o,m-1),4).round().astype(int)
+      poly=np.r_[[sp[i]+N[i]*reach(i,1) for i in r],[sp[i]-N[i]*reach(i,-1) for i in r[::-1]]]
+      if k==0: poly[0]-=T[0]*60; poly[-1]-=T[0]*60
+      turn=bend(mid)-(bend((cut[k-1]+a)//2) if k else 0)
+    pc=lambda q:[round(float((q[0]-x0)/w*100),2),round(float((q[1]-y0)/h*100),2)]
+    out.append(dict(origin=pc(sp[a]),share=round(float(turn),4),clip=[pc(q) for q in poly]))
   return out
-J=[('pescoco',[(405,285),(372,245),(330,205),(285,163),(235,118),(195,88),(160,76),(112,92)],[(112,96),(116,84),(130,62),(150,62),(180,68),(215,92),(262,130),(310,168),(360,200),(405,212),(420,250),(415,300),(372,300),(350,272),(335,245),(290,205),(245,165),(205,120),(180,104),(150,102),(125,104)],(4,-23),(1072,372,1430,672),24),
-   ('cabeca',[(290,345),(268,347),(245,348),(230,336),(218,326),(190,333)],[(192,334),(204,320),(218,314),(230,322),(240,335),(262,325),(290,320),(292,368),(262,368),(242,358),(228,344),(215,336),(200,339)],(3,-36),(1165,640,1295,745),16)]
+J=[('pescoco',[(405,285),(372,245),(330,205),(285,163),(235,118),(195,88),(160,76),(112,92)],[(112,96),(116,84),(130,62),(150,62),(180,68),(215,92),(262,130),(310,168),(360,200),(405,212),(420,250),(415,300),(372,300),(350,277),(307,237),(278,208),(250,180),(205,120),(180,104),(150,102),(125,104)],(1072,372,1430,672),14),
+   ('cabeca',[(290,345),(268,347),(245,348),(230,336),(218,326),(190,333)],[(192,334),(204,320),(218,314),(230,322),(240,337),(250,337),(264,342),(284,350),(288,368),(262,368),(242,358),(228,344),(215,336),(200,339)],(1165,640,1295,745),10)]
 allm=np.zeros((H0,W0)); L=[]
-for n,sp,po,ang,box,N in J:
-  m=matte(po,box); L.append((n,spline(sp),m,ang,box,N)); allm=np.maximum(allm,m)
-cl,k=clean(allm); st=np.zeros((H0,W0))
-prev=cl.copy()
-for n,sp,m,ang,box,N in L:
-  F=frames(sp,m,ang,box,N); h,w=F[0].shape[:2]; sheet=np.concatenate(F).clip(0,255).astype('uint8'); Image.fromarray(sheet).save(R+f'dinossauros-{n}.webp',quality=74,alpha_quality=85,method=6)
-  x0,y0,x1,y1=box; print(n,'frame',(w,h),N,f'top:{y0/H0*100:.3f}%;left:{x0/W0*100:.3f}%;width:{w/W0*100:.3f}%;height:{h/H0*100:.3f}%')
-  L[[l[0] for l in L].index(n)]=(n,F,box)
+for n,sp,po,box,N in J:
+  m=matte(po,box); L.append((n,spline(sp),m,box,N)); allm=np.maximum(allm,m)
+cl,k=clean(allm); D={}
+for n,sp,m,box,N in L:
+  f=still(m,box).clip(0,255).astype('uint8'); h,w=f.shape[:2]; Image.fromarray(f).save(R+f'dinossauros-{n}.webp',quality=86,alpha_quality=92,method=6)
+  D[n]=joints(sp,m,box,N); x0,y0,x1,y1=box; print(n,(w,h),f'top:{y0/H0*100:.3f}%;left:{x0/W0*100:.3f}%;width:{w/W0*100:.3f}%;height:{h/H0*100:.3f}%')
+p=lambda q:f'{q[0]:g}% {q[1]:g}%'
+ts="/** One piece of a neck; every piece hangs from the one before. */\nexport interface Joint {\n  /** The point it turns about. */\n  origin: string;\n  /** Its part of the whole bend; the parts add up to 1. */\n  share: number;\n  clip: string;\n}\n\n// Written by design/football/scenes/dinos_neck.py.\n"
+for n,js in D.items():
+  ts+=f'export const {n}: Joint[] = [\n'+''.join(f"  {{\n    origin: '{p(j['origin'])}',\n    share: {j['share']:g},\n    clip: 'polygon({', '.join(p(q) for q in j['clip'])})',\n  }},\n" for j in js)+'];\n'
+open('/home/user/spine/src/components/worlds/dinossaurosNecks.ts','w').write(ts)
 # the still patch: clean sky wherever an animal was, except at the fixed end
 al=cv2.GaussianBlur(k.astype('float32'),(0,0),2.5); al=np.clip(al*1.25,0,1)
 Y,X=np.mgrid[0:H0,0:W0]
-for bx,by,r in ((1405,630,75),(1290,697,34)): al*=np.clip((np.hypot(X-bx,Y-by)-r)/25,0,1)
+for bx,by,r in ((1405,630,75),(1290,697,41)): al*=np.clip((np.hypot(X-bx,Y-by)-r)/25,0,1)
 ys,xs=np.where(al>.004); b=(xs.min(),ys.min(),xs.max()+1,ys.max()+1); Image.fromarray(np.dstack([cl,al*255])[b[1]:b[3],b[0]:b[2]].clip(0,255).astype('uint8')).save(R+'dinossauros-limpo.webp',quality=82,method=6)
 print('limpo',f'top:{b[1]/H0*100:.3f}%;left:{b[0]/W0*100:.3f}%;width:{(b[2]-b[0])/W0*100:.3f}%;height:{(b[3]-b[1])/H0*100:.3f}%')
-v=[]
-for t in (0,.33,.66,1):
-  o=im*(1-al[...,None])+cl*al[...,None]
-  for n,F,bx in L:
-    f=F[int(t*(len(F)-1))]; c=(slice(bx[1],bx[3]),slice(bx[0],bx[2])); A=f[...,3:]/255; o[c]=o[c]*(1-A)+f[...,:3]*A
-  v.append(o[350:820,1040:1500].clip(0,255).astype('uint8'))
-v.append(cl[350:820,1040:1500].clip(0,255).astype('uint8'))
-Image.fromarray(np.concatenate(v,1)).save(S+'nk.png')

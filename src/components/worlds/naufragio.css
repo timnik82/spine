@@ -82,14 +82,14 @@
   overflow: hidden;
 }
 
-/* One beat of the tail: a column of twelve frames. */
+/* One beat of the tail: a column of 24 frames. */
 .fb-naufragio-shoal img {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   max-width: none;
-  animation: fb-naufragio-beat 0.7s steps(12) infinite;
+  animation: fb-naufragio-beat 0.7s steps(24) infinite;
 }
 
 @keyframes fb-naufragio-beat {
