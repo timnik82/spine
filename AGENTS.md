@@ -63,6 +63,10 @@ To generate a new short SFX (local or Cloud Agent), run `npm run sfx -- "soft wo
 
 To listen to sounds from inside an agent session, build a self-contained player page instead of sending files one by one: `npm run sfx:player -- public/sounds --title "Stopwatch sounds"` (accepts files or directories, `--out` defaults to `dist-sound-player/index.html`). It embeds each file as a base64 data URI, so the page needs no server and no network — open it locally, or publish it as an Artifact and play the whole batch in the chat with per-track play buttons, real waveforms and click-to-seek. The 16 MB Artifact limit caps a page at roughly 11 minutes of 128 kbps MP3; the script refuses to build past that rather than failing on publish.
 
+## Generating pictures, video and sound
+
+Before generating anything with Leonardo, Gamma, Runway or ElevenLabs, read `docs/generation/README.md`: which service and model to choose for what, and what each costs. Ask for the price before spending credits, and update the table there when a model has been tried or a price has changed.
+
 ## Learned User Preferences
 
 - Small ignore-only housekeeping can go straight on `main` when asked; dependency and security lockfile updates go on a branch with a PR.

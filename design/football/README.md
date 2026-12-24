@@ -62,4 +62,5 @@ not a measurement.
   cut into joints with `swim_joints.py`; birds were filmed from the same
   stills in Runway (Kling 3.0 Standard, 3 s) and cut with `flap_frames.py`. Sounds are in `public/sounds/worlds/`.
 
-What each Leonardo.Ai model costs: [`docs/leonardo-prices.md`](../../docs/leonardo-prices.md).
+Which service to generate with, and what it costs:
+[`docs/generation/`](../../docs/generation/README.md).
