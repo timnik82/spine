@@ -14,15 +14,17 @@ Leonardo are not comparable numbers.**
 | Animal that flaps or runs | Runway `kling-3-standard`, 3 s, no audio | 27 Runway credits |
 | The same without Runway credits | Leonardo `kling-3.0`, 3 s, no audio | 252 Leonardo credits |
 | Cheap video to try out | Leonardo `hailuo-03`, 5 s | 75 Leonardo credits |
-| Animal that swims or bends slowly | No service: `design/football/swim_joints.py` or `swim_frames.py` | free |
+| Animal that swims or bends slowly | No service: `design/football/swim_joints.py` or `design/football/swim_frames.py` | free |
 | The player and his poses | No service: SVG drawn by `design/football/anim/*.py` | free |
-| Sound effect | ElevenLabs, `npm run sfx` | $0.12 a minute |
-| Speech | ElevenLabs API | $0.08 per 1,000 characters |
+| Sound effect | ElevenLabs, `npm run sfx -- "seagull call"` | $0.12 a minute |
+| Speech | ElevenLabs API | $0.08 per 1,000 characters with Eleven v4, $0.04 with v4 Turbo |
 
 Tried in this app: Gamma pictures, Runway `kling-3-standard`, ElevenLabs sound
 effects and the scripts. The Leonardo rows are chosen by price and description
 only; nobody has compared their quality yet. Update this table once they are
 tried.
+
+Model names are the ids that the connectors of Leonardo and Runway take.
 
 All Leonardo models: [`leonardo-prices.md`](leonardo-prices.md).
 

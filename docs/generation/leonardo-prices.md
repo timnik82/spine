@@ -11,8 +11,9 @@ same request as in its table. The server answers about 60 requests a minute.
 
 ## Images
 
-One picture with the prompt "A seagull in flight" (six older models: "A
-seagull"), everything else left at the model's default. Larger sizes cost more.
+One picture with the prompt "A seagull in flight" ("A seagull" for
+`portrait-perfect`, `stock-photography`, `illustrative-albedo`, `concept-art`,
+`lifelike-vision` and `graphic-design`), everything else left at the model's default. Larger sizes cost more.
 
 | Model | Credits |
 | --- | ---: |
