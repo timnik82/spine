@@ -51,7 +51,7 @@ def joints(sp,mask,box,n,over=6):
     else:
       r=np.linspace(0 if k==0 else max(a-o,0),min(b+o,m-1),4).round().astype(int)
       poly=np.r_[[sp[i]+N[i]*reach(i,1) for i in r],[sp[i]-N[i]*reach(i,-1) for i in r[::-1]]]
-      if k==0: poly=np.r_[poly[:4],[sp[0]+N[0]*reach(0,1)-T[0]*0],poly[4:]]; poly[0]-=T[0]*60; poly[-1]-=T[0]*60
+      if k==0: poly[0]-=T[0]*60; poly[-1]-=T[0]*60
       turn=bend(mid)-(bend((cut[k-1]+a)//2) if k else 0)
     pc=lambda q:[round(float((q[0]-x0)/w*100),2),round(float((q[1]-y0)/h*100),2)]
     out.append(dict(origin=pc(sp[a]),share=round(float(turn),4),clip=[pc(q) for q in poly]))
