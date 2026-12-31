@@ -297,6 +297,24 @@ describe('world music', () => {
     expect(fresh.sounding).toHaveLength(1);
   });
 
+  it('comes up ducked when it starts in the middle of another sound', async () => {
+    const ctx = new FakeContext();
+    const { decode, arrive } = slowDecoder();
+    setMusic(asContext(ctx), track('lua'), true, decode);
+
+    duckMusic(asContext(ctx), 4); // an animal calls while the loop still loads
+    await arrive('lua');
+
+    const [duck, loop] = ctx.gains;
+    expect(duck.gain.events).toEqual([
+      ['cancel', 10],
+      ['target', MUSIC_DUCKED, 10, expect.any(Number)],
+      ['target', 1, 14, expect.any(Number)],
+    ]);
+    expect(loop.connectedTo).toEqual([duck]);
+    expect(ctx.sounding).toHaveLength(1);
+  });
+
   it('stays down under a long sound when a short one plays inside it', async () => {
     const ctx = new FakeContext();
     const { decode, arrive } = slowDecoder();
@@ -327,7 +345,7 @@ describe('world music', () => {
     const ctx = new FakeContext();
     const { decode, arrive } = slowDecoder();
 
-    duckMusic(asContext(ctx), 1); // nothing playing: nothing to do
+    duckMusic(asContext(ctx), 1); // music never asked for here: nothing to do
     expect(ctx.gains).toHaveLength(0);
 
     setMusic(asContext(ctx), track('lua'), true, decode);

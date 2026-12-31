@@ -101,12 +101,18 @@ function silence(ctx: AudioContext, playing: Playing) {
   }
 }
 
+/** The gain every loop passes through on its way out, made on first need. */
+function duckNode(ctx: AudioContext) {
+  if (!duckGain) {
+    duckGain = ctx.createGain();
+    duckGain.connect(ctx.destination);
+  }
+  return duckGain;
+}
+
 function start(ctx: AudioContext, track: MusicTrack, buffer: AudioBuffer) {
   try {
-    if (!duckGain) {
-      duckGain = ctx.createGain();
-      duckGain.connect(ctx.destination);
-    }
+    const out = duckNode(ctx);
     const now = ctx.currentTime;
     const gain = ctx.createGain();
     gain.gain.setValueAtTime(0, now);
@@ -131,7 +137,7 @@ function start(ctx: AudioContext, track: MusicTrack, buffer: AudioBuffer) {
       resumeAt?.id === track.id ? resumeAt.seconds % loopSeconds : 0;
 
     source.connect(gain);
-    gain.connect(duckGain);
+    gain.connect(out);
     source.start(0, (fits ? windowStart : 0) + from);
 
     const playing: Playing = {
@@ -227,10 +233,12 @@ export function setMusic(
 
 /** Pulls the music down for `seconds`, for something that must be heard. */
 export function duckMusic(ctx: AudioContext, seconds: number) {
-  if (ctx !== graphContext || !duckGain || !current) return;
+  if (ctx !== graphContext) return;
   try {
     const now = ctx.currentTime;
-    const level = duckGain.gain;
+    // Scheduled even while nothing plays: a loop that starts or comes back
+    // from a pause in the middle of the sound has to come up ducked.
+    const level = duckNode(ctx).gain;
     // A short sound inside a long one must not let the music back up early:
     // the release only ever moves later.
     duckUntil = Math.max(duckUntil, now + seconds);
