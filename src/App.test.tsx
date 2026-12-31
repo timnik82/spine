@@ -1,5 +1,7 @@
 import { act, cleanup, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { QUICK_NAV_STORAGE_KEY } from '@/hooks/useQuickNav';
+import { VISUAL_MODE_STORAGE_KEY } from '@/hooks/useVisualMode';
 import {
   FINAL_MESSAGE,
   legsPerSet,
@@ -133,6 +135,10 @@ function selectExercise(index: number) {
 describe('exercise programme', () => {
   beforeEach(() => {
     window.localStorage.clear();
+    // The tests jump between exercises with the quick navigation bar.
+    window.localStorage.setItem(QUICK_NAV_STORAGE_KEY, 'on');
+    // These suites cover the classic screens; football is the default.
+    window.localStorage.setItem(VISUAL_MODE_STORAGE_KEY, 'classico');
     vi.useFakeTimers({
       // The hold on a finished timed exercise is a setTimeout, so the fakes
       // have to cover it; real time still advances underneath, which keeps
@@ -194,6 +200,28 @@ describe('exercise programme', () => {
   afterEach(() => {
     cleanup();
     vi.useRealTimers();
+  });
+
+  it('hides the quick navigation bar until Definições turns it on', () => {
+    window.localStorage.removeItem(QUICK_NAV_STORAGE_KEY);
+    render(<App />);
+
+    expect(screen.queryByRole('navigation')).toBeNull();
+
+    act(() => {
+      screen.getByRole('button', { name: 'Definições' }).click();
+    });
+    act(() => {
+      screen.getByRole('checkbox', { name: 'Navegação rápida' }).click();
+    });
+    act(() => {
+      screen.getByRole('button', { name: /concluído/i }).click();
+    });
+
+    expect(
+      screen.getByRole('navigation', { name: 'Navegação rápida de exercícios' })
+    ).toBeTruthy();
+    expect(window.localStorage.getItem(QUICK_NAV_STORAGE_KEY)).toBe('on');
   });
 
   it('starts Marcha after a three-second preparation countdown', () => {

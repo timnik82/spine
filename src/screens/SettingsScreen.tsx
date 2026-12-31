@@ -14,15 +14,15 @@ const visualModes: readonly {
   description: string;
 }[] = [
   {
-    id: 'classico',
-    label: 'Clássico',
-    description: 'As imagens de sempre e o cronómetro.',
-  },
-  {
     id: 'futebol',
     label: 'Futebol',
     description:
       'O jogador em ecrã inteiro, num mundo diferente de cada vez.',
+  },
+  {
+    id: 'classico',
+    label: 'Clássico',
+    description: 'As imagens de sempre e o cronómetro.',
   },
 ];
 
@@ -32,6 +32,8 @@ interface SettingsScreenProps {
   onReset: () => void;
   visualMode: VisualMode;
   onChangeVisualMode: (mode: VisualMode) => void;
+  quickNav: boolean;
+  onChangeQuickNav: (enabled: boolean) => void;
   onClose: () => void;
 }
 
@@ -41,6 +43,8 @@ export function SettingsScreen({
   onReset,
   visualMode,
   onChangeVisualMode,
+  quickNav,
+  onChangeQuickNav,
   onClose,
 }: SettingsScreenProps) {
   return (
@@ -230,6 +234,41 @@ export function SettingsScreen({
             Repor {DEFAULT_REST_SECONDS} s
           </Button>
         </footer>
+
+        <section
+          aria-labelledby="testing-settings-heading"
+          className="mt-5 rounded-3xl border bg-white/80 p-4 shadow-sm backdrop-blur-sm sm:p-6"
+          style={{ borderColor: 'var(--ex-border)' }}
+        >
+          <h2
+            id="testing-settings-heading"
+            className="mb-4 text-xl font-bold sm:text-2xl"
+            style={{ fontFamily: 'var(--font-kids)' }}
+          >
+            Para testar
+          </h2>
+          <label className="flex cursor-pointer items-start gap-3 has-focus-visible:outline-2 has-focus-visible:outline-offset-2">
+            <input
+              type="checkbox"
+              checked={quickNav}
+              onChange={(event) => onChangeQuickNav(event.target.checked)}
+              className="mt-1 h-5 w-5 shrink-0"
+              style={{ accentColor: 'var(--ex-accent)' }}
+              aria-describedby="quick-nav-description"
+              aria-label="Navegação rápida"
+            />
+            <span>
+              <span className="block font-semibold">Navegação rápida</span>
+              <span
+                id="quick-nav-description"
+                className="block text-sm"
+                style={{ color: 'var(--ex-fg-muted)' }}
+              >
+                Mostra no topo os atalhos para saltar entre exercícios.
+              </span>
+            </span>
+          </label>
+        </section>
       </main>
     </div>
   );

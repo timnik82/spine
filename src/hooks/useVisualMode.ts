@@ -2,16 +2,19 @@ import { useCallback, useState } from 'react';
 
 export type VisualMode = 'classico' | 'futebol';
 
+export const DEFAULT_VISUAL_MODE: VisualMode = 'futebol';
+
 export const VISUAL_MODE_STORAGE_KEY = 'spine-visual-mode-v1';
 
 function loadVisualMode(): VisualMode {
   try {
-    return window.localStorage.getItem(VISUAL_MODE_STORAGE_KEY) === 'futebol'
-      ? 'futebol'
-      : 'classico';
+    // Football is the default; only an explicit choice brings back classic.
+    return window.localStorage.getItem(VISUAL_MODE_STORAGE_KEY) === 'classico'
+      ? 'classico'
+      : DEFAULT_VISUAL_MODE;
   } catch {
     // An unavailable store must never block a session.
-    return 'classico';
+    return DEFAULT_VISUAL_MODE;
   }
 }
 

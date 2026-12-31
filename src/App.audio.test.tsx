@@ -1,5 +1,7 @@
 import { act, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { QUICK_NAV_STORAGE_KEY } from '@/hooks/useQuickNav';
+import { VISUAL_MODE_STORAGE_KEY } from '@/hooks/useVisualMode';
 import { TARGET_REACHED_HOLD_MS } from './App';
 
 const {
@@ -61,6 +63,10 @@ describe('session audio unlock', () => {
     holdStopwatchKeepAlive.mockClear();
     releaseStopwatchKeepAlive.mockClear();
     window.localStorage.clear();
+    // The tests jump between exercises with the quick navigation bar.
+    window.localStorage.setItem(QUICK_NAV_STORAGE_KEY, 'on');
+    // These suites cover the classic screens; football is the default.
+    window.localStorage.setItem(VISUAL_MODE_STORAGE_KEY, 'classico');
   });
 
   it('unlocks Web Audio from the Começar tap', () => {
@@ -96,6 +102,10 @@ describe('session audio unlock during a timed run', () => {
     holdStopwatchKeepAlive.mockClear();
     releaseStopwatchKeepAlive.mockClear();
     window.localStorage.clear();
+    // The tests jump between exercises with the quick navigation bar.
+    window.localStorage.setItem(QUICK_NAV_STORAGE_KEY, 'on');
+    // These suites cover the classic screens; football is the default.
+    window.localStorage.setItem(VISUAL_MODE_STORAGE_KEY, 'classico');
     vi.useFakeTimers({
       shouldAdvanceTime: true,
       toFake: [
