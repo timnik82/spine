@@ -1,0 +1,258 @@
+/**
+ * The music of the football worlds: one loop at a time, under everything else.
+ *
+ * The caller says what it wants (`setMusic`) and this module brings what is
+ * playing into line with it whenever something changes: the wish itself, the
+ * audio context waking up, a file finishing its download, a source ending on
+ * its own. Nothing here waits for one particular event to arrive, so a missed
+ * one costs a late start and never a stuck silence or a second copy.
+ *
+ * It owns no audio context. `sounds.ts` passes its own in, which keeps the two
+ * modules from importing each other.
+ */
+
+export interface MusicTrack {
+  id: string;
+  /** Passed back to `decode`. */
+  file: string;
+  /** Length of the loop inside the file. */
+  loopSeconds: number;
+  /** How much of the loop the file repeats before and after it. */
+  padSeconds: number;
+}
+
+export type MusicDecoder = (
+  ctx: AudioContext,
+  file: string
+) => Promise<AudioBuffer | null>;
+
+/** Quiet enough to sit under the countdown beeps and the animals. */
+export const MUSIC_VOLUME = 0.3;
+/** What is left of the music while something else has to be heard. */
+export const MUSIC_DUCKED = 0.35;
+export const MUSIC_FADE_IN_SEC = 0.8;
+export const MUSIC_FADE_OUT_SEC = 0.35;
+
+interface Playing {
+  id: string;
+  source: AudioBufferSourceNode;
+  gain: GainNode;
+  loopSeconds: number;
+  /** Context time at which the source started. */
+  startedAt: number;
+  /** Where in the loop it started. */
+  from: number;
+}
+
+let wanted: { track: MusicTrack; playing: boolean } | null = null;
+let decode: MusicDecoder | null = null;
+/** The context the nodes below belong to. */
+let graphContext: AudioContext | null = null;
+let duckGain: GainNode | null = null;
+let current: Playing | null = null;
+/** One decoded loop at a time: each is several megabytes of samples. */
+let cached: { id: string; buffer: AudioBuffer } | null = null;
+/** The download under way. An object, so that two for the same world differ. */
+let loading: { id: string } | null = null;
+/** Context time until which the music stays ducked. */
+let duckUntil = 0;
+/** Where a paused loop goes on from. */
+let resumeAt: { id: string; seconds: number } | null = null;
+
+function isRunning(ctx: AudioContext) {
+  return ctx.state === 'running';
+}
+
+function position(ctx: AudioContext, playing: Playing) {
+  const elapsed = Math.max(0, ctx.currentTime - playing.startedAt);
+  return (playing.from + elapsed) % playing.loopSeconds;
+}
+
+function silence(ctx: AudioContext, playing: Playing) {
+  const { source, gain } = playing;
+  const release = () => {
+    try {
+      source.disconnect();
+      gain.disconnect();
+    } catch {
+      // Already disconnected.
+    }
+  };
+  try {
+    if (!isRunning(ctx)) {
+      // A fade is scheduled in context time, which stands still for now. Left
+      // to run, it would be heard when the context wakes up.
+      source.stop();
+      release();
+      return;
+    }
+    const now = ctx.currentTime;
+    // Worked out rather than read back: WebKit has reported the last value
+    // set on a param instead of the one a ramp has reached.
+    const reached =
+      MUSIC_VOLUME * Math.min(1, (now - playing.startedAt) / MUSIC_FADE_IN_SEC);
+    gain.gain.cancelScheduledValues(now);
+    gain.gain.setValueAtTime(reached, now);
+    gain.gain.linearRampToValueAtTime(0, now + MUSIC_FADE_OUT_SEC);
+    source.addEventListener('ended', release);
+    source.stop(now + MUSIC_FADE_OUT_SEC + 0.05);
+  } catch {
+    release();
+  }
+}
+
+function start(ctx: AudioContext, track: MusicTrack, buffer: AudioBuffer) {
+  try {
+    if (!duckGain) {
+      duckGain = ctx.createGain();
+      duckGain.connect(ctx.destination);
+    }
+    const now = ctx.currentTime;
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0, now);
+    gain.gain.linearRampToValueAtTime(MUSIC_VOLUME, now + MUSIC_FADE_IN_SEC);
+
+    const source = ctx.createBufferSource();
+    source.buffer = buffer;
+    source.loop = true;
+    // The window sits inside the repeated stretch, clear of whatever the
+    // decoder put at the very start. A file shorter than expected loops whole.
+    const windowStart = Math.min(
+      track.padSeconds / 2,
+      Math.max(0, buffer.duration - track.loopSeconds)
+    );
+    const fits = buffer.duration >= windowStart + track.loopSeconds;
+    const loopSeconds = fits ? track.loopSeconds : buffer.duration;
+    if (fits) {
+      source.loopStart = windowStart;
+      source.loopEnd = windowStart + track.loopSeconds;
+    }
+    const from =
+      resumeAt?.id === track.id ? resumeAt.seconds % loopSeconds : 0;
+
+    source.connect(gain);
+    gain.connect(duckGain);
+    source.start(0, (fits ? windowStart : 0) + from);
+
+    const playing: Playing = {
+      id: track.id,
+      source,
+      gain,
+      loopSeconds,
+      startedAt: now,
+      from,
+    };
+    // A looping source only ends when something outside stops it. If that was
+    // not us, the music is gone and has to be started again.
+    source.addEventListener('ended', () => {
+      if (current !== playing) return;
+      current = null;
+      reconcile(ctx);
+    });
+    current = playing;
+    resumeAt = null;
+  } catch {
+    // A closed context or a refused node: the next change tries again.
+  }
+}
+
+function load(ctx: AudioContext, track: MusicTrack) {
+  if (loading?.id === track.id || !decode) return;
+  const request = { id: track.id };
+  loading = request;
+  const done = (buffer: AudioBuffer | null) => {
+    // Overtaken by another world, by a new context, or by a later download
+    // of the same world: only the newest one may report.
+    if (loading !== request) return;
+    loading = null;
+    if (!buffer || ctx !== graphContext || wanted?.track.id !== track.id) return;
+    cached = { id: track.id, buffer };
+    reconcile(ctx);
+  };
+  decode(ctx, track.file).then(done, () => done(null));
+}
+
+function reconcile(ctx: AudioContext) {
+  if (ctx !== graphContext) {
+    // Nodes and buffers die with the context they were made in.
+    graphContext = ctx;
+    duckGain = null;
+    duckUntil = 0;
+    current = null;
+    cached = null;
+    loading = null;
+    ctx.addEventListener('statechange', () => {
+      if (ctx === graphContext) reconcile(ctx);
+    });
+  }
+
+  const want = wanted;
+  if (current && (want?.track.id !== current.id || !want.playing)) {
+    resumeAt =
+      want?.track.id === current.id
+        ? { id: current.id, seconds: position(ctx, current) }
+        : null;
+    silence(ctx, current);
+    current = null;
+  }
+  if (!want) {
+    resumeAt = null;
+    return;
+  }
+  if (resumeAt && resumeAt.id !== want.track.id) resumeAt = null;
+
+  // Fetched as soon as it is wanted, so that it is ready when it has to play.
+  if (cached?.id !== want.track.id) {
+    load(ctx, want.track);
+    return;
+  }
+  if (!want.playing || current || !isRunning(ctx)) return;
+  start(ctx, want.track, cached.buffer);
+}
+
+/**
+ * Says which loop should be heard. `playing: false` keeps it loaded and
+ * remembers where it stopped; `null` lets it go.
+ */
+export function setMusic(
+  ctx: AudioContext,
+  track: MusicTrack | null,
+  playing: boolean,
+  decoder: MusicDecoder
+) {
+  decode = decoder;
+  wanted = track ? { track, playing } : null;
+  reconcile(ctx);
+}
+
+/** Pulls the music down for `seconds`, for something that must be heard. */
+export function duckMusic(ctx: AudioContext, seconds: number) {
+  if (ctx !== graphContext || !duckGain || !current) return;
+  try {
+    const now = ctx.currentTime;
+    const level = duckGain.gain;
+    // A short sound inside a long one must not let the music back up early:
+    // the release only ever moves later.
+    duckUntil = Math.max(duckUntil, now + seconds);
+    // Only what lies ahead is dropped, so a duck already under way carries on
+    // without a bump.
+    level.cancelScheduledValues(now);
+    level.setTargetAtTime(MUSIC_DUCKED, now, 0.02);
+    level.setTargetAtTime(1, duckUntil, 0.2);
+  } catch {
+    // The music simply stays as loud as it was.
+  }
+}
+
+/** For tests: forget everything, as after a page load. */
+export function resetMusicForTests() {
+  wanted = null;
+  decode = null;
+  graphContext = null;
+  duckGain = null;
+  duckUntil = 0;
+  current = null;
+  cached = null;
+  loading = null;
+  resumeAt = null;
+}

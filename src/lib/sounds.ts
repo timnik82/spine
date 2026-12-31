@@ -8,12 +8,16 @@ import {
   type CountdownBeepKind,
   renderCountdownBeep,
 } from '@/lib/countdownBeep';
+import { MUSIC_FILE_PAD_SECONDS, worldMusic } from '@/data/worldMusic';
+import { duckMusic, setMusic } from '@/lib/music';
 
 type AudioContextConstructor = typeof AudioContext;
 
 const PRESS_VOLUME = 0.7;
 const RELEASE_VOLUME = 0.55;
 const WORLD_VOLUME = 0.5;
+const LOW_BEEP_DUCK_SEC = 1.1;
+const HIGH_BEEP_DUCK_SEC = 0.6;
 
 let audioContext: AudioContext | null = null;
 let pressBuffer: AudioBuffer | null = null;
@@ -318,6 +322,9 @@ export function playCountdownBeep(kind: CountdownBeepKind) {
 
   const start = () => {
     if (contextState(ctx) !== 'running') return;
+    // The three low beeps are a second apart: held down across the gap, the
+    // music does not pump back up between them.
+    duckMusic(ctx, kind === 'high' ? HIGH_BEEP_DUCK_SEC : LOW_BEEP_DUCK_SEC);
     playBuffer(beepBuffer(kind), 1);
   };
 
@@ -362,6 +369,7 @@ export async function playWorldSound(name: string) {
     gain.connect(ctx.destination);
     source.start(0);
     worldSource = source;
+    duckMusic(ctx, buffer.duration);
   } catch {
     // Ignore playback errors (closed context, etc.)
   }
@@ -377,4 +385,29 @@ export function stopWorldSound() {
   } catch {
     // Already stopped.
   }
+}
+
+/**
+ * Says which world's music should be heard, if any. With `playing` false the
+ * loop is fetched and kept ready but silent, and a paused one remembers where
+ * it stopped. Like the animals, music is decoration: it starts once the audio
+ * context runs and is simply absent until then.
+ */
+export function setWorldMusic(worldId: string | null, playing: boolean) {
+  const ctx = getContext();
+  if (!ctx) return;
+  const music = worldId ? worldMusic[worldId] : undefined;
+  setMusic(
+    ctx,
+    worldId && music
+      ? {
+          id: worldId,
+          file: `music/${worldId}.mp3`,
+          loopSeconds: music.loopSeconds,
+          padSeconds: MUSIC_FILE_PAD_SECONDS,
+        }
+      : null,
+    playing,
+    decodeSound
+  );
 }

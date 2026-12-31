@@ -9,6 +9,8 @@ interface FootballScreenProps {
   summary: string;
   movement: FootballMovement;
   world: World;
+  /** Whether Definições lets the world play its music. */
+  musicOn: boolean;
   totalReps: number;
   /** False on the introduction, where the player only demonstrates. */
   active: boolean;
@@ -32,6 +34,7 @@ export function FootballScreen({
   summary,
   movement,
   world,
+  musicOn,
   totalReps,
   active,
   paused,
@@ -74,6 +77,7 @@ export function FootballScreen({
       exerciseId={exerciseId}
       exerciseName={exerciseName}
       world={world}
+      musicOn={musicOn}
       markup={movement.markup}
       running={running}
       started={active}

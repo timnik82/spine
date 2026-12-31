@@ -32,11 +32,15 @@ interface ExerciseTimer {
  *   frame. Shared state, by contrast, is only written when the displayed whole
  *   second actually changes, so the app re-renders about once a second instead
  *   of once per frame.
+ * @param autoStart whether a new run is already running in the render that
+ *   resets it. Without it the run waits for `restart()`, and whoever renders
+ *   in between sees a timer that looks paused.
  */
 export function useExerciseTimer(
   totalSeconds: number,
   resetKey: string,
-  frameSink?: FrameSinkRef
+  frameSink?: FrameSinkRef,
+  autoStart = false
 ): ExerciseTimer {
   const [secondsRemaining, setSecondsRemaining] = useState(totalSeconds);
   const [isRunning, setIsRunning] = useState(false);
@@ -63,7 +67,7 @@ export function useExerciseTimer(
   if (currentRun.current.key !== resetKey || currentRun.current.total !== totalSeconds) {
     currentRun.current = { key: resetKey, total: totalSeconds };
     resetCountdown();
-    setIsRunning(false);
+    setIsRunning(autoStart);
   }
 
   useEffect(() => {

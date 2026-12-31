@@ -5,6 +5,8 @@ import { footballExerciseIds, footballMovements } from '@/data/footballMovements
 import { programme } from '@/data/programme';
 import { SEEN_WORLDS_STORAGE_KEY } from '@/hooks/useSessionWorlds';
 import { VISUAL_MODE_STORAGE_KEY } from '@/hooks/useVisualMode';
+import { WORLD_MUSIC_STORAGE_KEY } from '@/hooks/useWorldMusic';
+import * as sounds from '@/lib/sounds';
 import { App, TARGET_REACHED_HOLD_MS } from './App';
 
 const SUPER_HOMEM_INDEX = programme.findIndex(({ id }) => id === 'cao-de-caca');
@@ -218,16 +220,76 @@ describe('football mode', () => {
     click(/começar/i);
     const pressed = () =>
       screen
-        .getByRole('button', { name: 'Som dos animais' })
+        .getByRole('button', { name: 'Som do mundo' })
         .getAttribute('aria-pressed');
     expect(pressed()).toBe('true');
-    click(/som dos animais/i);
+    click(/som do mundo/i);
     expect(pressed()).toBe('false');
 
     first.unmount();
     openSuperHomem();
     click(/começar/i);
     expect(pressed()).toBe('false');
+  });
+
+  it('asks for the music of the world on screen, and only plays it after Começar', () => {
+    const music = vi.spyOn(sounds, 'setWorldMusic').mockImplementation(() => {});
+    const view = openSuperHomem();
+    const world = shownWorld();
+    expect(music).toHaveBeenLastCalledWith(world, false);
+
+    click(/começar/i);
+    expect(music).toHaveBeenLastCalledWith(world, true);
+
+    // The speaker button silences the whole world.
+    click(/som do mundo/i);
+    expect(music).toHaveBeenLastCalledWith(null, true);
+    click(/som do mundo/i);
+    expect(music).toHaveBeenLastCalledWith(world, true);
+
+    view.unmount();
+    expect(music).toHaveBeenLastCalledWith(null, false);
+    music.mockRestore();
+  });
+
+  it('keeps the music going from the countdown into the hold', () => {
+    const music = vi.spyOn(sounds, 'setWorldMusic').mockImplementation(() => {});
+    window.localStorage.setItem(VISUAL_MODE_STORAGE_KEY, 'futebol');
+    render(<App />);
+    const world = shownWorld();
+    click(/começar/i);
+    expect(screen.getByText('Prepara')).toBeTruthy();
+    expect(music).toHaveBeenLastCalledWith(world, true);
+    music.mockClear();
+
+    advance(3_000);
+    advance(2_000);
+    expect(screen.queryByText('Prepara')).toBeNull();
+    // The first frame of the hold must not look like a pause: nothing may
+    // tell the music to stop on the way in.
+    expect(music.mock.calls.filter(([, playing]) => !playing)).toEqual([]);
+    music.mockRestore();
+  });
+
+  it('stops asking for music once Definições turns it off', () => {
+    const music = vi.spyOn(sounds, 'setWorldMusic').mockImplementation(() => {});
+    openSuperHomem();
+    expect(music).toHaveBeenLastCalledWith(shownWorld(), false);
+
+    click(/definições/i);
+    act(() => screen.getByRole('checkbox', { name: 'Música' }).click());
+    click(/concluído/i);
+    expect(music).toHaveBeenLastCalledWith(null, false);
+    music.mockRestore();
+  });
+
+  it('leaves the music out when Definições turned it off', () => {
+    window.localStorage.setItem(WORLD_MUSIC_STORAGE_KEY, 'off');
+    const music = vi.spyOn(sounds, 'setWorldMusic').mockImplementation(() => {});
+    openSuperHomem();
+    click(/começar/i);
+    expect(music).toHaveBeenLastCalledWith(null, true);
+    music.mockRestore();
   });
 
   it('shows the worlds asked for in the address, ignoring unknown ones', () => {

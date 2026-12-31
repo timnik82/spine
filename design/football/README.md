@@ -13,6 +13,7 @@ poses and scenes do not start from zero. Nothing here is part of the build.
 | `anim/sheet.cjs` | Contact sheet of any player at chosen seconds (needs Playwright) |
 | `mock/` | The full-screen prototype: page, crowds, visiting animals, photo scenes |
 | `bg/` | One file per prototype scene; `raman_3d.py` renders the laboratory in Blender |
+| `music_loop.py` | Cuts a seamless loop out of a generated piece of music for a world |
 | `snd/` | Animal sounds made with ElevenLabs, not used by the app yet |
 
 Run the Python from this folder: `python3 comic-src/build.py`,
@@ -44,6 +45,17 @@ picture, because both are cropped by the same `object-fit`.
 The Raman laboratory was modelled from photographs of a real instrument. The
 graphene bands (G 1583, 2D 2678 cm⁻¹) are typical monolayer values at 532 nm,
 not a measurement.
+
+## Music for a world
+
+1. Generate a minute of instrumental music at a steady tempo
+   (`docs/generation/README.md` says with what, and what to ask for).
+2. `python3 music_loop.py <track.mp3> ../../public/sounds/music/<world id>.mp3`
+   cuts 20 bars at 100 bpm, blends the seam, evens the loudness and writes a
+   mono MP3 of about 580 kB. Other tempos and lengths go after the file names.
+3. Put the `loopSeconds` it prints into `src/data/worldMusic.ts`.
+
+The generated tracks themselves are not in the repository.
 
 ## Movement in a world
 

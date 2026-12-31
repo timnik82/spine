@@ -17,10 +17,14 @@ Leonardo are not comparable numbers.**
 | Animal that swims or bends slowly | No service: `design/football/swim_joints.py` or `design/football/swim_frames.py` | free |
 | The player and his poses | No service: SVG drawn by `design/football/anim/*.py` | free |
 | Sound effect | ElevenLabs, `npm run sfx -- "seagull call"` | $0.12 a minute |
+| Music for a world, one minute | Runway `eleven-music-v2.5`, `forceInstrumental`, 60 s | 20 Runway credits |
+| The same model without Runway credits | Higgsfield `elevenlabs_music_v2_5`, 60 s | 8.72 Higgsfield credits |
+| Short music clip, length not ours to choose (about 31 s) | Runway `lyria-3-clip` | 4 Runway credits |
 | Speech | ElevenLabs API | $0.08 per 1,000 characters with Eleven v4, $0.04 with v4 Turbo |
 
-Tried in this app: Gamma pictures, Runway `kling-3-standard`, ElevenLabs sound
-effects and the scripts. The Leonardo rows are chosen by price and description
+Tried in this app: Gamma pictures, Runway `kling-3-standard`, Runway
+`eleven-music-v2.5` (all eleven worlds) and `lyria-3-clip` (one trial), ElevenLabs
+sound effects and the scripts. The Higgsfield music price is a quote, not a run. The Leonardo rows are chosen by price and description
 only; nobody has compared their quality yet. Update this table once they are
 tried.
 
@@ -48,6 +52,17 @@ All Leonardo models: [`leonardo-prices.md`](leonardo-prices.md).
   Cut the result with `design/football/flap_frames.py`.
 - **Smoothness.** Below about 20 frames a second a loop looks jerky. A slow
   movement needs too many frames: cut it into joints instead.
+- **Music that loops.** No model returns a seamless loop. Ask for a steady
+  tempo in 4/4 with no intro, build-up or ending, name the instruments, and
+  forbid vocals, bright leads and the sounds the world already makes (gulls,
+  water, roars). Both Runway models held the asked 100 bpm exactly, so
+  `design/football/music_loop.py` can cut whole bars and blend the seam.
+  `eleven-music-v2.5` gives the length asked for, which is enough for a 48 s
+  loop of 20 bars; `lyria-3-clip` gives about 31 s, a loop of 8 bars that comes
+  round six times in a two-minute exercise. Some tracks end two seconds early
+  whatever the prompt says, so do not take the loop from the very end.
+- **Hearing a result on the iPad.** The in-app preview there does not play
+  audio embedded in a page, whichever way it is embedded. Send MP3 files.
 - **ElevenLabs video** needs their Pro plan for the API, and the API has no
   Kling. Not worth it for this app.
 - **Google models** (Nano Banana, Veo, Gemini Omni) are in Leonardo, so a

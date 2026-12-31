@@ -31,6 +31,7 @@ import { renderProbe } from '@/lib/renderProbe';
 import { useRestSettings } from '@/hooks/useRestSettings';
 import { useVisualMode } from '@/hooks/useVisualMode';
 import { useQuickNav } from '@/hooks/useQuickNav';
+import { useWorldMusic } from '@/hooks/useWorldMusic';
 import { useSessionWorlds } from '@/hooks/useSessionWorlds';
 import { footballHolds, footballMovements } from '@/data/footballMovements';
 import { FootballHoldScreen } from '@/screens/FootballHoldScreen';
@@ -55,6 +56,7 @@ export function App() {
     useRestSettings();
   const { visualMode, setVisualMode } = useVisualMode();
   const { quickNav, setQuickNav } = useQuickNav();
+  const { musicOn, setMusicOn } = useWorldMusic();
   const { sessionWorlds, markSeen, dealAgain } = useSessionWorlds();
   const { updateAvailable, isApplying, applyUpdate, dismissUpdate } =
     usePwaUpdate();
@@ -98,7 +100,11 @@ export function App() {
   const timer = useExerciseTimer(
     exerciseSeconds,
     `${state.screen}:${state.exerciseIndex}:${state.currentSet}:${state.sideIndex}`,
-    stopwatchSweepRef
+    stopwatchSweepRef,
+    // A timed leg runs from its first frame. Left to the effect below alone,
+    // that frame was committed as paused, and the football world stopped its
+    // music and its animals for an instant at the start of every hold.
+    state.screen === 'active' && exercise.mode === 'timer'
   );
 
   useTimer(state.screen, state.instructionsOpen, dispatch);
@@ -206,6 +212,8 @@ export function App() {
           onReset={resetRestSeconds}
           visualMode={visualMode}
           onChangeVisualMode={setVisualMode}
+          musicOn={musicOn}
+          onChangeMusic={setMusicOn}
           quickNav={quickNav}
           onChangeQuickNav={setQuickNav}
           onClose={() => setSettingsOpen(false)}
@@ -237,6 +245,7 @@ export function App() {
         summary={exercise.summary}
         movement={movement}
         world={sessionWorlds[exercise.id]}
+        musicOn={musicOn}
         totalReps={exercise.reps}
         active={state.screen === 'active'}
         paused={state.instructionsOpen}
@@ -254,6 +263,7 @@ export function App() {
         summary={exercise.summary}
         hold={hold}
         world={sessionWorlds[exercise.id]}
+        musicOn={musicOn}
         stage={state.screen}
         sideLabel={currentSideLabel}
         // A rest leads into the first side of the next set.

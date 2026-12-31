@@ -8,6 +8,7 @@ import {
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { QUICK_NAV_STORAGE_KEY } from '@/hooks/useQuickNav';
 import { VISUAL_MODE_STORAGE_KEY } from '@/hooks/useVisualMode';
+import { WORLD_MUSIC_STORAGE_KEY } from '@/hooks/useWorldMusic';
 import {
   FINAL_MESSAGE,
   legsPerSet,
@@ -251,6 +252,21 @@ describe('exercise programme', () => {
       screen.getByRole('button', { name: /concluído/i }).click();
     });
     expect(screen.queryByRole('navigation')).toBeNull();
+  });
+
+  it('lets Definições turn the music of the worlds off', () => {
+    render(<App />);
+    act(() => {
+      screen.getByRole('button', { name: 'Definições' }).click();
+    });
+    const music = screen.getByRole('checkbox', {
+      name: 'Música',
+    }) as HTMLInputElement;
+    expect(music.checked).toBe(true);
+
+    act(() => music.click());
+    expect(music.checked).toBe(false);
+    expect(window.localStorage.getItem(WORLD_MUSIC_STORAGE_KEY)).toBe('off');
   });
 
   it('keeps the testing tools hidden when the heading is only tapped', () => {
