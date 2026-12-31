@@ -220,7 +220,12 @@ describe('exercise programme', () => {
     });
     // The switch itself is out of sight until the heading is held.
     expect(screen.queryByRole('checkbox', { name: 'Navegação rápida' })).toBeNull();
-    fireEvent.pointerDown(screen.getByRole('heading', { name: 'Definições' }));
+    fireEvent.pointerDown(screen.getByRole('heading', { name: 'Definições' }), {
+      clientX: 40,
+      clientY: 40,
+    });
+    // A held finger never sits perfectly still.
+    fireEvent.pointerMove(window, { clientX: 44, clientY: 37 });
     advance(TESTING_UNLOCK_HOLD_MS);
 
     act(() => {
@@ -268,6 +273,12 @@ describe('exercise programme', () => {
     // The gesture turned into a scroll: no pointer event closes it.
     fireEvent.pointerDown(heading);
     fireEvent.scroll(document);
+    advance(TESTING_UNLOCK_HOLD_MS);
+    expect(hidden()).toBe(true);
+
+    // The finger slid away from where it landed and stayed down.
+    fireEvent.pointerDown(heading, { clientX: 40, clientY: 40 });
+    fireEvent.pointerMove(window, { clientX: 140, clientY: 40 });
     advance(TESTING_UNLOCK_HOLD_MS);
     expect(hidden()).toBe(true);
 
