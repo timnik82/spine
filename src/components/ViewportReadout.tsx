@@ -33,10 +33,16 @@ export function ViewportReadout() {
     update();
     // iOS grows the viewport up to a second after launch or rotation.
     const later = setTimeout(update, 1_500);
+    // The visual viewport has events of its own, and not every browser has it.
+    const visual = window.visualViewport;
     window.addEventListener('resize', update);
+    visual?.addEventListener('resize', update);
+    visual?.addEventListener('scroll', update);
     return () => {
       clearTimeout(later);
       window.removeEventListener('resize', update);
+      visual?.removeEventListener('resize', update);
+      visual?.removeEventListener('scroll', update);
     };
   }, []);
 

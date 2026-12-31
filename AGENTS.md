@@ -37,7 +37,7 @@ Definições → Aspeto switches between `futebol` (default) and `classico`. The
 
 ## The installed app starts one status bar short
 
-Opened from the home screen with `viewport-fit=cover` and a `black-translucent` status bar, iOS gives the page a viewport shorter than the screen by the height of the status bar, and shows the `html` background in the strip left at the bottom. `100vh` is the whole screen there, so `src/index.css` makes `html` and `body` that tall in standalone mode, which makes iOS grow the viewport. Do not stretch the screen roots instead: WebKit stops drawing at the short edge. Chromium cannot reproduce any of this; only the device can confirm it.
+Opened from the home screen with `viewport-fit=cover` and a `black-translucent` status bar, iOS gives the page a viewport shorter than the screen by the height of the status bar, and shows the `html` background in the strip left at the bottom. `100vh` is the whole screen there, so `src/index.css` makes `html` and `body` that tall in standalone mode, which by the published reports makes iOS grow the viewport. This is a workaround taken from those reports and has not been confirmed on a device yet; Definições → Para testar prints the numbers that settle it. Do not stretch the screen roots instead: WebKit stops drawing at the short edge. Chromium cannot reproduce any of this; only the device can confirm it.
 
 ## Touch input is best-effort
 

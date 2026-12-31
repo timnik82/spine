@@ -1,5 +1,10 @@
 /* Football mode: a full-screen player in front of a photographic world. */
 
+/* Behind every picture, and behind the page itself while one is showing. */
+:root {
+  --fb-night: #131c2a;
+}
+
 .fb-screen {
   --fb-ink: #17121c;
   --fb-gold: #ffd23f;
@@ -7,7 +12,7 @@
   position: fixed;
   inset: 0;
   overflow: hidden;
-  background: #131c2a;
+  background: var(--fb-night);
   color: #fff;
   user-select: none;
   -webkit-user-select: none;
@@ -21,7 +26,7 @@ body:has(.fb-screen)::before {
 
 /* Whatever iOS leaves uncovered below the page shows the html background. */
 html:has(.fb-screen) {
-  background: #131c2a;
+  background: var(--fb-night);
 }
 
 /* ---------- scenery ---------- */
