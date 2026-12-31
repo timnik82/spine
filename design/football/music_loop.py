@@ -75,7 +75,9 @@ if start + loop + fade > len(x):
     sys.exit(f'{src}: not enough music after the bars skipped')
 piece = x[start:start + loop + fade]
 t = np.linspace(0, np.pi / 2, fade)
-body = np.concatenate([piece[fade:loop], piece[loop:] * np.cos(t) + piece[:fade] * np.sin(t)])
+# The blend goes first, so that the loop opens on the bar line it was cut at:
+# it leaves the bars after the loop for the ones the loop starts with.
+body = np.concatenate([piece[loop:] * np.cos(t) + piece[:fade] * np.sin(t), piece[fade:loop]])
 
 body *= TARGET_RMS / np.sqrt(np.mean(body ** 2))
 peak = np.abs(body).max()

@@ -50,6 +50,8 @@ let decode: MusicDecoder | null = null;
 let graphContext: AudioContext | null = null;
 let duckGain: GainNode | null = null;
 let current: Playing | null = null;
+/** Loops on their way out: told to stop, not yet silent. */
+const retiring = new Set<Playing>();
 /** One decoded loop at a time: each is several megabytes of samples. */
 let cached: { id: string; buffer: AudioBuffer } | null = null;
 /** The download under way. An object, so that two for the same world differ. */
@@ -74,6 +76,7 @@ function position(ctx: AudioContext, playing: Playing) {
 function silence(ctx: AudioContext, playing: Playing) {
   const { source, gain } = playing;
   const release = () => {
+    retiring.delete(playing);
     try {
       source.disconnect();
       gain.disconnect();
@@ -99,6 +102,7 @@ function silence(ctx: AudioContext, playing: Playing) {
     gain.gain.linearRampToValueAtTime(0, now + MUSIC_FADE_OUT_SEC);
     source.addEventListener('ended', release);
     source.stop(now + MUSIC_FADE_OUT_SEC + 0.05);
+    retiring.add(playing);
   } catch {
     release();
   }
@@ -189,12 +193,28 @@ function reconcile(ctx: AudioContext) {
     graphContext = ctx;
     duckGain = null;
     duckUntil.clear();
+    retiring.clear();
     current = null;
     cached = null;
     loading = null;
     ctx.addEventListener('statechange', () => {
       if (ctx === graphContext) reconcile(ctx);
     });
+  }
+
+  // A fade runs on context time. If the context stops half-way through one,
+  // the rest of it would be heard when the context wakes: cut it instead.
+  if (!isRunning(ctx)) {
+    for (const playing of [...retiring]) {
+      retiring.delete(playing);
+      try {
+        playing.source.stop();
+        playing.source.disconnect();
+        playing.gain.disconnect();
+      } catch {
+        // Already stopped.
+      }
+    }
   }
 
   const want = wanted;
@@ -286,6 +306,7 @@ export function resetMusicForTests() {
   graphContext = null;
   duckGain = null;
   duckUntil.clear();
+  retiring.clear();
   current = null;
   cached = null;
   loading = null;

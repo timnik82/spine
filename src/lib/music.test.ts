@@ -270,6 +270,22 @@ describe('world music', () => {
     expect(ctx.sources).toHaveLength(1);
   });
 
+  it('cuts a fade short when the context stops in the middle of it', async () => {
+    const ctx = new FakeContext();
+    const { decode, arrive } = slowDecoder();
+    setMusic(asContext(ctx), track('lua'), true, decode);
+    await arrive('lua');
+    const [source] = ctx.sounding;
+
+    setMusic(asContext(ctx), null, false, decode);
+    expect(source.stoppedAt).toBeGreaterThan(ctx.currentTime);
+
+    // An incoming call: the rest of the fade must not be waiting on resume.
+    ctx.setState('suspended');
+    expect(source.stoppedAt).toBe(0);
+    expect(source.connectedTo).toEqual([]);
+  });
+
   it('starts again when the source ends without being asked to', async () => {
     const ctx = new FakeContext();
     const { decode, arrive } = slowDecoder();
