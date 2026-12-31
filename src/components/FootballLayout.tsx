@@ -7,7 +7,11 @@ import { visitors, type VisitorId } from '@/data/visitors';
 import type { World } from '@/data/worlds';
 import { useMovementLoop } from '@/hooks/useMovementLoop';
 import { useWorldSounds } from '@/hooks/useWorldSounds';
-import { playWorldSound, stopWorldSound } from '@/lib/sounds';
+import {
+  playWorldSound,
+  setWorldMusic,
+  stopWorldSound,
+} from '@/lib/sounds';
 import { cn } from '@/lib/utils';
 import '@/football.css';
 
@@ -25,6 +29,8 @@ interface FootballLayoutProps {
   playerWaits?: boolean;
   /** False on the introduction: nothing can be heard before "Começar". */
   started: boolean;
+  /** Whether Definições lets this world play its music. */
+  musicOn: boolean;
   /** A new value sends the movement back to its first frame. */
   runKey: string;
   onFrame?: (elapsedMs: number) => void;
@@ -60,6 +66,7 @@ export function FootballLayout({
   running,
   playerWaits = false,
   started,
+  musicOn,
   runKey,
   onFrame = ignoreFrame,
   count,
@@ -75,6 +82,9 @@ export function FootballLayout({
   const playerRef = useRef<HTMLDivElement>(null);
   const { soundsOn, toggleSounds } = useWorldSounds();
   const audible = started && running && soundsOn;
+  // Definições can take the music away altogether. The speaker button only
+  // pauses it with the rest of the world, so it goes on from where it was.
+  const musicWorld = musicOn ? world.id : null;
 
   useEffect(() => {
     onWorldShown(exerciseId, world.id);
@@ -90,6 +100,13 @@ export function FootballLayout({
   useEffect(() => {
     if (audible) return stopWorldSound;
   }, [audible]);
+
+  // Wanted from the introduction on, so that the loop is already loaded when
+  // "Começar" lets it be heard.
+  useEffect(() => {
+    setWorldMusic(musicWorld, audible);
+  }, [musicWorld, audible]);
+  useEffect(() => () => setWorldMusic(null, false), []);
 
   const onVisitor = (id: VisitorId) => {
     const { sound } = visitors[id];
@@ -138,7 +155,7 @@ export function FootballLayout({
                 type="button"
                 className="fb-button fb-button--icon"
                 aria-pressed={soundsOn}
-                aria-label="Som dos animais"
+                aria-label="Som do mundo"
                 onClick={toggleSounds}
               >
                 {soundsOn ? (

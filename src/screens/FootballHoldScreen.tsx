@@ -12,6 +12,8 @@ interface FootballHoldScreenProps {
   summary: string;
   hold: FootballHold;
   world: World;
+  /** Whether Definições lets the world play its music. */
+  musicOn: boolean;
   stage: HoldStage;
   /** "Perna direita", or undefined when the exercise has no sides. */
   sideLabel?: string;
@@ -62,6 +64,7 @@ export function FootballHoldScreen({
   summary,
   hold,
   world,
+  musicOn,
   stage,
   sideLabel,
   sideIndex,
@@ -102,6 +105,7 @@ export function FootballHoldScreen({
       exerciseId={exerciseId}
       exerciseName={exerciseName}
       world={world}
+      musicOn={musicOn}
       markup={hold.markup}
       mirrored={sideIndex === 1}
       running={!covered && !userPaused}

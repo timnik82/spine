@@ -40,6 +40,8 @@ interface SettingsScreenProps {
   onReset: () => void;
   visualMode: VisualMode;
   onChangeVisualMode: (mode: VisualMode) => void;
+  musicOn: boolean;
+  onChangeMusic: (on: boolean) => void;
   quickNav: boolean;
   onChangeQuickNav: (enabled: boolean) => void;
   onClose: () => void;
@@ -51,6 +53,8 @@ export function SettingsScreen({
   onReset,
   visualMode,
   onChangeVisualMode,
+  musicOn,
+  onChangeMusic,
   quickNav,
   onChangeQuickNav,
   onClose,
@@ -155,6 +159,41 @@ export function SettingsScreen({
             ))}
           </div>
         </fieldset>
+
+        <section
+          aria-labelledby="sound-settings-heading"
+          className="mb-5 rounded-3xl border bg-white/80 p-4 shadow-sm backdrop-blur-sm sm:p-6"
+          style={{ borderColor: 'var(--ex-border)' }}
+        >
+          <h2
+            id="sound-settings-heading"
+            className="mb-4 text-xl font-bold sm:text-2xl"
+            style={{ fontFamily: 'var(--font-kids)' }}
+          >
+            Som
+          </h2>
+          <label className="flex cursor-pointer items-start gap-3 has-focus-visible:outline-2 has-focus-visible:outline-offset-2">
+            <input
+              type="checkbox"
+              checked={musicOn}
+              onChange={(event) => onChangeMusic(event.target.checked)}
+              className="mt-1 h-5 w-5 shrink-0"
+              style={{ accentColor: 'var(--ex-accent)' }}
+              aria-describedby="music-description"
+              aria-label="Música"
+            />
+            <span>
+              <span className="block font-semibold">Música</span>
+              <span
+                id="music-description"
+                className="block text-sm"
+                style={{ color: 'var(--ex-fg-muted)' }}
+              >
+                Uma música diferente em cada mundo da Aventura.
+              </span>
+            </span>
+          </label>
+        </section>
 
         <section
           aria-labelledby="rest-settings-heading"
