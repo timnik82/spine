@@ -297,6 +297,12 @@ describe('exercise programme', () => {
     expect(hidden()).toBe(true);
     fireEvent.pointerDown(heading);
     expect(hidden()).toBe(false);
+
+    // The same two taps put them away again.
+    fireEvent.pointerDown(heading);
+    expect(hidden()).toBe(false);
+    fireEvent.pointerDown(heading);
+    expect(hidden()).toBe(true);
   });
 
   it('starts Marcha after a three-second preparation countdown', () => {

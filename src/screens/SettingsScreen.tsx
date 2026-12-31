@@ -13,7 +13,7 @@ import { useMultiTap } from '@/hooks/useMultiTap';
 
 /**
  * How many times the Definições heading has to be tapped, one tap right after
- * the other, before the testing tools show. A hold would hide them better from
+ * the other, before the testing tools show, or go away again. A hold would hide them better from
  * a child, but iPadOS answers a held finger with text selection and takes the
  * gesture away.
  */
@@ -64,11 +64,11 @@ export function SettingsScreen({
   onClose,
 }: SettingsScreenProps) {
   // The testing tools are for the adult. They stay out of sight until the
-  // heading is tapped twice, unless one of them is already on and has to be reachable
+  // heading is tapped twice, and the same two taps put them away again, unless one of them is already on and has to be reachable
   // to turn off again.
   const [testingUnlocked, setTestingUnlocked] = useState(quickNav);
   const unlockTesting = useMultiTap(
-    () => setTestingUnlocked(true),
+    () => setTestingUnlocked((shown) => !shown),
     TESTING_UNLOCK_TAPS,
     TESTING_UNLOCK_GAP_MS
   );
@@ -103,7 +103,7 @@ export function SettingsScreen({
               O teu treino
             </p>
             <h1
-              // Two quick taps show the testing tools.
+              // Two quick taps show the testing tools, or hide them again.
               ref={headingRef}
               className="touch-none font-medium tracking-wide select-none [-webkit-touch-callout:none]"
               style={{
