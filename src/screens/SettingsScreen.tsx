@@ -15,7 +15,7 @@ const visualModes: readonly {
 }[] = [
   {
     id: 'futebol',
-    label: 'Futebol',
+    label: 'Aventura',
     description:
       'O jogador em ecrã inteiro, num mundo diferente de cada vez.',
   },
