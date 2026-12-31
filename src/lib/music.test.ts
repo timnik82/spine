@@ -331,6 +331,11 @@ describe('world music', () => {
       ['cancel', 11],
       ['target', 1, 11, expect.any(Number)],
     ]);
+    // Saying it twice, or for a sound that never ducked, changes nothing.
+    const scheduled = ctx.gains[0].gain.events.length;
+    endMusicDuck(asContext(ctx));
+    endMusicDuck(asContext(ctx), 'beep');
+    expect(ctx.gains[0].gain.events).toHaveLength(scheduled);
 
     // The cut duck leaves nothing behind to stretch the next one.
     ctx.currentTime += 1;
@@ -340,6 +345,32 @@ describe('world music', () => {
       1,
       12.6,
       expect.any(Number),
+    ]);
+  });
+
+  it('stays down for a beep when an animal beside it is cut short', async () => {
+    const ctx = new FakeContext();
+    const { decode, arrive } = slowDecoder();
+    setMusic(asContext(ctx), track('lua'), true, decode);
+    await arrive('lua');
+
+    duckMusic(asContext(ctx), 4, 'animal'); // until 14
+    ctx.currentTime += 0.5;
+    duckMusic(asContext(ctx), 1.1, 'beep'); // until 11.6
+    expect(ctx.gains[0].gain.events.at(-1)).toEqual([
+      'target',
+      1,
+      14,
+      expect.any(Number),
+    ]);
+
+    ctx.currentTime += 0.5;
+    endMusicDuck(asContext(ctx), 'animal');
+    // Still down, and released when the beep is done, not now.
+    expect(ctx.gains[0].gain.events.slice(-3)).toEqual([
+      ['cancel', 11],
+      ['target', MUSIC_DUCKED, 11, expect.any(Number)],
+      ['target', 1, 11.6, expect.any(Number)],
     ]);
   });
 

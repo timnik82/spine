@@ -324,7 +324,11 @@ export function playCountdownBeep(kind: CountdownBeepKind) {
     if (contextState(ctx) !== 'running') return;
     // The three low beeps are a second apart: held down across the gap, the
     // music does not pump back up between them.
-    duckMusic(ctx, kind === 'high' ? HIGH_BEEP_DUCK_SEC : LOW_BEEP_DUCK_SEC);
+    duckMusic(
+      ctx,
+      kind === 'high' ? HIGH_BEEP_DUCK_SEC : LOW_BEEP_DUCK_SEC,
+      'beep'
+    );
     playBuffer(beepBuffer(kind), 1);
   };
 
@@ -369,7 +373,7 @@ export async function playWorldSound(name: string) {
     gain.connect(ctx.destination);
     source.start(0);
     worldSource = source;
-    duckMusic(ctx, buffer.duration);
+    duckMusic(ctx, buffer.duration, 'animal');
   } catch {
     // Ignore playback errors (closed context, etc.)
   }
@@ -386,7 +390,8 @@ export function stopWorldSound() {
     // Already stopped.
   }
   // The music made room for the whole call; cut short, it gets the room back.
-  if (source && audioContext) endMusicDuck(audioContext);
+  // A beep sounding at the same moment keeps its own.
+  if (source && audioContext) endMusicDuck(audioContext, 'animal');
 }
 
 /**

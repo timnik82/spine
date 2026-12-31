@@ -54,8 +54,11 @@ let current: Playing | null = null;
 let cached: { id: string; buffer: AudioBuffer } | null = null;
 /** The download under way. An object, so that two for the same world differ. */
 let loading: { id: string } | null = null;
-/** Context time until which the music stays ducked. */
-let duckUntil = 0;
+/**
+ * Context time until which each kind of sound needs the music down. Kept
+ * apart, so that cutting one sound short cannot uncover another.
+ */
+const duckUntil = new Map<string, number>();
 /** Where a paused loop goes on from. */
 let resumeAt: { id: string; seconds: number } | null = null;
 
@@ -185,7 +188,7 @@ function reconcile(ctx: AudioContext) {
     // Nodes and buffers die with the context they were made in.
     graphContext = ctx;
     duckGain = null;
-    duckUntil = 0;
+    duckUntil.clear();
     current = null;
     cached = null;
     loading = null;
@@ -236,38 +239,44 @@ export function setMusic(
   reconcile(ctx);
 }
 
-/** Pulls the music down for `seconds`, for something that must be heard. */
-export function duckMusic(ctx: AudioContext, seconds: number) {
-  if (ctx !== graphContext) return;
+/** Brings the duck into line with the sounds that still need it. */
+function scheduleDuck(ctx: AudioContext) {
   try {
     const now = ctx.currentTime;
-    // Scheduled even while nothing plays: a loop that starts or comes back
-    // from a pause in the middle of the sound has to come up ducked.
     const level = duckNode(ctx).gain;
-    // A short sound inside a long one must not let the music back up early:
-    // the release only ever moves later.
-    duckUntil = Math.max(duckUntil, now + seconds);
+    const until = Math.max(now, ...duckUntil.values());
     // Only what lies ahead is dropped, so a duck already under way carries on
     // without a bump.
     level.cancelScheduledValues(now);
-    level.setTargetAtTime(MUSIC_DUCKED, now, 0.02);
-    level.setTargetAtTime(1, duckUntil, 0.2);
+    if (until > now) level.setTargetAtTime(MUSIC_DUCKED, now, 0.02);
+    level.setTargetAtTime(1, until, 0.2);
   } catch {
     // The music simply stays as loud as it was.
   }
 }
 
-/** Lets the music back up now, when the sound it made room for was cut short. */
-export function endMusicDuck(ctx: AudioContext) {
-  if (ctx !== graphContext || !duckGain) return;
-  try {
-    const now = ctx.currentTime;
-    duckUntil = now;
-    duckGain.gain.cancelScheduledValues(now);
-    duckGain.gain.setTargetAtTime(1, now, 0.2);
-  } catch {
-    // It comes back when the duck runs out.
-  }
+/**
+ * Pulls the music down for `seconds`, for something that must be heard.
+ * `sound` names the kind of thing it is; a later call for the same kind only
+ * ever moves its release later, so a short sound inside a long one cannot let
+ * the music back up early.
+ */
+export function duckMusic(ctx: AudioContext, seconds: number, sound = 'sound') {
+  if (ctx !== graphContext) return;
+  // Kept even while nothing plays: a loop that starts or comes back from a
+  // pause in the middle of the sound has to come up ducked.
+  const until = ctx.currentTime + seconds;
+  duckUntil.set(sound, Math.max(duckUntil.get(sound) ?? 0, until));
+  scheduleDuck(ctx);
+}
+
+/**
+ * Says that a sound of this kind was cut short. The music comes back at once,
+ * unless another kind still needs it down.
+ */
+export function endMusicDuck(ctx: AudioContext, sound = 'sound') {
+  if (ctx !== graphContext || !duckUntil.delete(sound)) return;
+  scheduleDuck(ctx);
 }
 
 /** For tests: forget everything, as after a page load. */
@@ -276,7 +285,7 @@ export function resetMusicForTests() {
   decode = null;
   graphContext = null;
   duckGain = null;
-  duckUntil = 0;
+  duckUntil.clear();
   current = null;
   cached = null;
   loading = null;
