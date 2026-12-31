@@ -63,9 +63,9 @@ export function SettingsScreen({
   onChangeQuickNav,
   onClose,
 }: SettingsScreenProps) {
-  // The testing tools are for the adult. They stay out of sight until the
-  // heading is tapped twice, and the same two taps put them away again, unless one of them is already on and has to be reachable
-  // to turn off again.
+  // The testing tools are for the adult. Two taps on the heading show them
+  // and two more put them away. They start out shown when one of them is on,
+  // so that it can always be found to turn off again.
   const [testingUnlocked, setTestingUnlocked] = useState(quickNav);
   const unlockTesting = useMultiTap(
     () => setTestingUnlocked((shown) => !shown),
