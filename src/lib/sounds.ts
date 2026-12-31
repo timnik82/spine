@@ -9,7 +9,7 @@ import {
   renderCountdownBeep,
 } from '@/lib/countdownBeep';
 import { MUSIC_FILE_PAD_SECONDS, worldMusic } from '@/data/worldMusic';
-import { duckMusic, setMusic } from '@/lib/music';
+import { duckMusic, endMusicDuck, setMusic } from '@/lib/music';
 
 type AudioContextConstructor = typeof AudioContext;
 
@@ -385,6 +385,8 @@ export function stopWorldSound() {
   } catch {
     // Already stopped.
   }
+  // The music made room for the whole call; cut short, it gets the room back.
+  if (source && audioContext) endMusicDuck(audioContext);
 }
 
 /**

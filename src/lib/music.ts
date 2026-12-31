@@ -204,7 +204,10 @@ function reconcile(ctx: AudioContext) {
     current = null;
   }
   if (!want) {
+    // Nothing wanted: the samples go too. They are megabytes, and the screens
+    // without a world can last a long time.
     resumeAt = null;
+    cached = null;
     return;
   }
   if (resumeAt && resumeAt.id !== want.track.id) resumeAt = null;
@@ -251,6 +254,19 @@ export function duckMusic(ctx: AudioContext, seconds: number) {
     level.setTargetAtTime(1, duckUntil, 0.2);
   } catch {
     // The music simply stays as loud as it was.
+  }
+}
+
+/** Lets the music back up now, when the sound it made room for was cut short. */
+export function endMusicDuck(ctx: AudioContext) {
+  if (ctx !== graphContext || !duckGain) return;
+  try {
+    const now = ctx.currentTime;
+    duckUntil = now;
+    duckGain.gain.cancelScheduledValues(now);
+    duckGain.gain.setTargetAtTime(1, now, 0.2);
+  } catch {
+    // It comes back when the duck runs out.
   }
 }
 

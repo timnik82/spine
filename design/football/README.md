@@ -50,7 +50,8 @@ not a measurement.
 
 1. Generate a minute of instrumental music at a steady tempo
    (`docs/generation/README.md` says with what, and what to ask for).
-2. `python3 music_loop.py <track.mp3> ../../public/sounds/music/<world id>.mp3`
+2. With `ffmpeg` on the path and `numpy` installed,
+   `python3 music_loop.py <track.mp3> ../../public/sounds/music/<world id>.mp3`
    cuts 20 bars at 100 bpm, blends the seam, evens the loudness and writes a
    mono MP3 of about 580 kB. Other tempos and lengths go after the file names.
 3. Put the `loopSeconds` it prints into `src/data/worldMusic.ts`.

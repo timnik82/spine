@@ -68,6 +68,9 @@ export function useExerciseTimer(
     currentRun.current = { key: resetKey, total: totalSeconds };
     resetCountdown();
     setIsRunning(autoStart);
+    // A run that was already going keeps `isRunning` true, which alone would
+    // leave the old frame loop counting down from where it was.
+    setRunVersion((version) => version + 1);
   }
 
   useEffect(() => {

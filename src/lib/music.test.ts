@@ -3,6 +3,7 @@ import {
   MUSIC_DUCKED,
   MUSIC_VOLUME,
   duckMusic,
+  endMusicDuck,
   resetMusicForTests,
   setMusic,
   type MusicTrack,
@@ -315,6 +316,45 @@ describe('world music', () => {
     await Promise.resolve();
     await Promise.resolve();
     expect(fresh.sounding).toHaveLength(1);
+  });
+
+  it('comes back at once when the other sound is cut short', async () => {
+    const ctx = new FakeContext();
+    const { decode, arrive } = slowDecoder();
+    setMusic(asContext(ctx), track('lua'), true, decode);
+    await arrive('lua');
+
+    duckMusic(asContext(ctx), 4); // an animal, until 14
+    ctx.currentTime += 1;
+    endMusicDuck(asContext(ctx)); // paused: the animal is stopped
+    expect(ctx.gains[0].gain.events.slice(-2)).toEqual([
+      ['cancel', 11],
+      ['target', 1, 11, expect.any(Number)],
+    ]);
+
+    // The cut duck leaves nothing behind to stretch the next one.
+    ctx.currentTime += 1;
+    duckMusic(asContext(ctx), 0.6);
+    expect(ctx.gains[0].gain.events.at(-1)).toEqual([
+      'target',
+      1,
+      12.6,
+      expect.any(Number),
+    ]);
+  });
+
+  it('drops the samples when no world is wanted', async () => {
+    const ctx = new FakeContext();
+    const { decode, arrive } = slowDecoder();
+    setMusic(asContext(ctx), track('lua'), true, decode);
+    await arrive('lua');
+
+    setMusic(asContext(ctx), null, false, decode);
+    setMusic(asContext(ctx), track('lua'), true, decode);
+    expect(ctx.sounding).toHaveLength(0);
+    await arrive('lua');
+    expect(decode).toHaveBeenCalledTimes(2);
+    expect(ctx.sounding).toHaveLength(1);
   });
 
   it('comes up ducked when it starts in the middle of another sound', async () => {

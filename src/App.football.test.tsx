@@ -239,6 +239,9 @@ describe('football mode', () => {
     const view = openSuperHomem();
     const world = shownWorld();
     expect(music).toHaveBeenLastCalledWith(world, false);
+    // Not once before the tap: an earlier request to play must not hide
+    // behind a later one to wait.
+    expect(music.mock.calls.filter(([, playing]) => playing)).toEqual([]);
 
     click(/começar/i);
     expect(music).toHaveBeenLastCalledWith(world, true);
@@ -268,8 +271,10 @@ describe('football mode', () => {
     advance(2_000);
     expect(screen.queryByText('Prepara')).toBeNull();
     // The first frame of the hold must not look like a pause: nothing may
-    // tell the music to stop on the way in.
-    expect(music.mock.calls.filter(([, playing]) => !playing)).toEqual([]);
+    // tell the music to wait, or to go, on the way in.
+    expect(
+      music.mock.calls.filter(([wanted, playing]) => wanted === null || !playing)
+    ).toEqual([]);
   });
 
   it('stops asking for music once Definições turns it off', () => {
