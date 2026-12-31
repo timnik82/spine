@@ -140,6 +140,10 @@ function selectExercise(index: number) {
 }
 
 
+// jsdom leaves isPrimary false; a real first finger is the primary pointer.
+const tap = (element: Element) =>
+  fireEvent.pointerDown(element, { isPrimary: true });
+
 describe('exercise programme', () => {
   beforeEach(() => {
     window.localStorage.clear();
@@ -223,8 +227,8 @@ describe('exercise programme', () => {
     expect(screen.queryByRole('checkbox', { name: 'Navegação rápida' })).toBeNull();
     const heading = screen.getByRole('heading', { name: 'Definições' });
     // No release in between: iOS may never deliver one.
-    for (let tap = 0; tap < TESTING_UNLOCK_TAPS; tap += 1) {
-      fireEvent.pointerDown(heading);
+    for (let n = 0; n < TESTING_UNLOCK_TAPS; n += 1) {
+      tap(heading);
     }
 
     act(() => {
@@ -278,8 +282,12 @@ describe('exercise programme', () => {
       screen.queryByRole('checkbox', { name: 'Navegação rápida' }) === null;
 
     // One tap, and the release reaches the window, not the heading.
-    fireEvent.pointerDown(heading);
+    tap(heading);
     fireEvent.pointerUp(window);
+    expect(hidden()).toBe(true);
+
+    // A second finger beside the first is not a second tap.
+    fireEvent.pointerDown(heading, { isPrimary: false });
     expect(hidden()).toBe(true);
 
     // A finger left resting there is not a second tap, however long it stays.
@@ -287,21 +295,21 @@ describe('exercise programme', () => {
     expect(hidden()).toBe(true);
 
     // Taps somewhere else do not count.
-    fireEvent.pointerDown(screen.getByText('O teu treino'));
-    fireEvent.pointerDown(screen.getByText('O teu treino'));
+    tap(screen.getByText('O teu treino'));
+    tap(screen.getByText('O teu treino'));
     expect(hidden()).toBe(true);
 
     // A fresh pair after all of that still works.
     advance(3_000);
-    fireEvent.pointerDown(heading);
+    tap(heading);
     expect(hidden()).toBe(true);
-    fireEvent.pointerDown(heading);
+    tap(heading);
     expect(hidden()).toBe(false);
 
     // The same two taps put them away again.
-    fireEvent.pointerDown(heading);
+    tap(heading);
     expect(hidden()).toBe(false);
-    fireEvent.pointerDown(heading);
+    tap(heading);
     expect(hidden()).toBe(true);
   });
 

@@ -10,9 +10,9 @@ function setup(taps = 2, gapMs = 500) {
     ({ callback }) => useMultiTap(callback, taps, gapMs, now),
     { initialProps: { callback: onMultiTap } }
   );
-  const tapAfter = (ms: number) => {
+  const tapAfter = (ms: number, isPrimary = true) => {
     time += ms;
-    act(() => hook.result.current.onPointerDown());
+    act(() => hook.result.current.onPointerDown({ isPrimary }));
   };
   return { hook, onMultiTap, tapAfter };
 }
@@ -51,6 +51,16 @@ describe('useMultiTap', () => {
     tapAfter(0);
     tapAfter(100);
     expect(onMultiTap).not.toHaveBeenCalled();
+    tapAfter(100);
+    expect(onMultiTap).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not take a second finger for a second tap', () => {
+    const { onMultiTap, tapAfter } = setup();
+    tapAfter(0);
+    tapAfter(20, false);
+    expect(onMultiTap).not.toHaveBeenCalled();
+    // It did not disturb the count either.
     tapAfter(100);
     expect(onMultiTap).toHaveBeenCalledTimes(1);
   });

@@ -14,7 +14,7 @@ function readViewport(probe: HTMLElement | null) {
     `visual ${visual ? `${Math.round(visual.height)} +${Math.round(visual.offsetTop)}` : '?'}`,
     `html ${document.documentElement.clientHeight}`,
     `margens ${insets?.paddingTop || '?'} / ${insets?.paddingBottom || '?'}`,
-    `modo ${matches('standalone') ? 'standalone' : matches('fullscreen') ? 'fullscreen' : 'browser'}`,
+    `modo ${standalone === true || matches('standalone') ? 'standalone' : matches('fullscreen') ? 'fullscreen' : 'browser'}`,
     `ios ${standalone === undefined ? '?' : standalone ? 'sim' : 'não'}`,
   ].join(' · ');
 }

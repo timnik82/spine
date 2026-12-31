@@ -23,16 +23,21 @@ export function useMultiTap(
     callback.current = onMultiTap;
   });
 
-  const onPointerDown = useCallback(() => {
-    const time = now();
-    count.current = time - last.current <= gapMs ? count.current + 1 : 1;
-    last.current = time;
-    if (count.current >= taps) {
-      count.current = 0;
-      last.current = Number.NEGATIVE_INFINITY;
-      callback.current();
-    }
-  }, [taps, gapMs, now]);
+  const onPointerDown = useCallback(
+    (event: { isPrimary: boolean }) => {
+      // A second finger landing beside the first is not a second tap.
+      if (!event.isPrimary) return;
+      const time = now();
+      count.current = time - last.current <= gapMs ? count.current + 1 : 1;
+      last.current = time;
+      if (count.current >= taps) {
+        count.current = 0;
+        last.current = Number.NEGATIVE_INFINITY;
+        callback.current();
+      }
+    },
+    [taps, gapMs, now]
+  );
 
   return { onPointerDown };
 }
