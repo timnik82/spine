@@ -82,9 +82,9 @@ export function FootballLayout({
   const playerRef = useRef<HTMLDivElement>(null);
   const { soundsOn, toggleSounds } = useWorldSounds();
   const audible = started && running && soundsOn;
-  // The speaker button silences the whole world, music included; Definições
-  // can take the music away on its own.
-  const musicWorld = musicOn && soundsOn ? world.id : null;
+  // Definições can take the music away altogether. The speaker button only
+  // pauses it with the rest of the world, so it goes on from where it was.
+  const musicWorld = musicOn ? world.id : null;
 
   useEffect(() => {
     onWorldShown(exerciseId, world.id);
@@ -104,8 +104,8 @@ export function FootballLayout({
   // Wanted from the introduction on, so that the loop is already loaded when
   // "Começar" lets it be heard.
   useEffect(() => {
-    setWorldMusic(musicWorld, started && running);
-  }, [musicWorld, started, running]);
+    setWorldMusic(musicWorld, audible);
+  }, [musicWorld, audible]);
   useEffect(() => () => setWorldMusic(null, false), []);
 
   const onVisitor = (id: VisitorId) => {

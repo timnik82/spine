@@ -59,6 +59,8 @@ describe('football mode', () => {
   });
 
   afterEach(() => {
+    // Spies on the sound module must not outlive a test that failed.
+    vi.restoreAllMocks();
     cleanup();
     vi.useRealTimers();
   });
@@ -241,15 +243,15 @@ describe('football mode', () => {
     click(/começar/i);
     expect(music).toHaveBeenLastCalledWith(world, true);
 
-    // The speaker button silences the whole world.
+    // The speaker button pauses it with the rest of the world, keeping its
+    // place; it does not let the loop go.
     click(/som do mundo/i);
-    expect(music).toHaveBeenLastCalledWith(null, true);
+    expect(music).toHaveBeenLastCalledWith(world, false);
     click(/som do mundo/i);
     expect(music).toHaveBeenLastCalledWith(world, true);
 
     view.unmount();
     expect(music).toHaveBeenLastCalledWith(null, false);
-    music.mockRestore();
   });
 
   it('keeps the music going from the countdown into the hold', () => {
@@ -268,7 +270,6 @@ describe('football mode', () => {
     // The first frame of the hold must not look like a pause: nothing may
     // tell the music to stop on the way in.
     expect(music.mock.calls.filter(([, playing]) => !playing)).toEqual([]);
-    music.mockRestore();
   });
 
   it('stops asking for music once Definições turns it off', () => {
@@ -280,7 +281,6 @@ describe('football mode', () => {
     act(() => screen.getByRole('checkbox', { name: 'Música' }).click());
     click(/concluído/i);
     expect(music).toHaveBeenLastCalledWith(null, false);
-    music.mockRestore();
   });
 
   it('leaves the music out when Definições turned it off', () => {
@@ -289,7 +289,6 @@ describe('football mode', () => {
     openSuperHomem();
     click(/começar/i);
     expect(music).toHaveBeenLastCalledWith(null, true);
-    music.mockRestore();
   });
 
   it('shows the worlds asked for in the address, ignoring unknown ones', () => {

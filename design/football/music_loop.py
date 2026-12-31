@@ -36,8 +36,18 @@ def onsets(hop):
     """How much louder each moment is than the one before: where notes begin."""
     n = 1024
     frames = np.lib.stride_tricks.sliding_window_view(x, n)[::hop]
-    mag = np.log1p(np.abs(np.fft.rfft(frames * np.hanning(n), axis=1)))
-    flux = np.maximum(np.diff(mag, axis=0), 0).sum(axis=1)
+    window = np.hanning(n)
+    # A few thousand frames at a time: the whole spectrogram of a minute at
+    # this hop would take hundreds of megabytes.
+    step = 4096
+    flux, last = [], None
+    for i in range(0, len(frames), step):
+        mag = np.log1p(np.abs(np.fft.rfft(frames[i:i + step] * window, axis=1)))
+        if last is not None:
+            mag = np.vstack([last, mag])
+        flux.append(np.maximum(np.diff(mag, axis=0), 0).sum(axis=1))
+        last = mag[-1:]
+    flux = np.concatenate(flux)
     return flux - flux.mean()
 
 

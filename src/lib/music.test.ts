@@ -128,7 +128,8 @@ describe('world music', () => {
 
     const [source] = ctx.sounding;
     expect(source.loop).toBe(true);
-    expect(source.loopStart).toBeGreaterThan(0);
+    // On the loop's own downbeat, after the stretch repeated in front of it.
+    expect(source.loopStart).toBeCloseTo(0.25);
     expect(source.loopEnd - source.loopStart).toBeCloseTo(48);
     expect(source.loopEnd).toBeLessThanOrEqual(48.5);
     expect(source.started?.offset).toBeCloseTo(source.loopStart);
@@ -247,6 +248,25 @@ describe('world music', () => {
     // No fade is left scheduled to be heard when the context wakes.
     expect(source.stoppedAt).toBe(0);
     expect(source.connectedTo).toEqual([]);
+  });
+
+  it('lets go of a faded-out source without starting another', async () => {
+    const ctx = new FakeContext();
+    const { decode, arrive } = slowDecoder();
+    setMusic(asContext(ctx), track('lua'), true, decode);
+    await arrive('lua');
+    const [source] = ctx.sounding;
+    const loopGain = ctx.gains[1];
+
+    setMusic(asContext(ctx), null, false, decode);
+    // Faded, not cut: still connected until the scheduled stop is reached.
+    expect(loopGain.gain.events.at(-1)).toEqual(['ramp', 0, expect.any(Number)]);
+    expect(source.connectedTo).toEqual([loopGain]);
+
+    source.dispatchEvent(new Event('ended'));
+    expect(source.connectedTo).toEqual([]);
+    expect(loopGain.connectedTo).toEqual([]);
+    expect(ctx.sources).toHaveLength(1);
   });
 
   it('starts again when the source ends without being asked to', async () => {

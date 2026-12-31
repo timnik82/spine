@@ -58,8 +58,8 @@ All Leonardo models: [`leonardo-prices.md`](leonardo-prices.md).
   water, roars). Both Runway models held the asked 100 bpm exactly, so
   `design/football/music_loop.py` can cut whole bars and blend the seam.
   `eleven-music-v2.5` gives the length asked for, which is enough for a 48 s
-  loop of 20 bars; `lyria-3-clip` gives about 31 s, a loop of 8 bars that comes
-  round six times in a two-minute exercise. Some tracks end two seconds early
+  loop of 20 bars; `lyria-3-clip` gives a clip of about 31 s, out of which only
+  8 bars fit: a 19 s loop that comes round six times in a two-minute exercise. Some tracks end two seconds early
   whatever the prompt says, so do not take the loop from the very end.
 - **Hearing a result on the iPad.** The in-app preview there does not play
   audio embedded in a page, whichever way it is embedded. Send MP3 files.

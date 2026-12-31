@@ -121,10 +121,12 @@ function start(ctx: AudioContext, track: MusicTrack, buffer: AudioBuffer) {
     const source = ctx.createBufferSource();
     source.buffer = buffer;
     source.loop = true;
-    // The window sits inside the repeated stretch, clear of whatever the
-    // decoder put at the very start. A file shorter than expected loops whole.
+    // The window starts where the loop itself does, on its downbeat. A decoder
+    // that puts silence in front only moves it back into the repeated stretch
+    // before the loop, and the stretch after the loop covers the other end.
+    // A file shorter than expected loops whole.
     const windowStart = Math.min(
-      track.padSeconds / 2,
+      track.padSeconds,
       Math.max(0, buffer.duration - track.loopSeconds)
     );
     const fits = buffer.duration >= windowStart + track.loopSeconds;
