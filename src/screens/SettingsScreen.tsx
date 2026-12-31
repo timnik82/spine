@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Check, Minus, Plus, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -7,6 +8,13 @@ import {
   restAdjustableExercises,
 } from '@/hooks/useRestSettings';
 import type { VisualMode } from '@/hooks/useVisualMode';
+import { useLongPress } from '@/hooks/useLongPress';
+
+/**
+ * How long the Definições heading has to be held before the testing tools
+ * show: long enough that a child does not find them by tapping around.
+ */
+export const TESTING_UNLOCK_HOLD_MS = 2_000;
 
 const visualModes: readonly {
   id: VisualMode;
@@ -47,6 +55,15 @@ export function SettingsScreen({
   onChangeQuickNav,
   onClose,
 }: SettingsScreenProps) {
+  // The testing tools are for the adult. They stay out of sight until the
+  // heading is held, unless one of them is already on and has to be reachable
+  // to turn off again.
+  const [testingUnlocked, setTestingUnlocked] = useState(quickNav);
+  const unlockTesting = useLongPress(
+    () => setTestingUnlocked(true),
+    TESTING_UNLOCK_HOLD_MS
+  );
+
   return (
     <div
       className="fixed inset-0 z-50 overflow-y-auto"
@@ -62,11 +79,15 @@ export function SettingsScreen({
               O teu treino
             </p>
             <h1
-              className="font-medium tracking-wide"
+              // Holding it shows the testing tools; without these iOS would
+              // answer the hold with text selection and its callout instead.
+              className="touch-none font-medium tracking-wide select-none [-webkit-touch-callout:none]"
               style={{
                 fontFamily: 'var(--font-kids)',
                 fontSize: 'var(--ex-heading-size)',
               }}
+              onPointerDown={unlockTesting.onPointerDown}
+              onContextMenu={(event) => event.preventDefault()}
             >
               Definições
             </h1>
@@ -235,6 +256,7 @@ export function SettingsScreen({
           </Button>
         </footer>
 
+        {testingUnlocked && (
         <section
           aria-labelledby="testing-settings-heading"
           className="mt-5 rounded-3xl border bg-white/80 p-4 shadow-sm backdrop-blur-sm sm:p-6"
@@ -269,6 +291,7 @@ export function SettingsScreen({
             </span>
           </label>
         </section>
+        )}
       </main>
     </div>
   );
