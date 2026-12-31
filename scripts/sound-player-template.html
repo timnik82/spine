@@ -157,7 +157,11 @@ function makeTrack(track){
   const cv = el.querySelector("canvas");
   const c = cv.getContext("2d");
   const timeEl = el.querySelector(".t");
-  const audio = new Audio("data:" + track.mime + ";base64," + track.data);
+  // A Blob URL, not a data: URL: WebKit on iOS refuses to play media from a
+  // long data: URL, and these are megabytes each.
+  const audio = new Audio(
+    URL.createObjectURL(new Blob([decodeBase64(track.data)], { type: track.mime }))
+  );
   audio.preload = "metadata";
   let peaks = null;
 
