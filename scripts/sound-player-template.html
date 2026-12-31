@@ -159,8 +159,9 @@ function makeTrack(track){
   const timeEl = el.querySelector(".t");
   // A Blob URL, not a data: URL: WebKit on iOS refuses to play media from a
   // long data: URL, and these are megabytes each.
+  const bytes = decodeBase64(track.data);
   const audio = new Audio(
-    URL.createObjectURL(new Blob([decodeBase64(track.data)], { type: track.mime }))
+    URL.createObjectURL(new Blob([bytes], { type: track.mime }))
   );
   audio.preload = "metadata";
   let peaks = null;
@@ -188,7 +189,7 @@ function makeTrack(track){
   const actx = decodeContext();
   if(actx){
     pendingDecodes += 1;
-    actx.decodeAudioData(decodeBase64(track.data).buffer, buf => {
+    actx.decodeAudioData(bytes.buffer.slice(0), buf => {
       const ch = buf.getChannelData(0);
       const N = 160, block = Math.max(1, Math.floor(ch.length/N));
       const p = new Float32Array(N);
