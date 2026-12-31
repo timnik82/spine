@@ -19,6 +19,11 @@ body:has(.fb-screen)::before {
   background: transparent;
 }
 
+/* Whatever iOS leaves uncovered below the page shows the html background. */
+html:has(.fb-screen) {
+  background: #131c2a;
+}
+
 /* ---------- scenery ---------- */
 
 .fb-world,

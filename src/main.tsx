@@ -13,6 +13,12 @@ import { AppErrorFallback } from "./components/AppErrorFallback.tsx"
 const posthogKey = import.meta.env.VITE_POSTHOG_PROJECT_TOKEN
 const posthogHost = import.meta.env.VITE_POSTHOG_HOST
 
+// WebKit sets this only in an app opened from the home screen. It is the
+// second trigger for the full-height rule in index.css.
+if ((navigator as Navigator & { standalone?: boolean }).standalone === true) {
+  document.documentElement.classList.add("ios-standalone")
+}
+
 const app = <App />
 
 createRoot(document.getElementById("root")!, {

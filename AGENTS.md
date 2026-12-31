@@ -7,7 +7,7 @@ Spine is a single-page, frontend-only React app (Vite + TypeScript + Tailwind v4
 - This is a frontend-only Vite app. There is no lint script. The quality gates are `npm run typecheck` (tsc `-b --noEmit`), `npm run build` (`tsc -b && vite build`) and `npm run test` (Vitest + Testing Library, jsdom; specs live next to the code as `*.test.tsx`).
 - Dev server: `npm run dev` (Vite, serves at `http://localhost:5173/`). It binds to localhost only — it is not exposed on the network unless started with `--host`.
 - The app is a client-side state machine (see `src/App.tsx`): `intro → prepare → active → rest → … → final`. Timed exercises take the `prepare` countdown before every leg; repetition exercises go straight to `active`. Finishing an exercise opens the next one's intro, and finishing the last one closes the session on `final`. There is no per-exercise completion screen. State resets on page reload, so reloading the page always returns to the intro screen.
-- The bar at the top that jumps between exercises (`src/components/ExerciseNav.tsx`) is a debugging aid. It is off by default and appears only when Definições → Para testar → Navegação rápida is on (`src/hooks/useQuickNav.ts`). The Para testar section is for the adult: it shows only after the Definições heading has been held for two seconds (`src/hooks/useLongPress.ts`), or while the bar is already on. In tests, set `QUICK_NAV_STORAGE_KEY` to `on` rather than going through the hold.
+- The bar at the top that jumps between exercises (`src/components/ExerciseNav.tsx`) is a debugging aid. It is off by default and appears only when Definições → Para testar → Navegação rápida is on (`src/hooks/useQuickNav.ts`). The Para testar section is for the adult: it shows only after the Definições heading has been tapped twice in quick succession (`src/hooks/useMultiTap.ts`), or while the bar is already on. A hold was tried first and lost to text selection on iPadOS. In tests, set `QUICK_NAV_STORAGE_KEY` to `on` rather than going through the taps. The section also prints the viewport numbers (`src/components/ViewportReadout.tsx`), for checking on the device whether the page reaches the edges of the screen.
 - On the active exercise screen the `Instruções` and `Seguinte` buttons sit next to each other; when testing via GUI automation, click carefully to avoid advancing the set when you meant to open the instructions overlay.
 
 ## Target platform
@@ -34,6 +34,10 @@ Definições → Aspeto switches between `futebol` (default) and `classico`. The
 - Music is decoration, like the animals: it starts once the audio context runs and is simply absent until then. It sits at `MUSIC_VOLUME` and is pulled down while a countdown beep or an animal plays (`duckMusic`); the beeps are the instruction and must stay on top.
 - Animals (`src/components/WorldVisitors.tsx`) are decoration: their sounds are skipped when the audio context is not running, and football repetition screens hold the keep-alive so that iOS leaves it running between them.
 - Drawing sources and how to add a pose or a world: `design/football/README.md`.
+
+## The installed app starts one status bar short
+
+Opened from the home screen with `viewport-fit=cover` and a `black-translucent` status bar, iOS gives the page a viewport shorter than the screen by the height of the status bar, and shows the `html` background in the strip left at the bottom. `100vh` is the whole screen there, so `src/index.css` makes `html` and `body` that tall in standalone mode, which makes iOS grow the viewport. Do not stretch the screen roots instead: WebKit stops drawing at the short edge. Chromium cannot reproduce any of this; only the device can confirm it.
 
 ## Touch input is best-effort
 

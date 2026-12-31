@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Check, Minus, Plus, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -8,13 +8,17 @@ import {
   restAdjustableExercises,
 } from '@/hooks/useRestSettings';
 import type { VisualMode } from '@/hooks/useVisualMode';
-import { useLongPress } from '@/hooks/useLongPress';
+import { ViewportReadout } from '@/components/ViewportReadout';
+import { useMultiTap } from '@/hooks/useMultiTap';
 
 /**
- * How long the Definições heading has to be held before the testing tools
- * show: long enough that a child does not find them by tapping around.
+ * How many times the Definições heading has to be tapped, one tap right after
+ * the other, before the testing tools show. A hold would hide them better from
+ * a child, but iPadOS answers a held finger with text selection and takes the
+ * gesture away.
  */
-export const TESTING_UNLOCK_HOLD_MS = 2_000;
+export const TESTING_UNLOCK_TAPS = 2;
+export const TESTING_UNLOCK_GAP_MS = 500;
 
 const visualModes: readonly {
   id: VisualMode;
@@ -60,17 +64,33 @@ export function SettingsScreen({
   onClose,
 }: SettingsScreenProps) {
   // The testing tools are for the adult. They stay out of sight until the
-  // heading is held, unless one of them is already on and has to be reachable
+  // heading is tapped twice, unless one of them is already on and has to be reachable
   // to turn off again.
   const [testingUnlocked, setTestingUnlocked] = useState(quickNav);
-  const unlockTesting = useLongPress(
+  const unlockTesting = useMultiTap(
     () => setTestingUnlocked(true),
-    TESTING_UNLOCK_HOLD_MS
+    TESTING_UNLOCK_TAPS,
+    TESTING_UNLOCK_GAP_MS
   );
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    const heading = headingRef.current;
+    if (!heading) return;
+    // Cancelling the touch keeps iOS from answering two taps with a zoom, or
+    // a resting finger with a selection. It has to be a native listener:
+    // React's touch listeners are passive and cannot cancel anything.
+    const keepFromSystem = (event: TouchEvent) => {
+      if (event.cancelable) event.preventDefault();
+    };
+    heading.addEventListener('touchstart', keepFromSystem, { passive: false });
+    return () => heading.removeEventListener('touchstart', keepFromSystem);
+  }, []);
 
   return (
     <div
-      className="fixed inset-0 z-50 overflow-y-auto"
+      // Nothing here is text to copy, and iOS would otherwise highlight the
+      // nearest line whenever a finger rests on the screen.
+      className="fixed inset-0 z-50 overflow-y-auto select-none [-webkit-touch-callout:none]"
       style={{ background: 'var(--ex-bg-intro)', color: 'var(--ex-fg)' }}
     >
       <main className="mx-auto flex min-h-full w-full max-w-3xl flex-col px-4 pb-6 pt-[calc(1.5rem+env(safe-area-inset-top,0px))] sm:px-8 sm:pb-10 sm:pt-[calc(2.5rem+env(safe-area-inset-top,0px))]">
@@ -83,8 +103,8 @@ export function SettingsScreen({
               O teu treino
             </p>
             <h1
-              // Holding it shows the testing tools; without these iOS would
-              // answer the hold with text selection and its callout instead.
+              // Two quick taps show the testing tools.
+              ref={headingRef}
               className="touch-none font-medium tracking-wide select-none [-webkit-touch-callout:none]"
               style={{
                 fontFamily: 'var(--font-kids)',
@@ -329,6 +349,7 @@ export function SettingsScreen({
               </span>
             </span>
           </label>
+          <ViewportReadout />
         </section>
         )}
       </main>
