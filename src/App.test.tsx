@@ -1,5 +1,13 @@
-import { act, cleanup, render, screen } from '@testing-library/react';
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+} from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { QUICK_NAV_STORAGE_KEY } from '@/hooks/useQuickNav';
+import { VISUAL_MODE_STORAGE_KEY } from '@/hooks/useVisualMode';
 import {
   FINAL_MESSAGE,
   legsPerSet,
@@ -8,6 +16,7 @@ import {
 } from '@/data/programme';
 import { renderProbe } from '@/lib/renderProbe';
 import { App, TARGET_REACHED_HOLD_MS } from './App';
+import { TESTING_UNLOCK_HOLD_MS } from '@/screens/SettingsScreen';
 
 vi.mock('@/components/BatteryReps', () => ({
   BatteryReps: ({ repsComplete, totalReps }: { repsComplete: number; totalReps: number }) => (
@@ -133,6 +142,10 @@ function selectExercise(index: number) {
 describe('exercise programme', () => {
   beforeEach(() => {
     window.localStorage.clear();
+    // The tests jump between exercises with the quick navigation bar.
+    window.localStorage.setItem(QUICK_NAV_STORAGE_KEY, 'on');
+    // These suites cover the classic screens; football is the default.
+    window.localStorage.setItem(VISUAL_MODE_STORAGE_KEY, 'classico');
     vi.useFakeTimers({
       // The hold on a finished timed exercise is a setTimeout, so the fakes
       // have to cover it; real time still advances underneath, which keeps
@@ -194,6 +207,91 @@ describe('exercise programme', () => {
   afterEach(() => {
     cleanup();
     vi.useRealTimers();
+  });
+
+  it('hides the quick navigation bar until an adult turns it on', () => {
+    window.localStorage.removeItem(QUICK_NAV_STORAGE_KEY);
+    render(<App />);
+
+    expect(screen.queryByRole('navigation')).toBeNull();
+
+    act(() => {
+      screen.getByRole('button', { name: 'Definições' }).click();
+    });
+    // The switch itself is out of sight until the heading is held.
+    expect(screen.queryByRole('checkbox', { name: 'Navegação rápida' })).toBeNull();
+    fireEvent.pointerDown(screen.getByRole('heading', { name: 'Definições' }), {
+      clientX: 40,
+      clientY: 40,
+    });
+    // A held finger never sits perfectly still.
+    fireEvent.pointerMove(window, { clientX: 44, clientY: 37 });
+    advance(TESTING_UNLOCK_HOLD_MS);
+
+    act(() => {
+      screen.getByRole('checkbox', { name: 'Navegação rápida' }).click();
+    });
+    act(() => {
+      screen.getByRole('button', { name: /concluído/i }).click();
+    });
+
+    expect(
+      screen.getByRole('navigation', { name: 'Navegação rápida de exercícios' })
+    ).toBeTruthy();
+    expect(window.localStorage.getItem(QUICK_NAV_STORAGE_KEY)).toBe('on');
+
+    // While it is on, the switch has to be reachable to turn it off again.
+    act(() => {
+      screen.getByRole('button', { name: 'Definições' }).click();
+    });
+    act(() => {
+      screen.getByRole('checkbox', { name: 'Navegação rápida' }).click();
+    });
+    act(() => {
+      screen.getByRole('button', { name: /concluído/i }).click();
+    });
+    expect(screen.queryByRole('navigation')).toBeNull();
+  });
+
+  it('keeps the testing tools hidden when the heading is only tapped', () => {
+    window.localStorage.removeItem(QUICK_NAV_STORAGE_KEY);
+    render(<App />);
+    act(() => {
+      screen.getByRole('button', { name: 'Definições' }).click();
+    });
+    const heading = screen.getByRole('heading', { name: 'Definições' });
+    const hidden = () =>
+      screen.queryByRole('checkbox', { name: 'Navegação rápida' }) === null;
+
+    // Released early, and the release reaches the window, not the heading.
+    fireEvent.pointerDown(heading);
+    advance(TESTING_UNLOCK_HOLD_MS - 100);
+    fireEvent.pointerUp(window);
+    advance(TESTING_UNLOCK_HOLD_MS);
+    expect(hidden()).toBe(true);
+
+    // The gesture turned into a scroll: no pointer event closes it.
+    fireEvent.pointerDown(heading);
+    fireEvent.scroll(document);
+    advance(TESTING_UNLOCK_HOLD_MS);
+    expect(hidden()).toBe(true);
+
+    // The finger slid away from where it landed and stayed down.
+    fireEvent.pointerDown(heading, { clientX: 40, clientY: 40 });
+    fireEvent.pointerMove(window, { clientX: 140, clientY: 40 });
+    advance(TESTING_UNLOCK_HOLD_MS);
+    expect(hidden()).toBe(true);
+
+    // Quick taps do not add up to a hold.
+    fireEvent.pointerDown(heading);
+    advance(TESTING_UNLOCK_HOLD_MS - 100);
+    fireEvent.pointerDown(heading);
+    advance(TESTING_UNLOCK_HOLD_MS - 100);
+    expect(hidden()).toBe(true);
+
+    // A fresh press after all of that still works.
+    advance(100);
+    expect(hidden()).toBe(false);
   });
 
   it('starts Marcha after a three-second preparation countdown', () => {

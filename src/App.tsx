@@ -30,6 +30,7 @@ import {
 import { renderProbe } from '@/lib/renderProbe';
 import { useRestSettings } from '@/hooks/useRestSettings';
 import { useVisualMode } from '@/hooks/useVisualMode';
+import { useQuickNav } from '@/hooks/useQuickNav';
 import { useSessionWorlds } from '@/hooks/useSessionWorlds';
 import { footballHolds, footballMovements } from '@/data/footballMovements';
 import { FootballHoldScreen } from '@/screens/FootballHoldScreen';
@@ -53,6 +54,7 @@ export function App() {
   const { restSecondsFor, setRestSeconds, resetRestSeconds } =
     useRestSettings();
   const { visualMode, setVisualMode } = useVisualMode();
+  const { quickNav, setQuickNav } = useQuickNav();
   const { sessionWorlds, markSeen, dealAgain } = useSessionWorlds();
   const { updateAvailable, isApplying, applyUpdate, dismissUpdate } =
     usePwaUpdate();
@@ -204,6 +206,8 @@ export function App() {
           onReset={resetRestSeconds}
           visualMode={visualMode}
           onChangeVisualMode={setVisualMode}
+          quickNav={quickNav}
+          onChangeQuickNav={setQuickNav}
           onClose={() => setSettingsOpen(false)}
         />
         {updateBanner}
@@ -417,7 +421,7 @@ export function App() {
 
   return (
     <>
-      {state.screen !== 'final' && (
+      {quickNav && state.screen !== 'final' && (
         <ExerciseNav
           currentIndex={state.exerciseIndex}
           onPrev={() => dispatch({ type: 'PREV_EXERCISE' })}

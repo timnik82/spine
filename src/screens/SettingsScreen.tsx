@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Check, Minus, Plus, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -7,6 +8,13 @@ import {
   restAdjustableExercises,
 } from '@/hooks/useRestSettings';
 import type { VisualMode } from '@/hooks/useVisualMode';
+import { useLongPress } from '@/hooks/useLongPress';
+
+/**
+ * How long the Definições heading has to be held before the testing tools
+ * show: long enough that a child does not find them by tapping around.
+ */
+export const TESTING_UNLOCK_HOLD_MS = 2_000;
 
 const visualModes: readonly {
   id: VisualMode;
@@ -14,15 +22,15 @@ const visualModes: readonly {
   description: string;
 }[] = [
   {
+    id: 'futebol',
+    label: 'Aventura',
+    description:
+      'O jogador em ecrã inteiro, num mundo diferente de cada vez.',
+  },
+  {
     id: 'classico',
     label: 'Clássico',
     description: 'As imagens de sempre e o cronómetro.',
-  },
-  {
-    id: 'futebol',
-    label: 'Futebol',
-    description:
-      'O jogador em ecrã inteiro, num mundo diferente de cada vez.',
   },
 ];
 
@@ -32,6 +40,8 @@ interface SettingsScreenProps {
   onReset: () => void;
   visualMode: VisualMode;
   onChangeVisualMode: (mode: VisualMode) => void;
+  quickNav: boolean;
+  onChangeQuickNav: (enabled: boolean) => void;
   onClose: () => void;
 }
 
@@ -41,8 +51,19 @@ export function SettingsScreen({
   onReset,
   visualMode,
   onChangeVisualMode,
+  quickNav,
+  onChangeQuickNav,
   onClose,
 }: SettingsScreenProps) {
+  // The testing tools are for the adult. They stay out of sight until the
+  // heading is held, unless one of them is already on and has to be reachable
+  // to turn off again.
+  const [testingUnlocked, setTestingUnlocked] = useState(quickNav);
+  const unlockTesting = useLongPress(
+    () => setTestingUnlocked(true),
+    TESTING_UNLOCK_HOLD_MS
+  );
+
   return (
     <div
       className="fixed inset-0 z-50 overflow-y-auto"
@@ -58,11 +79,15 @@ export function SettingsScreen({
               O teu treino
             </p>
             <h1
-              className="font-medium tracking-wide"
+              // Holding it shows the testing tools; without these iOS would
+              // answer the hold with text selection and its callout instead.
+              className="touch-none font-medium tracking-wide select-none [-webkit-touch-callout:none]"
               style={{
                 fontFamily: 'var(--font-kids)',
                 fontSize: 'var(--ex-heading-size)',
               }}
+              onPointerDown={unlockTesting.onPointerDown}
+              onContextMenu={(event) => event.preventDefault()}
             >
               Definições
             </h1>
@@ -230,6 +255,43 @@ export function SettingsScreen({
             Repor {DEFAULT_REST_SECONDS} s
           </Button>
         </footer>
+
+        {testingUnlocked && (
+        <section
+          aria-labelledby="testing-settings-heading"
+          className="mt-5 rounded-3xl border bg-white/80 p-4 shadow-sm backdrop-blur-sm sm:p-6"
+          style={{ borderColor: 'var(--ex-border)' }}
+        >
+          <h2
+            id="testing-settings-heading"
+            className="mb-4 text-xl font-bold sm:text-2xl"
+            style={{ fontFamily: 'var(--font-kids)' }}
+          >
+            Para testar
+          </h2>
+          <label className="flex cursor-pointer items-start gap-3 has-focus-visible:outline-2 has-focus-visible:outline-offset-2">
+            <input
+              type="checkbox"
+              checked={quickNav}
+              onChange={(event) => onChangeQuickNav(event.target.checked)}
+              className="mt-1 h-5 w-5 shrink-0"
+              style={{ accentColor: 'var(--ex-accent)' }}
+              aria-describedby="quick-nav-description"
+              aria-label="Navegação rápida"
+            />
+            <span>
+              <span className="block font-semibold">Navegação rápida</span>
+              <span
+                id="quick-nav-description"
+                className="block text-sm"
+                style={{ color: 'var(--ex-fg-muted)' }}
+              >
+                Mostra no topo os atalhos para saltar entre exercícios.
+              </span>
+            </span>
+          </label>
+        </section>
+        )}
       </main>
     </div>
   );

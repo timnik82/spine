@@ -1,5 +1,6 @@
 import { act, cleanup, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { QUICK_NAV_STORAGE_KEY } from '@/hooks/useQuickNav';
 import { footballExerciseIds, footballMovements } from '@/data/footballMovements';
 import { programme } from '@/data/programme';
 import { SEEN_WORLDS_STORAGE_KEY } from '@/hooks/useSessionWorlds';
@@ -43,6 +44,8 @@ describe('football mode', () => {
   beforeEach(() => {
     vi.useFakeTimers();
     window.localStorage.clear();
+    // The tests jump between exercises with the quick navigation bar.
+    window.localStorage.setItem(QUICK_NAV_STORAGE_KEY, 'on');
     Object.defineProperty(window, 'matchMedia', {
       configurable: true,
       value: vi.fn().mockReturnValue({
@@ -58,20 +61,20 @@ describe('football mode', () => {
     vi.useRealTimers();
   });
 
-  it('stays off until it is chosen, then survives a reload', () => {
+  it('is on by default, and choosing classic survives a reload', () => {
     const first = render(<App />);
     selectExercise(SUPER_HOMEM_INDEX);
-    expect(shownWorld()).toBeUndefined();
+    expect(shownWorld()).toBeTruthy();
 
     click(/definições/i);
-    act(() => screen.getByRole('radio', { name: 'Futebol' }).click());
+    act(() => screen.getByRole('radio', { name: 'Clássico' }).click());
     click(/concluído/i);
-    expect(shownWorld()).toBeTruthy();
+    expect(shownWorld()).toBeUndefined();
 
     first.unmount();
     render(<App />);
     selectExercise(SUPER_HOMEM_INDEX);
-    expect(shownWorld()).toBeTruthy();
+    expect(shownWorld()).toBeUndefined();
   });
 
   it('covers the whole programme', () => {
